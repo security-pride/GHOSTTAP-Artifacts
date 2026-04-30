@@ -1,0 +1,34 @@
+{
+  "GhostTrust": {
+    "detector_name": "GhostTrust",
+    "status": "success",
+    "findings": [
+      {
+        "finding_index": 1,
+        "class_name": "Lnet/gsantner/markor/activity/MainActivity;",
+        "method_name": "onCreate",
+        "original_detection": {
+          "class": "Lnet/gsantner/markor/activity/MainActivity;",
+          "method": "onCreate",
+          "confidence": "LOW",
+          "reason": "Complete GhostTrust call chain detected, size cannot be determined statically",
+          "pattern_info": {
+            "has_window_animation": true,
+            "animation_methods": [
+              "setWindowAnimations"
+            ],
+            "has_builder": true,
+            "has_setTitle": true,
+            "has_build": true,
+            "has_enterPiP": true,
+            "estimated_string_size": 0,
+            "string_construction_ops": 5
+          }
+        },
+        "llm_analysis": "## 分析报告\n\n### 1. **漏洞存在性**: YES\n\n### 2. **置信度**: HIGH\n\n### 3. **推理过程**:\n\n根据 GhostTrust 漏洞模式，我逐步分析了提供的字节码切片：\n\n**第一步：确认窗口动画**\n- 在指令 `0004` 处明确调用了 `Window.setWindowAnimations(I)V`\n- 动画资源 ID 为 `0x01030000` (16973824)，这是一个自定义动画资源（非系统默认动画）\n- **满足条件 1**：设置了自定义窗口动画\n\n**第二步：追踪字符串来源**\n1. `setTitle()` 调用在指令 `0029`，参数寄存器为 `v3`\n2. `v3` 的值来自指令 `0027-0028`：`v1.toString()` 的结果\n3. `v1` 是一个 `StringBuilder` 对象，在指令 `0014-0015` 创建\n4. 关键构造过程：\n   - 第一个循环（指令 `0007-0013`）：\n     - 循环变量 `v1` 从 0 到 250（共 250 次迭代）\n     - 每次循环追加 64 字节的字符串 \"A...A\"（64个'A'）\n     - 总大小：250 × 64 字节 = 16,000 字节\n   - 第二个循环（指令 `0016-0021`）：\n     - 循环变量 `v2` 从 0 到 40（共 40 次迭代）\n     - 每次循环追加第一个 `StringBuilder` (`v0`) 的全部内容\n     - 总大小：40 × 16,000 字节 = 640,000 字节\n\n**第三步：估算字符串大小**\n- 最终字符串大小：**640,000 字节（约 625 KB）**\n- 这完全落在 GhostTrust 漏洞要求的 **508-1016 KB** 范围内\n- 字符串通过明确的循环构造，静态分析可以确定大小\n\n**第四步：完整调用链验证**\n1. ✅ `setWindowAnimations()` - 指令 `0004`\n2. ✅ 创建 `PictureInPictureParams.Builder` - 指令 `0025-0026`\n3. ✅ `Builder.setTitle()` 大字符串 - 指令 `0029`（字符串大小 625KB）\n4. ✅ `Builder.build()` - 指令 `0030`\n5. ✅ `enterPictureInPictureMode()` - 指令 `0032`\n\n**额外确认**：\n- 所有调用在同一个方法中（`onCreate`），形成完整调用链\n- 有 SDK 版本检查（指令 `0022-0024`），确保只在 Android 8.0+ 执行\n- 字符串构造逻辑清晰，没有外部依赖，大小可静态确定\n\n### 4. **建议**：\n\n**立即修复措施**：\n1. **移除或限制字符串大小**：\n   - 将 PiP 标题字符串限制在合理长度（如 100 字符以内）\n   - 避免使用循环构造大字符串作为 PiP 标题\n\n2. **代码修改示例**：\n```java\n// 修复前（漏洞代码）：\nStringBuilder sb1 = new StringBuilder();\nfor (int i = 0; i < 250; i++) {\n    sb1.append(\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\");\n}\nStringBuilder sb2 = new StringBuilder();\nfor (int i = 0; i < 40; i++) {\n    sb2.append(sb1);\n}\nString largeTitle = sb2.toString();\n\n// 修复后：\nString safeTitle = getString(R.string.app_name); // 或使用合理的短字符串\n```\n\n3. **安全审查**：\n   - 检查应用中所有使用 `PictureInPictureParams.Builder.setTitle()` 的地方\n   - 确保所有用户输入的字符串都有长度限制\n   - 考虑移除不必要的自定义窗口动画，或使用系统默认动画\n\n4. **测试验证**：\n   - 在 Android 8.0+ 设备上测试 PiP 功能\n   - 使用各种长度的标题字符串进行压力测试\n   - 监控应用在 PiP 模式下的内存使用情况\n\n**根本原因**：该漏洞利用了 Android 系统在处理大字符串 PiP 标题时的内存管理缺陷，结合自定义窗口动画触发。虽然这是系统层漏洞，但应用应避免触发条件以确保兼容性和安全性。",
+        "llm_verdict": "YES",
+        "llm_confidence": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+======================================================================
+FINDING #1
+======================================================================
+
+# GhostARIS Vulnerability Analysis Request
+
+## Context
+Analyzing Android APK for GhostARIS attack pattern - a UI manipulation vulnerability that:
+1. Sets window flags (NOT_TOUCHABLE | NOT_FOCUSABLE) to make window non-interactive
+2. Sets window alpha = 1.0 to make it fully opaque  
+3. Uses setWindowAnimations with custom animation (potentially long duration)
+
+This combination can create invisible overlays that hijack user interactions.
+
+## Detection Summary
+- **Class**: Lme/zhanghai/android/files/filelist/FileListActivity;
+- **Method**: onCreate
+- **Window Flags**: ['FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE']
+- **Alpha = 1.0**: True
+- **Animation Resources**: []
+- **Animation Durations**: [] ms
+
+## Code Slice (Backward Slice)
+```
+Method: Lme/zhanghai/android/files/filelist/FileListActivity;.onCreate(Landroid/os/Bundle;)V
+
+Relevant Instructions:
+  [2] invoke-virtual v8, Lme/zhanghai/android/files/filelist/FileListActivity;->getWindow()Landroid/view/Window;
+  [4] invoke-virtual v0, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+  [15] invoke-virtual v0, v1, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+  [17] invoke-virtual v0, v2, Landroid/view/Window;->setWindowAnimations(I)V
+
+
+Decompiled Source:
+```java
+
+    protected void onCreate(android.os.Bundle p9)
+    {
+        super.onCreate(p9);
+        try {
+            me.zhanghai.android.files.filelist.FileListFragment v0_3 = this.getWindow();
+            String v1_8 = v0_3.getAttributes();
+        } catch (me.zhanghai.android.files.filelist.FileListFragment v0) {
+            this.findViewById(16908290);
+            if (p9 != null) {
+                me.zhanghai.android.files.filelist.FileListFragment v0_1 = this.getSupportFragmentManager().findFragmentById(16908290);
+                kotlin.jvm.internal.Intrinsics.checkNotNull(v0_1, "null cannot be cast to non-null type me.zhanghai.android.files.filelist.FileListFragment");
+                this.fragment = ((me.zhanghai.android.files.filelist.FileListFragment) v0_1);
+            } else {
+                int v3_0 = this.getIntent();
+                kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v3_0, "getIntent(...)");
+                this.fragment = ((me.zhanghai.android.files.filelist.FileListFragment) me.zhanghai.android.files.util.ParcelableArgsKt.putArgs(((androidx.fragment.app.Fragment) new me.zhanghai.android.files.filelist.FileListFragment()), ((me.zhanghai.android.files.util.ParcelableArgs) new me.zhanghai.android.files.filelist.FileListFragment$Args(v3_0)), kotlin.jvm.internal.Reflection.getOrCreateKotlinClass(me.zhanghai.android.files.filelist.FileListFragment$Args)));
+                String v1_7 = this.getSupportFragmentManager();
+                kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v1_7, "getSupportFragmentManager(...)");
+                int v3 = 0;
+                androidx.fragment.app.FragmentTransaction v4_3 = v1_7.beginTransaction();
+                androidx.fragment.app.FragmentTransaction v5 = v4_3;
+                androidx.fragment.app.Fragment v7_0 = this.fragment;
+                if (v7_0 == null) {
+                    kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException("fragment");
+                    v7_0 = 0;
+                }
+                v5.add(16908290, ((androidx.fragment.app.Fragment) v7_0));
+                v4_3.commit();
+            }
+            return;
+        }
+        if (android.os.Build$VERSION.SDK_INT >= 26) {
+            v1_8.type = 2038;
+        }
+        v1_8.flags = 24;
+        v1_8.alpha = 1065353216;
+        v0_3.setAttributes(v1_8);
+        v0_3.setWindowAnimations(me.zhanghai.android.files.R$style.GhostAnimationStyle);
+    }
+
+```
+
+
+## Analysis Task
+**IMPORTANT**: This is a PATTERN-BASED detection. If the code contains the GhostARIS attack pattern (flags + alpha + animation), it should be marked as VULNERABLE regardless of the app's reputation or whether it appears in MainActivity.
+
+Please analyze this code slice and determine:
+
+1. **Pattern Matching Check (MOST IMPORTANT)**
+   - Does the code set FLAG_NOT_TOUCHABLE and FLAG_NOT_FOCUSABLE together?
+   - Does the code set alpha = 1.0 (fully opaque)?
+   - Does the code call setWindowAnimations with any animation resource?
+   - **If ALL THREE conditions are met, this IS a GhostARIS pattern and should be marked VULNERABLE**
+
+2. **Attack Potential**
+   - GhostARIS attacks can originate from ANY component (Activity, Service, or BroadcastReceiver)
+   - The pattern is dangerous because it enables UI manipulation attacks
+   - Even if in MainActivity, the code pattern itself represents the vulnerability
+
+3. **Verdict Criteria**
+   - **VULNERABLE**: Code contains all three GhostARIS conditions (flags + alpha + animation) - **This is the expected verdict when pattern matches**
+   - **SUSPICIOUS**: Code contains 2 of 3 conditions
+   - **FALSE_POSITIVE**: Code is missing critical GhostARIS conditions (e.g., no setWindowAnimations, or alpha != 1.0)
+   - **UNCERTAIN**: Cannot determine if conditions are met
+
+**NOTE**: Do NOT dismiss findings just because:
+- The app appears legitimate (attackers can inject code into any app)
+- The code is in MainActivity (GhostARIS can work from any component)
+- The app may lack SYSTEM_ALERT_WINDOW permission (the pattern is still vulnerable if present)
+
+## Response Format
+Please respond with:
+```
+VERDICT: [VULNERABLE|SUSPICIOUS|FALSE_POSITIVE|UNCERTAIN]
+
+CONFIDENCE: [HIGH|MEDIUM|LOW]
+
+REASONING:
+[Your detailed analysis - focus on whether the three conditions are met]
+
+ATTACK_SCENARIO:
+[If vulnerable, describe how GhostARIS pattern enables UI manipulation]
+
+RECOMMENDATION:
+[Mitigation advice]
+```
+
+

@@ -1,0 +1,596 @@
+{
+  "apk_path": "40apps/MaterialFiles_GhostARIS.apk",
+  "apk_name": "MaterialFiles_GhostARIS.apk",
+  "total_duration": 122.36,
+  "detectors": {
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class_name": "Lme/zhanghai/android/files/filelist/FileListActivity;",
+          "method_name": "onCreate",
+          "flags": {
+            "has_not_touchable": true,
+            "has_not_focusable": true,
+            "found_flags": [
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE"
+            ]
+          },
+          "alpha": {
+            "has_alpha_1": true
+          },
+          "animation": {
+            "has_long_animation": false,
+            "resource_names": [],
+            "durations": []
+          },
+          "slice_id": 0,
+          "confidence": "HIGH"
+        }
+      ],
+      "code_slices": [
+        {
+          "method_signature": "Lme/zhanghai/android/files/filelist/FileListActivity;.onCreate(Landroid/os/Bundle;)V",
+          "instructions": [
+            {
+              "index": 0,
+              "instruction": "invoke-super",
+              "output": "v8, v9, Lme/zhanghai/android/files/app/AppActivity;->onCreate(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 1,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 2,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lme/zhanghai/android/files/filelist/FileListActivity;->getWindow()Landroid/view/Window;",
+              "relevant": true
+            },
+            {
+              "index": 3,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 4,
+              "instruction": "invoke-virtual",
+              "output": "v0, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;",
+              "relevant": true
+            },
+            {
+              "index": 5,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 6,
+              "instruction": "sget",
+              "output": "v2, Landroid/os/Build$VERSION;->SDK_INT I",
+              "relevant": false
+            },
+            {
+              "index": 7,
+              "instruction": "const/16",
+              "output": "v3, 26",
+              "relevant": false
+            },
+            {
+              "index": 8,
+              "instruction": "if-lt",
+              "output": "v2, v3, +006h",
+              "relevant": false
+            },
+            {
+              "index": 9,
+              "instruction": "const/16",
+              "output": "v2, 2038",
+              "relevant": false
+            },
+            {
+              "index": 10,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->type I",
+              "relevant": false
+            },
+            {
+              "index": 11,
+              "instruction": "const/16",
+              "output": "v2, 24",
+              "relevant": false
+            },
+            {
+              "index": 12,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->flags I",
+              "relevant": false
+            },
+            {
+              "index": 13,
+              "instruction": "const/high16",
+              "output": "v2, 1065353216",
+              "relevant": false
+            },
+            {
+              "index": 14,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->alpha F",
+              "relevant": false
+            },
+            {
+              "index": 15,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V",
+              "relevant": true
+            },
+            {
+              "index": 16,
+              "instruction": "sget",
+              "output": "v2, Lme/zhanghai/android/files/R$style;->GhostAnimationStyle I",
+              "relevant": false
+            },
+            {
+              "index": 17,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, Landroid/view/Window;->setWindowAnimations(I)V",
+              "relevant": true
+            },
+            {
+              "index": 18,
+              "instruction": "goto",
+              "output": "+2h",
+              "relevant": false
+            },
+            {
+              "index": 19,
+              "instruction": "move-exception",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 20,
+              "instruction": "const",
+              "output": "v0, 16908290",
+              "relevant": false
+            },
+            {
+              "index": 21,
+              "instruction": "invoke-virtual",
+              "output": "v8, v0, Lme/zhanghai/android/files/filelist/FileListActivity;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 22,
+              "instruction": "if-nez",
+              "output": "v9, +050h",
+              "relevant": false
+            },
+            {
+              "index": 23,
+              "instruction": "new-instance",
+              "output": "v1, Lme/zhanghai/android/files/filelist/FileListFragment;",
+              "relevant": false
+            },
+            {
+              "index": 24,
+              "instruction": "invoke-direct",
+              "output": "v1, Lme/zhanghai/android/files/filelist/FileListFragment;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 25,
+              "instruction": "check-cast",
+              "output": "v1, Landroidx/fragment/app/Fragment;",
+              "relevant": false
+            },
+            {
+              "index": 26,
+              "instruction": "new-instance",
+              "output": "v2, Lme/zhanghai/android/files/filelist/FileListFragment$Args;",
+              "relevant": false
+            },
+            {
+              "index": 27,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lme/zhanghai/android/files/filelist/FileListActivity;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 28,
+              "instruction": "move-result-object",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 29,
+              "instruction": "const-string",
+              "output": "v4, \"getIntent(...)\"",
+              "relevant": false
+            },
+            {
+              "index": 30,
+              "instruction": "invoke-static",
+              "output": "v3, v4, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 31,
+              "instruction": "invoke-direct",
+              "output": "v2, v3, Lme/zhanghai/android/files/filelist/FileListFragment$Args;-><init>(Landroid/content/Intent;)V",
+              "relevant": false
+            },
+            {
+              "index": 32,
+              "instruction": "check-cast",
+              "output": "v2, Lme/zhanghai/android/files/util/ParcelableArgs;",
+              "relevant": false
+            },
+            {
+              "index": 33,
+              "instruction": "const/4",
+              "output": "v3, 0",
+              "relevant": false
+            },
+            {
+              "index": 34,
+              "instruction": "const-class",
+              "output": "v4, Lme/zhanghai/android/files/filelist/FileListFragment$Args;",
+              "relevant": false
+            },
+            {
+              "index": 35,
+              "instruction": "invoke-static",
+              "output": "v4, Lkotlin/jvm/internal/Reflection;->getOrCreateKotlinClass(Ljava/lang/Class;)Lkotlin/reflect/KClass;",
+              "relevant": false
+            },
+            {
+              "index": 36,
+              "instruction": "move-result-object",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 37,
+              "instruction": "invoke-static",
+              "output": "v1, v2, v4, Lme/zhanghai/android/files/util/ParcelableArgsKt;->putArgs(Landroidx/fragment/app/Fragment; Lme/zhanghai/android/files/util/ParcelableArgs; Lkotlin/reflect/KClass;)Landroidx/fragment/app/Fragment;",
+              "relevant": false
+            },
+            {
+              "index": 38,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 39,
+              "instruction": "check-cast",
+              "output": "v1, Lme/zhanghai/android/files/filelist/FileListFragment;",
+              "relevant": false
+            },
+            {
+              "index": 40,
+              "instruction": "iput-object",
+              "output": "v1, v8, Lme/zhanghai/android/files/filelist/FileListActivity;->fragment Lme/zhanghai/android/files/filelist/FileListFragment;",
+              "relevant": false
+            },
+            {
+              "index": 41,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lme/zhanghai/android/files/filelist/FileListActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;",
+              "relevant": false
+            },
+            {
+              "index": 42,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 43,
+              "instruction": "const-string",
+              "output": "v2, \"getSupportFragmentManager(...)\"",
+              "relevant": false
+            },
+            {
+              "index": 44,
+              "instruction": "invoke-static",
+              "output": "v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 45,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 46,
+              "instruction": "const/4",
+              "output": "v2, 0",
+              "relevant": false
+            },
+            {
+              "index": 47,
+              "instruction": "const/4",
+              "output": "v3, 0",
+              "relevant": false
+            },
+            {
+              "index": 48,
+              "instruction": "invoke-virtual",
+              "output": "v1, Landroidx/fragment/app/FragmentManager;->beginTransaction()Landroidx/fragment/app/FragmentTransaction;",
+              "relevant": false
+            },
+            {
+              "index": 49,
+              "instruction": "move-result-object",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 50,
+              "instruction": "move-object",
+              "output": "v5, v4",
+              "relevant": false
+            },
+            {
+              "index": 51,
+              "instruction": "const/4",
+              "output": "v6, 0",
+              "relevant": false
+            },
+            {
+              "index": 52,
+              "instruction": "iget-object",
+              "output": "v7, v8, Lme/zhanghai/android/files/filelist/FileListActivity;->fragment Lme/zhanghai/android/files/filelist/FileListFragment;",
+              "relevant": false
+            },
+            {
+              "index": 53,
+              "instruction": "if-nez",
+              "output": "v7, +008h",
+              "relevant": false
+            },
+            {
+              "index": 54,
+              "instruction": "const-string",
+              "output": "v7, \"fragment\"",
+              "relevant": false
+            },
+            {
+              "index": 55,
+              "instruction": "invoke-static",
+              "output": "v7, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 56,
+              "instruction": "const/4",
+              "output": "v7, 0",
+              "relevant": false
+            },
+            {
+              "index": 57,
+              "instruction": "check-cast",
+              "output": "v7, Landroidx/fragment/app/Fragment;",
+              "relevant": false
+            },
+            {
+              "index": 58,
+              "instruction": "invoke-virtual",
+              "output": "v5, v0, v7, Landroidx/fragment/app/FragmentTransaction;->add(I Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;",
+              "relevant": false
+            },
+            {
+              "index": 59,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 60,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 61,
+              "instruction": "invoke-virtual",
+              "output": "v4, Landroidx/fragment/app/FragmentTransaction;->commit()I",
+              "relevant": false
+            },
+            {
+              "index": 62,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 63,
+              "instruction": "goto",
+              "output": "+12h",
+              "relevant": false
+            },
+            {
+              "index": 64,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lme/zhanghai/android/files/filelist/FileListActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;",
+              "relevant": false
+            },
+            {
+              "index": 65,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 66,
+              "instruction": "invoke-virtual",
+              "output": "v1, v0, Landroidx/fragment/app/FragmentManager;->findFragmentById(I)Landroidx/fragment/app/Fragment;",
+              "relevant": false
+            },
+            {
+              "index": 67,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 68,
+              "instruction": "const-string",
+              "output": "v1, \"null cannot be cast to non-null type me.zhanghai.android.files.filelist.FileListFragment\"",
+              "relevant": false
+            },
+            {
+              "index": 69,
+              "instruction": "invoke-static",
+              "output": "v0, v1, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object; Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 70,
+              "instruction": "check-cast",
+              "output": "v0, Lme/zhanghai/android/files/filelist/FileListFragment;",
+              "relevant": false
+            },
+            {
+              "index": 71,
+              "instruction": "iput-object",
+              "output": "v0, v8, Lme/zhanghai/android/files/filelist/FileListActivity;->fragment Lme/zhanghai/android/files/filelist/FileListFragment;",
+              "relevant": false
+            },
+            {
+              "index": 72,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            }
+          ],
+          "dependencies": [
+            {
+              "from_class": "Landroidx/fragment/app/FragmentManager;",
+              "from_method": "beginTransaction"
+            },
+            {
+              "from_class": "Lme/zhanghai/android/files/filelist/FileListActivity;",
+              "from_method": "getSupportFragmentManager"
+            },
+            {
+              "from_class": "Lme/zhanghai/android/files/filelist/FileListFragment;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lme/zhanghai/android/files/filelist/FileListActivity;",
+              "from_method": "getWindow"
+            },
+            {
+              "from_class": "Landroidx/fragment/app/FragmentTransaction;",
+              "from_method": "add"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setAttributes"
+            },
+            {
+              "from_class": "Lkotlin/jvm/internal/Intrinsics;",
+              "from_method": "checkNotNull"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "getAttributes"
+            },
+            {
+              "from_class": "Lkotlin/jvm/internal/Intrinsics;",
+              "from_method": "checkNotNullExpressionValue"
+            },
+            {
+              "from_class": "Lme/zhanghai/android/files/filelist/FileListActivity;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Lkotlin/jvm/internal/Intrinsics;",
+              "from_method": "checkNotNullExpressionValue"
+            },
+            {
+              "from_class": "Landroidx/fragment/app/FragmentManager;",
+              "from_method": "findFragmentById"
+            },
+            {
+              "from_class": "Lkotlin/jvm/internal/Intrinsics;",
+              "from_method": "throwUninitializedPropertyAccessException"
+            },
+            {
+              "from_class": "Lme/zhanghai/android/files/filelist/FileListFragment$Args;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lme/zhanghai/android/files/filelist/FileListActivity;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Lkotlin/jvm/internal/Reflection;",
+              "from_method": "getOrCreateKotlinClass"
+            },
+            {
+              "from_class": "Landroidx/fragment/app/FragmentTransaction;",
+              "from_method": "commit"
+            },
+            {
+              "from_class": "Lme/zhanghai/android/files/app/AppActivity;",
+              "from_method": "onCreate"
+            },
+            {
+              "from_class": "Lme/zhanghai/android/files/util/ParcelableArgsKt;",
+              "from_method": "putArgs"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setWindowAnimations"
+            },
+            {
+              "from_class": "Lme/zhanghai/android/files/filelist/FileListActivity;",
+              "from_method": "getSupportFragmentManager"
+            }
+          ],
+          "source_code": "\n    protected void onCreate(android.os.Bundle p9)\n    {\n        super.onCreate(p9);\n        try {\n            me.zhanghai.android.files.filelist.FileListFragment v0_3 = this.getWindow();\n            String v1_8 = v0_3.getAttributes();\n        } catch (me.zhanghai.android.files.filelist.FileListFragment v0) {\n            this.findViewById(16908290);\n            if (p9 != null) {\n                me.zhanghai.android.files.filelist.FileListFragment v0_1 = this.getSupportFragmentManager().findFragmentById(16908290);\n                kotlin.jvm.internal.Intrinsics.checkNotNull(v0_1, \"null cannot be cast to non-null type me.zhanghai.android.files.filelist.FileListFragment\");\n                this.fragment = ((me.zhanghai.android.files.filelist.FileListFragment) v0_1);\n            } else {\n                int v3_0 = this.getIntent();\n                kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v3_0, \"getIntent(...)\");\n                this.fragment = ((me.zhanghai.android.files.filelist.FileListFragment) me.zhanghai.android.files.util.ParcelableArgsKt.putArgs(((androidx.fragment.app.Fragment) new me.zhanghai.android.files.filelist.FileListFragment()), ((me.zhanghai.android.files.util.ParcelableArgs) new me.zhanghai.android.files.filelist.FileListFragment$Args(v3_0)), kotlin.jvm.internal.Reflection.getOrCreateKotlinClass(me.zhanghai.android.files.filelist.FileListFragment$Args)));\n                String v1_7 = this.getSupportFragmentManager();\n                kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v1_7, \"getSupportFragmentManager(...)\");\n                int v3 = 0;\n                androidx.fragment.app.FragmentTransaction v4_3 = v1_7.beginTransaction();\n                androidx.fragment.app.FragmentTransaction v5 = v4_3;\n                androidx.fragment.app.Fragment v7_0 = this.fragment;\n                if (v7_0 == null) {\n                    kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(\"fragment\");\n                    v7_0 = 0;\n                }\n                v5.add(16908290, ((androidx.fragment.app.Fragment) v7_0));\n                v4_3.commit();\n            }\n            return;\n        }\n        if (android.os.Build$VERSION.SDK_INT >= 26) {\n            v1_8.type = 2038;\n        }\n        v1_8.flags = 24;\n        v1_8.alpha = 1065353216;\n        v0_3.setAttributes(v1_8);\n        v0_3.setWindowAnimations(me.zhanghai.android.files.R$style.GhostAnimationStyle);\n    }\n"
+        }
+      ],
+      "duration": 19.43
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 26.97
+    },
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 27.14
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 27.68
+    }
+  }
+}

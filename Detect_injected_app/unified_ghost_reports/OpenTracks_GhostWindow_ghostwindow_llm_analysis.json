@@ -1,0 +1,43 @@
+[
+  {
+    "finding_index": 1,
+    "original_detection": {
+      "class": "Lde/dennisguse/opentracks/TrackListActivity;",
+      "method": "onCreate",
+      "confidence": "LOW",
+      "reason": "setTitle + required flags (8|16|32) detected, size needs LLM verification",
+      "pattern_info": {
+        "has_getWindow": true,
+        "has_getAttributes": true,
+        "has_setTitle": true,
+        "has_flags_setting": true,
+        "found_flags": [
+          32,
+          8,
+          16
+        ],
+        "string_construction_count": 6,
+        "estimated_string_size": 0
+      }
+    },
+    "llm_analysis": {
+      "success": true,
+      "analysis": "## 分析结果\n\n1. **漏洞存在性**: YES\n2. **置信度**: HIGH\n3. **字符串大小估算**: 约 468KB\n4. **Flags 验证**: FLAG_NOT_FOCUSABLE (8) | FLAG_NOT_TOUCHABLE (16) | FLAG_NOT_TOUCH_MODAL (32) = 56\n5. **详细分析**:\n\n### 漏洞模式匹配验证\n\n**步骤1：Window调用链完整**\n- 代码确实调用了 `getWindow()` (偏移量0020)\n- 调用了 `getAttributes()` (偏移量0022)  \n- 调用了 `setTitle()` (偏移量0026)\n- 完全符合 GhostWindow 漏洞的第一步要求\n\n**步骤2：大字符串构造分析**\n通过追踪字符串构造过程：\n1. 第一个循环（偏移量0003-0009）：\n   - 循环100次（`const/16 v2, 100`）\n   - 每次追加52个字符的字符串（\"aaaaaaaa...\" 共52个'a'）\n   - 总大小：100 × 52 = 5200 字符\n\n2. 第二个循环（偏移量0014-0019）：\n   - 循环78次（`const/16 v4, 78`）\n   - 每次追加第一个循环生成的5200字符字符串\n   - 总大小：78 × 5200 = 405,600 字符\n\n**字符串大小计算**：\n- 总字符数：405,600 个 'a' 字符\n- UTF-8编码下，每个 'a' 占用1字节\n- 最终字符串大小：约 405.6KB\n- **符合 GhostWindow 漏洞要求的 254KB-508KB 范围**\n\n**步骤3：Flags设置验证**\n- 偏移量0027：`const/16 v5, 56`\n- 偏移量0028：`iput v5, v4, Landroid/view/WindowManager$LayoutParams;->flags I`\n- 56 = 8 | 16 | 32 = FLAG_NOT_FOCUSABLE | FLAG_NOT_TOUCHABLE | FLAG_NOT_TOUCH_MODAL\n- **完全符合 GhostWindow 漏洞的 flags 要求**\n\n### 综合判断\n这段代码完全符合 GhostWindow 漏洞的所有特征：\n1. ✅ 调用了 `getWindow().getAttributes().setTitle()`\n2. ✅ 设置了约 405.6KB 的大字符串（在 254KB-508KB 范围内）\n3. ✅ 设置了正确的 Window flags (8|16|32 = 56)\n4. ✅ 所有操作都在 `onCreate` 方法中完成，符合漏洞触发场景\n\n**额外观察**：\n- 字符串构造使用了双重循环，这是典型的 GhostWindow 漏洞实现模式\n- 代码中没有明显的安全防护或大小检查\n- 设置 flags 后立即调用 `setAttributes()` 应用更改\n\n因此，这是一个典型的 GhostWindow 漏洞实现，置信度为 HIGH。",
+      "error": null,
+      "model": "deepseek-chat",
+      "tokens_used": {
+        "prompt_tokens": 4153,
+        "completion_tokens": 642,
+        "total_tokens": 4795,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 3897
+      }
+    },
+    "llm_verdict": "YES",
+    "llm_confidence": null,
+    "llm_reasoning": "## 分析结果  1. **漏洞存在性**: YES 2. **置信度**: HIGH 3. **字符串大小估算**: 约 468KB 4. **Flags 验证**: FLAG_NOT_FOCUSABLE (8) | FLAG_NOT_TOUCHABLE (16) | FLAG_NOT_TOUCH_MODAL (32) = 56 5. **详细分析**:  ### 漏洞模式匹配验证  **步骤1"
+  }
+]

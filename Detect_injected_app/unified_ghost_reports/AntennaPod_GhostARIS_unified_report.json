@@ -1,0 +1,1423 @@
+{
+  "apk_path": "40apps/AntennaPod_GhostARIS.apk",
+  "apk_name": "AntennaPod_GhostARIS.apk",
+  "total_duration": 85.2,
+  "detectors": {
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class_name": "Lde/danoeh/antennapod/activity/MainActivity;",
+          "method_name": "onCreate",
+          "flags": {
+            "has_not_touchable": true,
+            "has_not_focusable": true,
+            "found_flags": [
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_FOCUSABLE"
+            ]
+          },
+          "alpha": {
+            "has_alpha_1": true
+          },
+          "animation": {
+            "has_long_animation": false,
+            "resource_names": [],
+            "durations": []
+          },
+          "slice_id": 0,
+          "confidence": "HIGH"
+        }
+      ],
+      "code_slices": [
+        {
+          "method_signature": "Lde/danoeh/antennapod/activity/MainActivity;.onCreate(Landroid/os/Bundle;)V",
+          "instructions": [
+            {
+              "index": 0,
+              "instruction": "invoke-static",
+              "output": "v8, Lde/danoeh/antennapod/ui/common/ThemeSwitcher;->getNoTitleTheme(Landroid/content/Context;)I",
+              "relevant": false
+            },
+            {
+              "index": 1,
+              "instruction": "move-result",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 2,
+              "instruction": "iput",
+              "output": "v0, v8, Lde/danoeh/antennapod/activity/MainActivity;->lastTheme I",
+              "relevant": false
+            },
+            {
+              "index": 3,
+              "instruction": "iget",
+              "output": "v0, v8, Lde/danoeh/antennapod/activity/MainActivity;->lastTheme I",
+              "relevant": false
+            },
+            {
+              "index": 4,
+              "instruction": "invoke-virtual",
+              "output": "v8, v0, Lde/danoeh/antennapod/activity/MainActivity;->setTheme(I)V",
+              "relevant": false
+            },
+            {
+              "index": 5,
+              "instruction": "const/4",
+              "output": "v0, 0",
+              "relevant": false
+            },
+            {
+              "index": 6,
+              "instruction": "if-eqz",
+              "output": "v9, +00bh",
+              "relevant": false
+            },
+            {
+              "index": 7,
+              "instruction": "const-string",
+              "output": "v1, \"generated_view_id\"",
+              "relevant": false
+            },
+            {
+              "index": 8,
+              "instruction": "invoke-virtual",
+              "output": "v9, v1, v0, Landroid/os/Bundle;->getInt(Ljava/lang/String; I)I",
+              "relevant": false
+            },
+            {
+              "index": 9,
+              "instruction": "move-result",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 10,
+              "instruction": "invoke-direct",
+              "output": "v8, v1, Lde/danoeh/antennapod/activity/MainActivity;->ensureGeneratedViewIdGreaterThan(I)V",
+              "relevant": false
+            },
+            {
+              "index": 11,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lde/danoeh/antennapod/activity/MainActivity;->getWindow()Landroid/view/Window;",
+              "relevant": true
+            },
+            {
+              "index": 12,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 13,
+              "instruction": "invoke-static",
+              "output": "v1, v0, Landroidx/core/view/WindowCompat;->setDecorFitsSystemWindows(Landroid/view/Window; Z)V",
+              "relevant": false
+            },
+            {
+              "index": 14,
+              "instruction": "invoke-super",
+              "output": "v8, v9, Lde/danoeh/antennapod/playback/cast/CastEnabledActivity;->onCreate(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 15,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lde/danoeh/antennapod/activity/MainActivity;->getWindow()Landroid/view/Window;",
+              "relevant": true
+            },
+            {
+              "index": 16,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 17,
+              "instruction": "invoke-virtual",
+              "output": "v1, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;",
+              "relevant": true
+            },
+            {
+              "index": 18,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 19,
+              "instruction": "sget",
+              "output": "v3, Landroid/os/Build$VERSION;->SDK_INT I",
+              "relevant": false
+            },
+            {
+              "index": 20,
+              "instruction": "const/16",
+              "output": "v4, 26",
+              "relevant": false
+            },
+            {
+              "index": 21,
+              "instruction": "if-lt",
+              "output": "v3, v4, +006h",
+              "relevant": false
+            },
+            {
+              "index": 22,
+              "instruction": "const/16",
+              "output": "v3, 2038",
+              "relevant": false
+            },
+            {
+              "index": 23,
+              "instruction": "iput",
+              "output": "v3, v2, Landroid/view/WindowManager$LayoutParams;->type I",
+              "relevant": false
+            },
+            {
+              "index": 24,
+              "instruction": "const/16",
+              "output": "v3, 24",
+              "relevant": false
+            },
+            {
+              "index": 25,
+              "instruction": "iput",
+              "output": "v3, v2, Landroid/view/WindowManager$LayoutParams;->flags I",
+              "relevant": false
+            },
+            {
+              "index": 26,
+              "instruction": "const/high16",
+              "output": "v3, 1065353216",
+              "relevant": false
+            },
+            {
+              "index": 27,
+              "instruction": "iput",
+              "output": "v3, v2, Landroid/view/WindowManager$LayoutParams;->alpha F",
+              "relevant": false
+            },
+            {
+              "index": 28,
+              "instruction": "invoke-virtual",
+              "output": "v1, v2, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V",
+              "relevant": true
+            },
+            {
+              "index": 29,
+              "instruction": "sget",
+              "output": "v3, Lde/danoeh/antennapod/R$style;->GhostAnimationStyle I",
+              "relevant": false
+            },
+            {
+              "index": 30,
+              "instruction": "invoke-virtual",
+              "output": "v1, v3, Landroid/view/Window;->setWindowAnimations(I)V",
+              "relevant": true
+            },
+            {
+              "index": 31,
+              "instruction": "goto",
+              "output": "+2h",
+              "relevant": false
+            },
+            {
+              "index": 32,
+              "instruction": "move-exception",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 33,
+              "instruction": "sget",
+              "output": "v1, Lde/danoeh/antennapod/R$layout;->main I",
+              "relevant": false
+            },
+            {
+              "index": 34,
+              "instruction": "invoke-virtual",
+              "output": "v8, v1, Lde/danoeh/antennapod/activity/MainActivity;->setContentView(I)V",
+              "relevant": false
+            },
+            {
+              "index": 35,
+              "instruction": "iget-object",
+              "output": "v1, v8, Lde/danoeh/antennapod/activity/MainActivity;->recycledViewPool Landroidx/recyclerview/widget/RecyclerView$RecycledViewPool;",
+              "relevant": false
+            },
+            {
+              "index": 36,
+              "instruction": "sget",
+              "output": "v2, Lde/danoeh/antennapod/R$id;->view_type_episode_item I",
+              "relevant": false
+            },
+            {
+              "index": 37,
+              "instruction": "const/16",
+              "output": "v3, 25",
+              "relevant": false
+            },
+            {
+              "index": 38,
+              "instruction": "invoke-virtual",
+              "output": "v1, v2, v3, Landroidx/recyclerview/widget/RecyclerView$RecycledViewPool;->setMaxRecycledViews(I I)V",
+              "relevant": false
+            },
+            {
+              "index": 39,
+              "instruction": "invoke-direct",
+              "output": "v8, Lde/danoeh/antennapod/activity/MainActivity;->checkFirstLaunch()V",
+              "relevant": false
+            },
+            {
+              "index": 40,
+              "instruction": "sget",
+              "output": "v1, Lde/danoeh/antennapod/R$id;->drawer_layout I",
+              "relevant": false
+            },
+            {
+              "index": 41,
+              "instruction": "invoke-virtual",
+              "output": "v8, v1, Lde/danoeh/antennapod/activity/MainActivity;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 42,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 43,
+              "instruction": "check-cast",
+              "output": "v1, Landroidx/drawerlayout/widget/DrawerLayout;",
+              "relevant": false
+            },
+            {
+              "index": 44,
+              "instruction": "iput-object",
+              "output": "v1, v8, Lde/danoeh/antennapod/activity/MainActivity;->drawerLayout Landroidx/drawerlayout/widget/DrawerLayout;",
+              "relevant": false
+            },
+            {
+              "index": 45,
+              "instruction": "sget",
+              "output": "v1, Lde/danoeh/antennapod/R$id;->navDrawerFragment I",
+              "relevant": false
+            },
+            {
+              "index": 46,
+              "instruction": "invoke-virtual",
+              "output": "v8, v1, Lde/danoeh/antennapod/activity/MainActivity;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 47,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 48,
+              "instruction": "iput-object",
+              "output": "v1, v8, Lde/danoeh/antennapod/activity/MainActivity;->navDrawer Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 49,
+              "instruction": "new-instance",
+              "output": "v1, Lde/danoeh/antennapod/activity/MainActivity$1;",
+              "relevant": false
+            },
+            {
+              "index": 50,
+              "instruction": "sget",
+              "output": "v2, Lde/danoeh/antennapod/R$id;->bottomNavigationView I",
+              "relevant": false
+            },
+            {
+              "index": 51,
+              "instruction": "invoke-virtual",
+              "output": "v8, v2, Lde/danoeh/antennapod/activity/MainActivity;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 52,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 53,
+              "instruction": "check-cast",
+              "output": "v2, Lcom/google/android/material/bottomnavigation/BottomNavigationView;",
+              "relevant": false
+            },
+            {
+              "index": 54,
+              "instruction": "invoke-direct",
+              "output": "v1, v8, v2, Lde/danoeh/antennapod/activity/MainActivity$1;-><init>(Lde/danoeh/antennapod/activity/MainActivity; Lcom/google/android/material/bottomnavigation/BottomNavigationView;)V",
+              "relevant": false
+            },
+            {
+              "index": 55,
+              "instruction": "iput-object",
+              "output": "v1, v8, Lde/danoeh/antennapod/activity/MainActivity;->bottomNavigation Lde/danoeh/antennapod/ui/screen/drawer/BottomNavigation;",
+              "relevant": false
+            },
+            {
+              "index": 56,
+              "instruction": "invoke-static",
+              "output": "Lde/danoeh/antennapod/storage/preferences/UserPreferences;->isBottomNavigationEnabled()Z",
+              "relevant": false
+            },
+            {
+              "index": 57,
+              "instruction": "move-result",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 58,
+              "instruction": "const/4",
+              "output": "v2, 0",
+              "relevant": false
+            },
+            {
+              "index": 59,
+              "instruction": "if-eqz",
+              "output": "v1, +021h",
+              "relevant": false
+            },
+            {
+              "index": 60,
+              "instruction": "iget-object",
+              "output": "v1, v8, Lde/danoeh/antennapod/activity/MainActivity;->bottomNavigation Lde/danoeh/antennapod/ui/screen/drawer/BottomNavigation;",
+              "relevant": false
+            },
+            {
+              "index": 61,
+              "instruction": "invoke-virtual",
+              "output": "v1, Lde/danoeh/antennapod/ui/screen/drawer/BottomNavigation;->buildMenu()V",
+              "relevant": false
+            },
+            {
+              "index": 62,
+              "instruction": "iget-object",
+              "output": "v1, v8, Lde/danoeh/antennapod/activity/MainActivity;->drawerLayout Landroidx/drawerlayout/widget/DrawerLayout;",
+              "relevant": false
+            },
+            {
+              "index": 63,
+              "instruction": "if-nez",
+              "output": "v1, +00ah",
+              "relevant": false
+            },
+            {
+              "index": 64,
+              "instruction": "iget-object",
+              "output": "v1, v8, Lde/danoeh/antennapod/activity/MainActivity;->navDrawer Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 65,
+              "instruction": "const/16",
+              "output": "v3, 8",
+              "relevant": false
+            },
+            {
+              "index": 66,
+              "instruction": "invoke-virtual",
+              "output": "v1, v3, Landroid/view/View;->setVisibility(I)V",
+              "relevant": false
+            },
+            {
+              "index": 67,
+              "instruction": "goto",
+              "output": "+7h",
+              "relevant": false
+            },
+            {
+              "index": 68,
+              "instruction": "iget-object",
+              "output": "v1, v8, Lde/danoeh/antennapod/activity/MainActivity;->drawerLayout Landroidx/drawerlayout/widget/DrawerLayout;",
+              "relevant": false
+            },
+            {
+              "index": 69,
+              "instruction": "const/4",
+              "output": "v3, 1",
+              "relevant": false
+            },
+            {
+              "index": 70,
+              "instruction": "invoke-virtual",
+              "output": "v1, v3, Landroidx/drawerlayout/widget/DrawerLayout;->setDrawerLockMode(I)V",
+              "relevant": false
+            },
+            {
+              "index": 71,
+              "instruction": "iput-object",
+              "output": "v2, v8, Lde/danoeh/antennapod/activity/MainActivity;->drawerLayout Landroidx/drawerlayout/widget/DrawerLayout;",
+              "relevant": false
+            },
+            {
+              "index": 72,
+              "instruction": "iget-object",
+              "output": "v1, v8, Lde/danoeh/antennapod/activity/MainActivity;->bottomNavigation Lde/danoeh/antennapod/ui/screen/drawer/BottomNavigation;",
+              "relevant": false
+            },
+            {
+              "index": 73,
+              "instruction": "invoke-virtual",
+              "output": "v1, Lde/danoeh/antennapod/ui/screen/drawer/BottomNavigation;->onCreateView()V",
+              "relevant": false
+            },
+            {
+              "index": 74,
+              "instruction": "goto",
+              "output": "+bh",
+              "relevant": false
+            },
+            {
+              "index": 75,
+              "instruction": "iget-object",
+              "output": "v1, v8, Lde/danoeh/antennapod/activity/MainActivity;->bottomNavigation Lde/danoeh/antennapod/ui/screen/drawer/BottomNavigation;",
+              "relevant": false
+            },
+            {
+              "index": 76,
+              "instruction": "invoke-virtual",
+              "output": "v1, Lde/danoeh/antennapod/ui/screen/drawer/BottomNavigation;->hide()V",
+              "relevant": false
+            },
+            {
+              "index": 77,
+              "instruction": "iput-object",
+              "output": "v2, v8, Lde/danoeh/antennapod/activity/MainActivity;->bottomNavigation Lde/danoeh/antennapod/ui/screen/drawer/BottomNavigation;",
+              "relevant": false
+            },
+            {
+              "index": 78,
+              "instruction": "invoke-direct",
+              "output": "v8, Lde/danoeh/antennapod/activity/MainActivity;->setNavDrawerSize()V",
+              "relevant": false
+            },
+            {
+              "index": 79,
+              "instruction": "new-instance",
+              "output": "v1, Lde/danoeh/antennapod/activity/MainActivity$OpenDefaultPageBackPressedCallback;",
+              "relevant": false
+            },
+            {
+              "index": 80,
+              "instruction": "invoke-direct",
+              "output": "v1, v8, Lde/danoeh/antennapod/activity/MainActivity$OpenDefaultPageBackPressedCallback;-><init>(Lde/danoeh/antennapod/activity/MainActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 81,
+              "instruction": "iput-object",
+              "output": "v1, v8, Lde/danoeh/antennapod/activity/MainActivity;->openDefaultPageBackPressedCallback Landroidx/activity/OnBackPressedCallback;",
+              "relevant": false
+            },
+            {
+              "index": 82,
+              "instruction": "sget",
+              "output": "v1, Lde/danoeh/antennapod/R$id;->main_view I",
+              "relevant": false
+            },
+            {
+              "index": 83,
+              "instruction": "invoke-virtual",
+              "output": "v8, v1, Lde/danoeh/antennapod/activity/MainActivity;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 84,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 85,
+              "instruction": "new-instance",
+              "output": "v3, Lde/danoeh/antennapod/activity/MainActivity$$ExternalSyntheticLambda2;",
+              "relevant": false
+            },
+            {
+              "index": 86,
+              "instruction": "invoke-direct",
+              "output": "v3, v8, Lde/danoeh/antennapod/activity/MainActivity$$ExternalSyntheticLambda2;-><init>(Lde/danoeh/antennapod/activity/MainActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 87,
+              "instruction": "invoke-static",
+              "output": "v1, v3, Landroidx/core/view/ViewCompat;->setOnApplyWindowInsetsListener(Landroid/view/View; Landroidx/core/view/OnApplyWindowInsetsListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 88,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lde/danoeh/antennapod/activity/MainActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;",
+              "relevant": false
+            },
+            {
+              "index": 89,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 90,
+              "instruction": "const-string",
+              "output": "v3, \"main\"",
+              "relevant": false
+            },
+            {
+              "index": 91,
+              "instruction": "invoke-virtual",
+              "output": "v1, v3, Landroidx/fragment/app/FragmentManager;->findFragmentByTag(Ljava/lang/String;)Landroidx/fragment/app/Fragment;",
+              "relevant": false
+            },
+            {
+              "index": 92,
+              "instruction": "move-result-object",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 93,
+              "instruction": "if-nez",
+              "output": "v3, +03dh",
+              "relevant": false
+            },
+            {
+              "index": 94,
+              "instruction": "const-string",
+              "output": "v3, \"remember\"",
+              "relevant": false
+            },
+            {
+              "index": 95,
+              "instruction": "invoke-static",
+              "output": "Lde/danoeh/antennapod/storage/preferences/UserPreferences;->getDefaultPage()Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 96,
+              "instruction": "move-result-object",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 97,
+              "instruction": "invoke-virtual",
+              "output": "v3, v4, Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+              "relevant": false
+            },
+            {
+              "index": 98,
+              "instruction": "move-result",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 99,
+              "instruction": "if-nez",
+              "output": "v3, +00ah",
+              "relevant": false
+            },
+            {
+              "index": 100,
+              "instruction": "invoke-static",
+              "output": "Lde/danoeh/antennapod/storage/preferences/UserPreferences;->getDefaultPage()Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 101,
+              "instruction": "move-result-object",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 102,
+              "instruction": "invoke-virtual",
+              "output": "v8, v3, v2, Lde/danoeh/antennapod/activity/MainActivity;->loadFragment(Ljava/lang/String; Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 103,
+              "instruction": "goto",
+              "output": "+28h",
+              "relevant": false
+            },
+            {
+              "index": 104,
+              "instruction": "invoke-static",
+              "output": "v8, Lde/danoeh/antennapod/ui/screen/drawer/NavDrawerFragment;->getLastNavFragment(Landroid/content/Context;)Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 105,
+              "instruction": "move-result-object",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 106,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lde/danoeh/antennapod/activity/MainActivity;->getResources()Landroid/content/res/Resources;",
+              "relevant": false
+            },
+            {
+              "index": 107,
+              "instruction": "move-result-object",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 108,
+              "instruction": "sget",
+              "output": "v5, Lde/danoeh/antennapod/R$array;->nav_drawer_section_tags I",
+              "relevant": false
+            },
+            {
+              "index": 109,
+              "instruction": "invoke-virtual",
+              "output": "v4, v5, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 110,
+              "instruction": "move-result-object",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 111,
+              "instruction": "invoke-static",
+              "output": "v4, v3, Lorg/apache/commons/lang3/ArrayUtils;->contains([Ljava/lang/Object; Ljava/lang/Object;)Z",
+              "relevant": false
+            },
+            {
+              "index": 112,
+              "instruction": "move-result",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 113,
+              "instruction": "if-eqz",
+              "output": "v4, +006h",
+              "relevant": false
+            },
+            {
+              "index": 114,
+              "instruction": "invoke-virtual",
+              "output": "v8, v3, v2, Lde/danoeh/antennapod/activity/MainActivity;->loadFragment(Ljava/lang/String; Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 115,
+              "instruction": "goto",
+              "output": "+10h",
+              "relevant": false
+            },
+            {
+              "index": 116,
+              "instruction": "invoke-static",
+              "output": "v3, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I",
+              "relevant": false
+            },
+            {
+              "index": 117,
+              "instruction": "move-result",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 118,
+              "instruction": "int-to-long",
+              "output": "v4, v4",
+              "relevant": false
+            },
+            {
+              "index": 119,
+              "instruction": "invoke-virtual",
+              "output": "v8, v4, v5, v2, Lde/danoeh/antennapod/activity/MainActivity;->loadFeedFragmentById(J Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 120,
+              "instruction": "goto",
+              "output": "+7h",
+              "relevant": false
+            },
+            {
+              "index": 121,
+              "instruction": "move-exception",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 122,
+              "instruction": "const-string",
+              "output": "v5, \"HomeFragment\"",
+              "relevant": false
+            },
+            {
+              "index": 123,
+              "instruction": "invoke-virtual",
+              "output": "v8, v5, v2, Lde/danoeh/antennapod/activity/MainActivity;->loadFragment(Ljava/lang/String; Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 124,
+              "instruction": "invoke-virtual",
+              "output": "v1, Landroidx/fragment/app/FragmentManager;->beginTransaction()Landroidx/fragment/app/FragmentTransaction;",
+              "relevant": false
+            },
+            {
+              "index": 125,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 126,
+              "instruction": "new-instance",
+              "output": "v3, Lde/danoeh/antennapod/ui/screen/drawer/NavDrawerFragment;",
+              "relevant": false
+            },
+            {
+              "index": 127,
+              "instruction": "invoke-direct",
+              "output": "v3, Lde/danoeh/antennapod/ui/screen/drawer/NavDrawerFragment;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 128,
+              "instruction": "sget",
+              "output": "v4, Lde/danoeh/antennapod/R$id;->navDrawerFragment I",
+              "relevant": false
+            },
+            {
+              "index": 129,
+              "instruction": "const-string",
+              "output": "v5, \"NavDrawerFragment\"",
+              "relevant": false
+            },
+            {
+              "index": 130,
+              "instruction": "invoke-virtual",
+              "output": "v2, v4, v3, v5, Landroidx/fragment/app/FragmentTransaction;->replace(I Landroidx/fragment/app/Fragment; Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;",
+              "relevant": false
+            },
+            {
+              "index": 131,
+              "instruction": "new-instance",
+              "output": "v4, Lde/danoeh/antennapod/ui/screen/playback/audio/AudioPlayerFragment;",
+              "relevant": false
+            },
+            {
+              "index": 132,
+              "instruction": "invoke-direct",
+              "output": "v4, Lde/danoeh/antennapod/ui/screen/playback/audio/AudioPlayerFragment;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 133,
+              "instruction": "sget",
+              "output": "v5, Lde/danoeh/antennapod/R$id;->audioplayerFragment I",
+              "relevant": false
+            },
+            {
+              "index": 134,
+              "instruction": "const-string",
+              "output": "v6, \"AudioPlayerFragment\"",
+              "relevant": false
+            },
+            {
+              "index": 135,
+              "instruction": "invoke-virtual",
+              "output": "v2, v5, v4, v6, Landroidx/fragment/app/FragmentTransaction;->replace(I Landroidx/fragment/app/Fragment; Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;",
+              "relevant": false
+            },
+            {
+              "index": 136,
+              "instruction": "invoke-virtual",
+              "output": "v2, Landroidx/fragment/app/FragmentTransaction;->commit()I",
+              "relevant": false
+            },
+            {
+              "index": 137,
+              "instruction": "sget",
+              "output": "v5, Lde/danoeh/antennapod/R$id;->audioplayerFragment I",
+              "relevant": false
+            },
+            {
+              "index": 138,
+              "instruction": "invoke-virtual",
+              "output": "v8, v5, Lde/danoeh/antennapod/activity/MainActivity;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 139,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 140,
+              "instruction": "check-cast",
+              "output": "v5, Landroidx/fragment/app/FragmentContainerView;",
+              "relevant": false
+            },
+            {
+              "index": 141,
+              "instruction": "invoke-static",
+              "output": "v5, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->from(Landroid/view/View;)Lcom/google/android/material/bottomsheet/BottomSheetBehavior;",
+              "relevant": false
+            },
+            {
+              "index": 142,
+              "instruction": "move-result-object",
+              "output": "v6",
+              "relevant": false
+            },
+            {
+              "index": 143,
+              "instruction": "check-cast",
+              "output": "v6, Lde/danoeh/antennapod/ui/view/LockableBottomSheetBehavior;",
+              "relevant": false
+            },
+            {
+              "index": 144,
+              "instruction": "iput-object",
+              "output": "v6, v8, Lde/danoeh/antennapod/activity/MainActivity;->sheetBehavior Lde/danoeh/antennapod/ui/view/LockableBottomSheetBehavior;",
+              "relevant": false
+            },
+            {
+              "index": 145,
+              "instruction": "iget-object",
+              "output": "v6, v8, Lde/danoeh/antennapod/activity/MainActivity;->sheetBehavior Lde/danoeh/antennapod/ui/view/LockableBottomSheetBehavior;",
+              "relevant": false
+            },
+            {
+              "index": 146,
+              "instruction": "invoke-virtual",
+              "output": "v6, v0, Lde/danoeh/antennapod/ui/view/LockableBottomSheetBehavior;->setHideable(Z)V",
+              "relevant": false
+            },
+            {
+              "index": 147,
+              "instruction": "iget-object",
+              "output": "v6, v8, Lde/danoeh/antennapod/activity/MainActivity;->sheetBehavior Lde/danoeh/antennapod/ui/view/LockableBottomSheetBehavior;",
+              "relevant": false
+            },
+            {
+              "index": 148,
+              "instruction": "iget-object",
+              "output": "v7, v8, Lde/danoeh/antennapod/activity/MainActivity;->bottomSheetCallback Lcom/google/android/material/bottomsheet/BottomSheetBehavior$BottomSheetCallback;",
+              "relevant": false
+            },
+            {
+              "index": 149,
+              "instruction": "invoke-virtual",
+              "output": "v6, v7, Lde/danoeh/antennapod/ui/view/LockableBottomSheetBehavior;->addBottomSheetCallback(Lcom/google/android/material/bottomsheet/BottomSheetBehavior$BottomSheetCallback;)V",
+              "relevant": false
+            },
+            {
+              "index": 150,
+              "instruction": "new-instance",
+              "output": "v6, Lde/danoeh/antennapod/ui/view/BottomSheetBackPressedCallback;",
+              "relevant": false
+            },
+            {
+              "index": 151,
+              "instruction": "iget-object",
+              "output": "v7, v8, Lde/danoeh/antennapod/activity/MainActivity;->sheetBehavior Lde/danoeh/antennapod/ui/view/LockableBottomSheetBehavior;",
+              "relevant": false
+            },
+            {
+              "index": 152,
+              "instruction": "invoke-direct",
+              "output": "v6, v0, v7, v5, Lde/danoeh/antennapod/ui/view/BottomSheetBackPressedCallback;-><init>(Z Lcom/google/android/material/bottomsheet/BottomSheetBehavior; Landroid/view/View;)V",
+              "relevant": false
+            },
+            {
+              "index": 153,
+              "instruction": "iput-object",
+              "output": "v6, v8, Lde/danoeh/antennapod/activity/MainActivity;->bottomSheetBackPressedCallback Lde/danoeh/antennapod/ui/view/BottomSheetBackPressedCallback;",
+              "relevant": false
+            },
+            {
+              "index": 154,
+              "instruction": "invoke-static",
+              "output": "Lde/danoeh/antennapod/net/download/serviceinterface/FeedUpdateManager;->getInstance()Lde/danoeh/antennapod/net/download/serviceinterface/FeedUpdateManager;",
+              "relevant": false
+            },
+            {
+              "index": 155,
+              "instruction": "move-result-object",
+              "output": "v6",
+              "relevant": false
+            },
+            {
+              "index": 156,
+              "instruction": "invoke-virtual",
+              "output": "v6, v8, v0, Lde/danoeh/antennapod/net/download/serviceinterface/FeedUpdateManager;->restartUpdateAlarm(Landroid/content/Context; Z)V",
+              "relevant": false
+            },
+            {
+              "index": 157,
+              "instruction": "invoke-static",
+              "output": "Lde/danoeh/antennapod/net/sync/serviceinterface/SynchronizationQueue;->getInstance()Lde/danoeh/antennapod/net/sync/serviceinterface/SynchronizationQueue;",
+              "relevant": false
+            },
+            {
+              "index": 158,
+              "instruction": "move-result-object",
+              "output": "v6",
+              "relevant": false
+            },
+            {
+              "index": 159,
+              "instruction": "invoke-virtual",
+              "output": "v6, Lde/danoeh/antennapod/net/sync/serviceinterface/SynchronizationQueue;->syncIfNotSyncedRecently()V",
+              "relevant": false
+            },
+            {
+              "index": 160,
+              "instruction": "invoke-static",
+              "output": "v8, v0, Lde/danoeh/antennapod/storage/importexport/AutomaticDatabaseExportWorker;->enqueueIfNeeded(Landroid/content/Context; Z)V",
+              "relevant": false
+            },
+            {
+              "index": 161,
+              "instruction": "invoke-static",
+              "output": "v8, Lde/danoeh/antennapod/storage/databasemaintenanceservice/DatabaseMaintenanceWorker;->enqueueIfNeeded(Landroid/content/Context;)V",
+              "relevant": false
+            },
+            {
+              "index": 162,
+              "instruction": "invoke-static",
+              "output": "v8, Landroidx/work/WorkManager;->getInstance(Landroid/content/Context;)Landroidx/work/WorkManager;",
+              "relevant": false
+            },
+            {
+              "index": 163,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 164,
+              "instruction": "const-string",
+              "output": "v6, \"feedUpdate\"",
+              "relevant": false
+            },
+            {
+              "index": 165,
+              "instruction": "invoke-virtual",
+              "output": "v0, v6, Landroidx/work/WorkManager;->getWorkInfosByTagLiveData(Ljava/lang/String;)Landroidx/lifecycle/LiveData;",
+              "relevant": false
+            },
+            {
+              "index": 166,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 167,
+              "instruction": "new-instance",
+              "output": "v6, Lde/danoeh/antennapod/activity/MainActivity$$ExternalSyntheticLambda3;",
+              "relevant": false
+            },
+            {
+              "index": 168,
+              "instruction": "invoke-direct",
+              "output": "v6, Lde/danoeh/antennapod/activity/MainActivity$$ExternalSyntheticLambda3;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 169,
+              "instruction": "invoke-virtual",
+              "output": "v0, v8, v6, Landroidx/lifecycle/LiveData;->observe(Landroidx/lifecycle/LifecycleOwner; Landroidx/lifecycle/Observer;)V",
+              "relevant": false
+            },
+            {
+              "index": 170,
+              "instruction": "invoke-static",
+              "output": "v8, Landroidx/work/WorkManager;->getInstance(Landroid/content/Context;)Landroidx/work/WorkManager;",
+              "relevant": false
+            },
+            {
+              "index": 171,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 172,
+              "instruction": "const-string",
+              "output": "v6, \"episodeDownload\"",
+              "relevant": false
+            },
+            {
+              "index": 173,
+              "instruction": "invoke-virtual",
+              "output": "v0, v6, Landroidx/work/WorkManager;->getWorkInfosByTagLiveData(Ljava/lang/String;)Landroidx/lifecycle/LiveData;",
+              "relevant": false
+            },
+            {
+              "index": 174,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 175,
+              "instruction": "new-instance",
+              "output": "v6, Lde/danoeh/antennapod/activity/MainActivity$$ExternalSyntheticLambda4;",
+              "relevant": false
+            },
+            {
+              "index": 176,
+              "instruction": "invoke-direct",
+              "output": "v6, Lde/danoeh/antennapod/activity/MainActivity$$ExternalSyntheticLambda4;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 177,
+              "instruction": "invoke-virtual",
+              "output": "v0, v8, v6, Landroidx/lifecycle/LiveData;->observe(Landroidx/lifecycle/LifecycleOwner; Landroidx/lifecycle/Observer;)V",
+              "relevant": false
+            },
+            {
+              "index": 178,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            }
+          ],
+          "dependencies": [
+            {
+              "from_class": "Lde/danoeh/antennapod/net/sync/serviceinterface/SynchronizationQueue;",
+              "from_method": "syncIfNotSyncedRecently"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setAttributes"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity$$ExternalSyntheticLambda3;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity$$ExternalSyntheticLambda4;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Landroidx/fragment/app/FragmentManager;",
+              "from_method": "beginTransaction"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/net/download/serviceinterface/FeedUpdateManager;",
+              "from_method": "restartUpdateAlarm"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/storage/databasemaintenanceservice/DatabaseMaintenanceWorker;",
+              "from_method": "enqueueIfNeeded"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "setTheme"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setWindowAnimations"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "getSupportFragmentManager"
+            },
+            {
+              "from_class": "Landroidx/core/view/WindowCompat;",
+              "from_method": "setDecorFitsSystemWindows"
+            },
+            {
+              "from_class": "Landroidx/lifecycle/LiveData;",
+              "from_method": "observe"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/net/download/serviceinterface/FeedUpdateManager;",
+              "from_method": "getInstance"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "getWindow"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "getResources"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "setContentView"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/storage/preferences/UserPreferences;",
+              "from_method": "getDefaultPage"
+            },
+            {
+              "from_class": "Landroidx/lifecycle/LiveData;",
+              "from_method": "observe"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "getAttributes"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/ui/screen/drawer/NavDrawerFragment;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "loadFragment"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "checkFirstLaunch"
+            },
+            {
+              "from_class": "Landroidx/fragment/app/FragmentManager;",
+              "from_method": "findFragmentByTag"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity$1;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Landroidx/work/WorkManager;",
+              "from_method": "getWorkInfosByTagLiveData"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/storage/importexport/AutomaticDatabaseExportWorker;",
+              "from_method": "enqueueIfNeeded"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/ui/common/ThemeSwitcher;",
+              "from_method": "getNoTitleTheme"
+            },
+            {
+              "from_class": "Landroidx/recyclerview/widget/RecyclerView$RecycledViewPool;",
+              "from_method": "setMaxRecycledViews"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "loadFragment"
+            },
+            {
+              "from_class": "Landroidx/fragment/app/FragmentTransaction;",
+              "from_method": "replace"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/ui/view/LockableBottomSheetBehavior;",
+              "from_method": "addBottomSheetCallback"
+            },
+            {
+              "from_class": "Landroidx/work/WorkManager;",
+              "from_method": "getInstance"
+            },
+            {
+              "from_class": "Landroid/view/View;",
+              "from_method": "setVisibility"
+            },
+            {
+              "from_class": "Landroidx/drawerlayout/widget/DrawerLayout;",
+              "from_method": "setDrawerLockMode"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/ui/screen/drawer/BottomNavigation;",
+              "from_method": "hide"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/ui/screen/playback/audio/AudioPlayerFragment;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "setNavDrawerSize"
+            },
+            {
+              "from_class": "Landroidx/fragment/app/FragmentTransaction;",
+              "from_method": "commit"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/storage/preferences/UserPreferences;",
+              "from_method": "getDefaultPage"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/ui/view/BottomSheetBackPressedCallback;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity$OpenDefaultPageBackPressedCallback;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Landroidx/core/view/ViewCompat;",
+              "from_method": "setOnApplyWindowInsetsListener"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/ui/view/LockableBottomSheetBehavior;",
+              "from_method": "setHideable"
+            },
+            {
+              "from_class": "Landroidx/fragment/app/FragmentTransaction;",
+              "from_method": "replace"
+            },
+            {
+              "from_class": "Landroid/content/res/Resources;",
+              "from_method": "getStringArray"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/net/sync/serviceinterface/SynchronizationQueue;",
+              "from_method": "getInstance"
+            },
+            {
+              "from_class": "Landroidx/work/WorkManager;",
+              "from_method": "getWorkInfosByTagLiveData"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;",
+              "from_method": "from"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "getWindow"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/playback/cast/CastEnabledActivity;",
+              "from_method": "onCreate"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/ui/screen/drawer/BottomNavigation;",
+              "from_method": "onCreateView"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity$$ExternalSyntheticLambda2;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Ljava/lang/String;",
+              "from_method": "equals"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/ui/screen/drawer/BottomNavigation;",
+              "from_method": "buildMenu"
+            },
+            {
+              "from_class": "Lorg/apache/commons/lang3/ArrayUtils;",
+              "from_method": "contains"
+            },
+            {
+              "from_class": "Ljava/lang/Integer;",
+              "from_method": "parseInt"
+            },
+            {
+              "from_class": "Landroidx/work/WorkManager;",
+              "from_method": "getInstance"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/ui/screen/drawer/NavDrawerFragment;",
+              "from_method": "getLastNavFragment"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "loadFragment"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/storage/preferences/UserPreferences;",
+              "from_method": "isBottomNavigationEnabled"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "ensureGeneratedViewIdGreaterThan"
+            },
+            {
+              "from_class": "Landroid/os/Bundle;",
+              "from_method": "getInt"
+            },
+            {
+              "from_class": "Lde/danoeh/antennapod/activity/MainActivity;",
+              "from_method": "loadFeedFragmentById"
+            }
+          ],
+          "source_code": "\n    public void onCreate(android.os.Bundle p9)\n    {\n        this.lastTheme = de.danoeh.antennapod.ui.common.ThemeSwitcher.getNoTitleTheme(this);\n        this.setTheme(this.lastTheme);\n        if (p9 != null) {\n            this.ensureGeneratedViewIdGreaterThan(p9.getInt(\"generated_view_id\", 0));\n        }\n        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(this.getWindow(), 0);\n        super.onCreate(p9);\n        try {\n            de.danoeh.antennapod.ui.screen.drawer.BottomNavigation v1_1 = this.getWindow();\n            androidx.fragment.app.FragmentTransaction v2_1 = v1_1.getAttributes();\n        } catch (de.danoeh.antennapod.ui.screen.drawer.BottomNavigation v1) {\n            this.setContentView(de.danoeh.antennapod.R$layout.main);\n            this.recycledViewPool.setMaxRecycledViews(de.danoeh.antennapod.R$id.view_type_episode_item, 25);\n            this.checkFirstLaunch();\n            this.drawerLayout = ((androidx.drawerlayout.widget.DrawerLayout) this.findViewById(de.danoeh.antennapod.R$id.drawer_layout));\n            this.navDrawer = this.findViewById(de.danoeh.antennapod.R$id.navDrawerFragment);\n            this.bottomNavigation = new de.danoeh.antennapod.activity.MainActivity$1(this, ((com.google.android.material.bottomnavigation.BottomNavigationView) this.findViewById(de.danoeh.antennapod.R$id.bottomNavigationView)));\n            if (!de.danoeh.antennapod.storage.preferences.UserPreferences.isBottomNavigationEnabled()) {\n                this.bottomNavigation.hide();\n                this.bottomNavigation = 0;\n                this.setNavDrawerSize();\n            } else {\n                this.bottomNavigation.buildMenu();\n                if (this.drawerLayout != null) {\n                    this.drawerLayout.setDrawerLockMode(1);\n                } else {\n                    this.navDrawer.setVisibility(8);\n                }\n                this.drawerLayout = 0;\n                this.bottomNavigation.onCreateView();\n            }\n            this.openDefaultPageBackPressedCallback = new de.danoeh.antennapod.activity.MainActivity$OpenDefaultPageBackPressedCallback(this);\n            androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(this.findViewById(de.danoeh.antennapod.R$id.main_view), new de.danoeh.antennapod.activity.MainActivity$$ExternalSyntheticLambda2(this));\n            de.danoeh.antennapod.ui.screen.drawer.BottomNavigation v1_23 = this.getSupportFragmentManager();\n            if (v1_23.findFragmentByTag(\"main\") == null) {\n                if (\"remember\".equals(de.danoeh.antennapod.storage.preferences.UserPreferences.getDefaultPage())) {\n                    String v3_17 = de.danoeh.antennapod.ui.screen.drawer.NavDrawerFragment.getLastNavFragment(this);\n                    if (!org.apache.commons.lang3.ArrayUtils.contains(this.getResources().getStringArray(de.danoeh.antennapod.R$array.nav_drawer_section_tags), v3_17)) {\n                        try {\n                            this.loadFeedFragmentById(((long) Integer.parseInt(v3_17)), 0);\n                        } catch (NumberFormatException v4) {\n                            this.loadFragment(\"HomeFragment\", 0);\n                        }\n                    } else {\n                        this.loadFragment(v3_17, 0);\n                    }\n                } else {\n                    this.loadFragment(de.danoeh.antennapod.storage.preferences.UserPreferences.getDefaultPage(), 0);\n                }\n            }\n            androidx.fragment.app.FragmentTransaction v2_0 = v1_23.beginTransaction();\n            v2_0.replace(de.danoeh.antennapod.R$id.navDrawerFragment, new de.danoeh.antennapod.ui.screen.drawer.NavDrawerFragment(), \"NavDrawerFragment\");\n            v2_0.replace(de.danoeh.antennapod.R$id.audioplayerFragment, new de.danoeh.antennapod.ui.screen.playback.audio.AudioPlayerFragment(), \"AudioPlayerFragment\");\n            v2_0.commit();\n            String v5_6 = ((androidx.fragment.app.FragmentContainerView) this.findViewById(de.danoeh.antennapod.R$id.audioplayerFragment));\n            this.sheetBehavior = ((de.danoeh.antennapod.ui.view.LockableBottomSheetBehavior) com.google.android.material.bottomsheet.BottomSheetBehavior.from(v5_6));\n            this.sheetBehavior.setHideable(0);\n            this.sheetBehavior.addBottomSheetCallback(this.bottomSheetCallback);\n            this.bottomSheetBackPressedCallback = new de.danoeh.antennapod.ui.view.BottomSheetBackPressedCallback(0, this.sheetBehavior, v5_6);\n            de.danoeh.antennapod.net.download.serviceinterface.FeedUpdateManager.getInstance().restartUpdateAlarm(this, 0);\n            de.danoeh.antennapod.net.sync.serviceinterface.SynchronizationQueue.getInstance().syncIfNotSyncedRecently();\n            de.danoeh.antennapod.storage.importexport.AutomaticDatabaseExportWorker.enqueueIfNeeded(this, 0);\n            de.danoeh.antennapod.storage.databasemaintenanceservice.DatabaseMaintenanceWorker.enqueueIfNeeded(this);\n            androidx.work.WorkManager.getInstance(this).getWorkInfosByTagLiveData(\"feedUpdate\").observe(this, new de.danoeh.antennapod.activity.MainActivity$$ExternalSyntheticLambda3());\n            androidx.work.WorkManager.getInstance(this).getWorkInfosByTagLiveData(\"episodeDownload\").observe(this, new de.danoeh.antennapod.activity.MainActivity$$ExternalSyntheticLambda4());\n            return;\n        }\n        if (android.os.Build$VERSION.SDK_INT >= 26) {\n            v2_1.type = 2038;\n        }\n        v2_1.flags = 24;\n        v2_1.alpha = 1065353216;\n        v1_1.setAttributes(v2_1);\n        v1_1.setWindowAnimations(de.danoeh.antennapod.R$style.GhostAnimationStyle);\n    }\n"
+        }
+      ],
+      "duration": 13.61
+    },
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 14.54
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 17.75
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 17.92
+    }
+  }
+}

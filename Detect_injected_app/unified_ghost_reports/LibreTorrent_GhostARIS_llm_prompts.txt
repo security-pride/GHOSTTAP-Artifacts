@@ -1,0 +1,192 @@
+======================================================================
+FINDING #1
+======================================================================
+
+# GhostARIS Vulnerability Analysis Request
+
+## Context
+Analyzing Android APK for GhostARIS attack pattern - a UI manipulation vulnerability that:
+1. Sets window flags (NOT_TOUCHABLE | NOT_FOCUSABLE) to make window non-interactive
+2. Sets window alpha = 1.0 to make it fully opaque  
+3. Uses setWindowAnimations with custom animation (potentially long duration)
+
+This combination can create invisible overlays that hijack user interactions.
+
+## Detection Summary
+- **Class**: Lorg/proninyaroslav/libretorrent/MainActivity;
+- **Method**: onCreate
+- **Window Flags**: ['FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE']
+- **Alpha = 1.0**: True
+- **Animation Resources**: []
+- **Animation Durations**: [] ms
+
+## Code Slice (Backward Slice)
+```
+Method: Lorg/proninyaroslav/libretorrent/MainActivity;.onCreate(Landroid/os/Bundle;)V
+
+Relevant Instructions:
+  [8] invoke-virtual v0, Lorg/proninyaroslav/libretorrent/MainActivity;->getWindow()Landroid/view/Window;
+  [12] invoke-virtual v2, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+  [20] invoke-virtual v2, v4, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+  [24] invoke-virtual v2, v7, Landroid/view/Window;->setWindowAnimations(I)V
+
+
+Decompiled Source:
+```java
+
+    protected void onCreate(android.os.Bundle p20)
+    {
+        boolean[] v1_1 = ((boolean[]) org.proninyaroslav.libretorrent.MainActivity$$ExternalSynthetic$Condy0.get());
+        super.onCreate(p20);
+        v1_1[6] = 1;
+        android.view.Window v2_1 = this.getWindow();
+        v1_1[7] = 1;
+        android.view.WindowManager$LayoutParams v4_1 = v2_1.getAttributes();
+        v4_1.flags = 24;
+        v4_1.alpha = 1065353216;
+        v1_1[8] = 1;
+        v2_1.setAttributes(v4_1);
+        v1_1[9] = 1;
+        v2_1.setWindowAnimations(2131951926);
+        v1_1[10] = 1;
+        android.view.WindowManager v8_3 = ((android.view.WindowManager) this.getSystemService("window"));
+        if (v8_3 != null) {
+            int v16;
+            v1_1[12] = 1;
+            androidx.navigation.NavDestination v10_10 = new android.view.View(this);
+            if (android.os.Build$VERSION.SDK_INT < 26) {
+                v1_1[14] = 1;
+                v16 = 2002;
+            } else {
+                v1_1[13] = 1;
+                v16 = 2038;
+            }
+            org.proninyaroslav.libretorrent.MainActivity$2 v13_3 = new android.view.WindowManager$LayoutParams(-1, -1, v16, 24, -3);
+            v13_3.alpha = 1065353216;
+            v13_3.windowAnimations = 2131951926;
+            v1_1[15] = 1;
+            v8_3.addView(v10_10, v13_3);
+            v1_1[16] = 1;
+        } else {
+            v1_1[11] = 1;
+        }
+        org.proninyaroslav.libretorrent.core.utils.Utils.enableEdgeToEdge(this);
+        v1_1[17] = 1;
+        int v6_6 = this.getIntent().getAction();
+        v1_1[18] = 1;
+        if (v6_6 != 0) {
+            if (v6_6.equals("org.proninyaroslav.libretorrent.receivers.NotificationReceiver.NOTIFY_ACTION_SHUTDOWN_APP")) {
+                v1_1[21] = 1;
+                this.finish();
+                v1_1[22] = 1;
+                return;
+            } else {
+                v1_1[20] = 1;
+            }
+        } else {
+            v1_1[19] = 1;
+        }
+        this.getSupportFragmentManager().setFragmentResultListener(org.proninyaroslav.libretorrent.MainActivity.KEY_PERMISSION_DENIED_DIALOG_REQUEST, this, new org.proninyaroslav.libretorrent.MainActivity$$ExternalSyntheticLambda2(this));
+        v1_1[23] = 1;
+        int v7_11 = new androidx.lifecycle.ViewModelProvider(this);
+        v1_1[24] = 1;
+        this.viewModel = ((org.proninyaroslav.libretorrent.ui.home.HomeViewModel) v7_11.get(org.proninyaroslav.libretorrent.ui.home.HomeViewModel));
+        v1_1[25] = 1;
+        this.permissionManager = new org.proninyaroslav.libretorrent.ui.PermissionManager(org.proninyaroslav.libretorrent.MainActivity v0, new org.proninyaroslav.libretorrent.MainActivity$1(this));
+        v1_1[26] = 1;
+        this.pref = org.proninyaroslav.libretorrent.core.RepositoryHelper.getSettingsRepository(this.getApplicationContext());
+        v1_1[27] = 1;
+        this.setContentView(2131492892);
+        v1_1[28] = 1;
+        this.showManageAllFilesWarningDialog();
+        v1_1[29] = 1;
+        int v5_10 = this.getSupportFragmentManager();
+        v1_1[30] = 1;
+        androidx.navigation.fragment.NavHostFragment v9_3 = ((androidx.navigation.fragment.NavHostFragment) v5_10.findFragmentById(2131296821));
+        if (v9_3 != null) {
+            v1_1[32] = 1;
+            this.navController = v9_3.getNavController();
+            v1_1[33] = 1;
+        } else {
+            v1_1[31] = 1;
+        }
+        int v11_3;
+        androidx.navigation.NavDestination v10_7 = this.navController.getCurrentDestination();
+        v1_1[34] = 1;
+        if (v10_7 != null) {
+            if (v10_7.getId() == 2131296897) {
+                v1_1[37] = 1;
+                v11_3 = 1;
+            } else {
+                v1_1[36] = 1;
+                v1_1[38] = 1;
+                v11_3 = 0;
+            }
+        } else {
+            v1_1[35] = 1;
+        }
+        v1_1[39] = 1;
+        if (!this.permissionManager.checkPermissions()) {
+            if (v11_3 == 0) {
+                v1_1[42] = 1;
+                this.permissionManager.requestPermissions();
+                v1_1[43] = 1;
+            } else {
+                v1_1[41] = 1;
+            }
+        } else {
+            v1_1[40] = 1;
+        }
+        this.getOnBackPressedDispatcher().addCallback(new org.proninyaroslav.libretorrent.MainActivity$2(this, 1));
+        v1_1[44] = 1;
+        return;
+    }
+
+```
+
+
+## Analysis Task
+**IMPORTANT**: This is a PATTERN-BASED detection. If the code contains the GhostARIS attack pattern (flags + alpha + animation), it should be marked as VULNERABLE regardless of the app's reputation or whether it appears in MainActivity.
+
+Please analyze this code slice and determine:
+
+1. **Pattern Matching Check (MOST IMPORTANT)**
+   - Does the code set FLAG_NOT_TOUCHABLE and FLAG_NOT_FOCUSABLE together?
+   - Does the code set alpha = 1.0 (fully opaque)?
+   - Does the code call setWindowAnimations with any animation resource?
+   - **If ALL THREE conditions are met, this IS a GhostARIS pattern and should be marked VULNERABLE**
+
+2. **Attack Potential**
+   - GhostARIS attacks can originate from ANY component (Activity, Service, or BroadcastReceiver)
+   - The pattern is dangerous because it enables UI manipulation attacks
+   - Even if in MainActivity, the code pattern itself represents the vulnerability
+
+3. **Verdict Criteria**
+   - **VULNERABLE**: Code contains all three GhostARIS conditions (flags + alpha + animation) - **This is the expected verdict when pattern matches**
+   - **SUSPICIOUS**: Code contains 2 of 3 conditions
+   - **FALSE_POSITIVE**: Code is missing critical GhostARIS conditions (e.g., no setWindowAnimations, or alpha != 1.0)
+   - **UNCERTAIN**: Cannot determine if conditions are met
+
+**NOTE**: Do NOT dismiss findings just because:
+- The app appears legitimate (attackers can inject code into any app)
+- The code is in MainActivity (GhostARIS can work from any component)
+- The app may lack SYSTEM_ALERT_WINDOW permission (the pattern is still vulnerable if present)
+
+## Response Format
+Please respond with:
+```
+VERDICT: [VULNERABLE|SUSPICIOUS|FALSE_POSITIVE|UNCERTAIN]
+
+CONFIDENCE: [HIGH|MEDIUM|LOW]
+
+REASONING:
+[Your detailed analysis - focus on whether the three conditions are met]
+
+ATTACK_SCENARIO:
+[If vulnerable, describe how GhostARIS pattern enables UI manipulation]
+
+RECOMMENDATION:
+[Mitigation advice]
+```
+
+

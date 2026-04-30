@@ -1,0 +1,1972 @@
+{
+  "apk_path": "40apps/Fossify-Gallery_GhostARIS.apk",
+  "apk_name": "Fossify-Gallery_GhostARIS.apk",
+  "total_duration": 199.51,
+  "detectors": {
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 19.0
+    },
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class_name": "Lorg/fossify/gallery/activities/MainActivity;",
+          "method_name": "onCreate",
+          "flags": {
+            "has_not_touchable": true,
+            "has_not_focusable": true,
+            "found_flags": [
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE"
+            ]
+          },
+          "alpha": {
+            "has_alpha_1": true
+          },
+          "animation": {
+            "has_long_animation": false,
+            "resource_names": [],
+            "durations": []
+          },
+          "slice_id": 0,
+          "confidence": "HIGH"
+        }
+      ],
+      "code_slices": [
+        {
+          "method_signature": "Lorg/fossify/gallery/activities/MainActivity;.onCreate(Landroid/os/Bundle;)V",
+          "instructions": [
+            {
+              "index": 0,
+              "instruction": "invoke-super",
+              "output": "v11, v12, Lorg/fossify/gallery/activities/SimpleActivity;->onCreate(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 1,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 2,
+              "instruction": "invoke-virtual",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->getWindow()Landroid/view/Window;",
+              "relevant": true
+            },
+            {
+              "index": 3,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 4,
+              "instruction": "invoke-virtual",
+              "output": "v0, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;",
+              "relevant": true
+            },
+            {
+              "index": 5,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 6,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 7,
+              "instruction": "const/16",
+              "output": "v2, 2038",
+              "relevant": false
+            },
+            {
+              "index": 8,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->type I",
+              "relevant": false
+            },
+            {
+              "index": 9,
+              "instruction": "const/16",
+              "output": "v2, 24",
+              "relevant": false
+            },
+            {
+              "index": 10,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->flags I",
+              "relevant": false
+            },
+            {
+              "index": 11,
+              "instruction": "const/high16",
+              "output": "v2, 1065353216",
+              "relevant": false
+            },
+            {
+              "index": 12,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->alpha F",
+              "relevant": false
+            },
+            {
+              "index": 13,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V",
+              "relevant": true
+            },
+            {
+              "index": 14,
+              "instruction": "sget",
+              "output": "v2, Lorg/fossify/gallery/R$style;->GhostAnimationStyle I",
+              "relevant": false
+            },
+            {
+              "index": 15,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, Landroid/view/Window;->setWindowAnimations(I)V",
+              "relevant": true
+            },
+            {
+              "index": 16,
+              "instruction": "goto",
+              "output": "+2h",
+              "relevant": false
+            },
+            {
+              "index": 17,
+              "instruction": "move-exception",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 18,
+              "instruction": "invoke-direct",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->getBinding()Lorg/fossify/gallery/databinding/ActivityMainBinding;",
+              "relevant": false
+            },
+            {
+              "index": 19,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 20,
+              "instruction": "invoke-virtual",
+              "output": "v0, Lorg/fossify/gallery/databinding/ActivityMainBinding;->getRoot()Landroidx/coordinatorlayout/widget/CoordinatorLayout;",
+              "relevant": false
+            },
+            {
+              "index": 21,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 22,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 23,
+              "instruction": "invoke-virtual",
+              "output": "v11, v0, Lorg/fossify/gallery/activities/MainActivity;->setContentView(Landroid/view/View;)V",
+              "relevant": false
+            },
+            {
+              "index": 24,
+              "instruction": "move-object",
+              "output": "v0, v11",
+              "relevant": false
+            },
+            {
+              "index": 25,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/app/Activity;",
+              "relevant": false
+            },
+            {
+              "index": 26,
+              "instruction": "const-string",
+              "output": "v1, \"org.fossify.gallery.debug\"",
+              "relevant": false
+            },
+            {
+              "index": 27,
+              "instruction": "invoke-static",
+              "output": "v0, v1, Lorg/fossify/commons/extensions/ActivityKt;->appLaunched(Landroid/app/Activity; Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 28,
+              "instruction": "const/4",
+              "output": "v0, 0",
+              "relevant": false
+            },
+            {
+              "index": 29,
+              "instruction": "if-nez",
+              "output": "v12, +033h",
+              "relevant": false
+            },
+            {
+              "index": 30,
+              "instruction": "move-object",
+              "output": "v1, v11",
+              "relevant": false
+            },
+            {
+              "index": 31,
+              "instruction": "check-cast",
+              "output": "v1, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 32,
+              "instruction": "invoke-static",
+              "output": "v1, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 33,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 34,
+              "instruction": "invoke-virtual",
+              "output": "v1, v0, Lorg/fossify/gallery/helpers/Config;->setTemporarilyShowHidden(Z)V",
+              "relevant": false
+            },
+            {
+              "index": 35,
+              "instruction": "move-object",
+              "output": "v1, v11",
+              "relevant": false
+            },
+            {
+              "index": 36,
+              "instruction": "check-cast",
+              "output": "v1, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 37,
+              "instruction": "invoke-static",
+              "output": "v1, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 38,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 39,
+              "instruction": "invoke-virtual",
+              "output": "v1, v0, Lorg/fossify/gallery/helpers/Config;->setTemporarilyShowExcluded(Z)V",
+              "relevant": false
+            },
+            {
+              "index": 40,
+              "instruction": "move-object",
+              "output": "v1, v11",
+              "relevant": false
+            },
+            {
+              "index": 41,
+              "instruction": "check-cast",
+              "output": "v1, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 42,
+              "instruction": "invoke-static",
+              "output": "v1, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 43,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 44,
+              "instruction": "invoke-virtual",
+              "output": "v1, v0, Lorg/fossify/gallery/helpers/Config;->setTempSkipDeleteConfirmation(Z)V",
+              "relevant": false
+            },
+            {
+              "index": 45,
+              "instruction": "move-object",
+              "output": "v1, v11",
+              "relevant": false
+            },
+            {
+              "index": 46,
+              "instruction": "check-cast",
+              "output": "v1, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 47,
+              "instruction": "invoke-static",
+              "output": "v1, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 48,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 49,
+              "instruction": "invoke-virtual",
+              "output": "v1, v0, Lorg/fossify/gallery/helpers/Config;->setTempSkipRecycleBin(Z)V",
+              "relevant": false
+            },
+            {
+              "index": 50,
+              "instruction": "invoke-direct",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->removeTempFolder()V",
+              "relevant": false
+            },
+            {
+              "index": 51,
+              "instruction": "invoke-direct",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->checkRecycleBinItems()V",
+              "relevant": false
+            },
+            {
+              "index": 52,
+              "instruction": "invoke-direct",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->startNewPhotoFetcher()V",
+              "relevant": false
+            },
+            {
+              "index": 53,
+              "instruction": "invoke-virtual",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 54,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 55,
+              "instruction": "const-string",
+              "output": "v2, \"getIntent(...)\"",
+              "relevant": false
+            },
+            {
+              "index": 56,
+              "instruction": "invoke-static",
+              "output": "v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 57,
+              "instruction": "invoke-direct",
+              "output": "v11, v1, Lorg/fossify/gallery/activities/MainActivity;->isPickImageIntent(Landroid/content/Intent;)Z",
+              "relevant": false
+            },
+            {
+              "index": 58,
+              "instruction": "move-result",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 59,
+              "instruction": "iput-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mIsPickImageIntent Z",
+              "relevant": false
+            },
+            {
+              "index": 60,
+              "instruction": "invoke-virtual",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 61,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 62,
+              "instruction": "invoke-static",
+              "output": "v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 63,
+              "instruction": "invoke-direct",
+              "output": "v11, v1, Lorg/fossify/gallery/activities/MainActivity;->isPickVideoIntent(Landroid/content/Intent;)Z",
+              "relevant": false
+            },
+            {
+              "index": 64,
+              "instruction": "move-result",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 65,
+              "instruction": "iput-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mIsPickVideoIntent Z",
+              "relevant": false
+            },
+            {
+              "index": 66,
+              "instruction": "invoke-virtual",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 67,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 68,
+              "instruction": "invoke-static",
+              "output": "v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 69,
+              "instruction": "invoke-direct",
+              "output": "v11, v1, Lorg/fossify/gallery/activities/MainActivity;->isGetImageContentIntent(Landroid/content/Intent;)Z",
+              "relevant": false
+            },
+            {
+              "index": 70,
+              "instruction": "move-result",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 71,
+              "instruction": "iput-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mIsGetImageContentIntent Z",
+              "relevant": false
+            },
+            {
+              "index": 72,
+              "instruction": "invoke-virtual",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 73,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 74,
+              "instruction": "invoke-static",
+              "output": "v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 75,
+              "instruction": "invoke-direct",
+              "output": "v11, v1, Lorg/fossify/gallery/activities/MainActivity;->isGetVideoContentIntent(Landroid/content/Intent;)Z",
+              "relevant": false
+            },
+            {
+              "index": 76,
+              "instruction": "move-result",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 77,
+              "instruction": "iput-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mIsGetVideoContentIntent Z",
+              "relevant": false
+            },
+            {
+              "index": 78,
+              "instruction": "invoke-virtual",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 79,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 80,
+              "instruction": "invoke-static",
+              "output": "v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 81,
+              "instruction": "invoke-direct",
+              "output": "v11, v1, Lorg/fossify/gallery/activities/MainActivity;->isGetAnyContentIntent(Landroid/content/Intent;)Z",
+              "relevant": false
+            },
+            {
+              "index": 82,
+              "instruction": "move-result",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 83,
+              "instruction": "iput-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mIsGetAnyContentIntent Z",
+              "relevant": false
+            },
+            {
+              "index": 84,
+              "instruction": "invoke-virtual",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 85,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 86,
+              "instruction": "invoke-direct",
+              "output": "v11, v1, Lorg/fossify/gallery/activities/MainActivity;->isSetWallpaperIntent(Landroid/content/Intent;)Z",
+              "relevant": false
+            },
+            {
+              "index": 87,
+              "instruction": "move-result",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 88,
+              "instruction": "iput-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mIsSetWallpaperIntent Z",
+              "relevant": false
+            },
+            {
+              "index": 89,
+              "instruction": "invoke-virtual",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 90,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 91,
+              "instruction": "const-string",
+              "output": "v2, \"android.intent.extra.ALLOW_MULTIPLE\"",
+              "relevant": false
+            },
+            {
+              "index": 92,
+              "instruction": "invoke-virtual",
+              "output": "v1, v2, v0, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String; Z)Z",
+              "relevant": false
+            },
+            {
+              "index": 93,
+              "instruction": "move-result",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 94,
+              "instruction": "iput-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mAllowPickingMultiple Z",
+              "relevant": false
+            },
+            {
+              "index": 95,
+              "instruction": "iget-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mIsPickImageIntent Z",
+              "relevant": false
+            },
+            {
+              "index": 96,
+              "instruction": "const/4",
+              "output": "v2, 1",
+              "relevant": false
+            },
+            {
+              "index": 97,
+              "instruction": "if-nez",
+              "output": "v1, +019h",
+              "relevant": false
+            },
+            {
+              "index": 98,
+              "instruction": "iget-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mIsPickVideoIntent Z",
+              "relevant": false
+            },
+            {
+              "index": 99,
+              "instruction": "if-nez",
+              "output": "v1, +015h",
+              "relevant": false
+            },
+            {
+              "index": 100,
+              "instruction": "iget-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mIsGetImageContentIntent Z",
+              "relevant": false
+            },
+            {
+              "index": 101,
+              "instruction": "if-nez",
+              "output": "v1, +011h",
+              "relevant": false
+            },
+            {
+              "index": 102,
+              "instruction": "iget-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mIsGetVideoContentIntent Z",
+              "relevant": false
+            },
+            {
+              "index": 103,
+              "instruction": "if-nez",
+              "output": "v1, +00dh",
+              "relevant": false
+            },
+            {
+              "index": 104,
+              "instruction": "iget-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mIsGetAnyContentIntent Z",
+              "relevant": false
+            },
+            {
+              "index": 105,
+              "instruction": "if-nez",
+              "output": "v1, +009h",
+              "relevant": false
+            },
+            {
+              "index": 106,
+              "instruction": "iget-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mIsSetWallpaperIntent Z",
+              "relevant": false
+            },
+            {
+              "index": 107,
+              "instruction": "if-eqz",
+              "output": "v1, +003h",
+              "relevant": false
+            },
+            {
+              "index": 108,
+              "instruction": "goto",
+              "output": "+3h",
+              "relevant": false
+            },
+            {
+              "index": 109,
+              "instruction": "move",
+              "output": "v1, v0",
+              "relevant": false
+            },
+            {
+              "index": 110,
+              "instruction": "goto",
+              "output": "+2h",
+              "relevant": false
+            },
+            {
+              "index": 111,
+              "instruction": "move",
+              "output": "v1, v2",
+              "relevant": false
+            },
+            {
+              "index": 112,
+              "instruction": "iput-boolean",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity;->mIsThirdPartyIntent Z",
+              "relevant": false
+            },
+            {
+              "index": 113,
+              "instruction": "invoke-direct",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->setupOptionsMenu()V",
+              "relevant": false
+            },
+            {
+              "index": 114,
+              "instruction": "invoke-direct",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->refreshMenuItems()V",
+              "relevant": false
+            },
+            {
+              "index": 115,
+              "instruction": "move-object",
+              "output": "v3, v11",
+              "relevant": false
+            },
+            {
+              "index": 116,
+              "instruction": "check-cast",
+              "output": "v3, Lorg/fossify/commons/activities/EdgeToEdgeActivity;",
+              "relevant": false
+            },
+            {
+              "index": 117,
+              "instruction": "invoke-direct",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->getBinding()Lorg/fossify/gallery/databinding/ActivityMainBinding;",
+              "relevant": false
+            },
+            {
+              "index": 118,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 119,
+              "instruction": "iget-object",
+              "output": "v1, v1, Lorg/fossify/gallery/databinding/ActivityMainBinding;->directoriesGrid Lorg/fossify/commons/views/MyRecyclerView;",
+              "relevant": false
+            },
+            {
+              "index": 120,
+              "instruction": "invoke-static",
+              "output": "v1, Lkotlin/collections/CollectionsKt;->listOf(Ljava/lang/Object;)Ljava/util/List;",
+              "relevant": false
+            },
+            {
+              "index": 121,
+              "instruction": "move-result-object",
+              "output": "v6",
+              "relevant": false
+            },
+            {
+              "index": 122,
+              "instruction": "const/16",
+              "output": "v9, 27",
+              "relevant": false
+            },
+            {
+              "index": 123,
+              "instruction": "const/4",
+              "output": "v10, 0",
+              "relevant": false
+            },
+            {
+              "index": 124,
+              "instruction": "const/4",
+              "output": "v4, 0",
+              "relevant": false
+            },
+            {
+              "index": 125,
+              "instruction": "const/4",
+              "output": "v5, 0",
+              "relevant": false
+            },
+            {
+              "index": 126,
+              "instruction": "const/4",
+              "output": "v7, 0",
+              "relevant": false
+            },
+            {
+              "index": 127,
+              "instruction": "const/4",
+              "output": "v8, 0",
+              "relevant": false
+            },
+            {
+              "index": 128,
+              "instruction": "invoke-static/range",
+              "output": "v3 ... v10, Lorg/fossify/commons/activities/EdgeToEdgeActivity;->setupEdgeToEdge$default(Lorg/fossify/commons/activities/EdgeToEdgeActivity; Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; Z I Ljava/lang/Object;)V",
+              "relevant": false
+            },
+            {
+              "index": 129,
+              "instruction": "invoke-direct",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->getBinding()Lorg/fossify/gallery/databinding/ActivityMainBinding;",
+              "relevant": false
+            },
+            {
+              "index": 130,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 131,
+              "instruction": "iget-object",
+              "output": "v1, v1, Lorg/fossify/gallery/databinding/ActivityMainBinding;->directoriesRefreshLayout Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;",
+              "relevant": false
+            },
+            {
+              "index": 132,
+              "instruction": "new-instance",
+              "output": "v3, Lorg/fossify/gallery/activities/MainActivity$$ExternalSyntheticLambda14;",
+              "relevant": false
+            },
+            {
+              "index": 133,
+              "instruction": "invoke-direct",
+              "output": "v3, v11, Lorg/fossify/gallery/activities/MainActivity$$ExternalSyntheticLambda14;-><init>(Lorg/fossify/gallery/activities/MainActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 134,
+              "instruction": "invoke-virtual",
+              "output": "v1, v3, Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;->setOnRefreshListener(Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout$OnRefreshListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 135,
+              "instruction": "invoke-direct",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->storeStateVariables()V",
+              "relevant": false
+            },
+            {
+              "index": 136,
+              "instruction": "invoke-direct",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->checkWhatsNewDialog()V",
+              "relevant": false
+            },
+            {
+              "index": 137,
+              "instruction": "invoke-direct",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->setupLatestMediaId()V",
+              "relevant": false
+            },
+            {
+              "index": 138,
+              "instruction": "move-object",
+              "output": "v1, v11",
+              "relevant": false
+            },
+            {
+              "index": 139,
+              "instruction": "check-cast",
+              "output": "v1, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 140,
+              "instruction": "invoke-static",
+              "output": "v1, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 141,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 142,
+              "instruction": "invoke-virtual",
+              "output": "v1, Lorg/fossify/gallery/helpers/Config;->getWereFavoritesPinned()Z",
+              "relevant": false
+            },
+            {
+              "index": 143,
+              "instruction": "move-result",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 144,
+              "instruction": "if-nez",
+              "output": "v1, +022h",
+              "relevant": false
+            },
+            {
+              "index": 145,
+              "instruction": "move-object",
+              "output": "v1, v11",
+              "relevant": false
+            },
+            {
+              "index": 146,
+              "instruction": "check-cast",
+              "output": "v1, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 147,
+              "instruction": "invoke-static",
+              "output": "v1, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 148,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 149,
+              "instruction": "new-array",
+              "output": "v3, v2, [Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 150,
+              "instruction": "const-string",
+              "output": "v4, \"favorites\"",
+              "relevant": false
+            },
+            {
+              "index": 151,
+              "instruction": "aput-object",
+              "output": "v4, v3, v0",
+              "relevant": false
+            },
+            {
+              "index": 152,
+              "instruction": "invoke-static",
+              "output": "v3, Lkotlin/collections/SetsKt;->hashSetOf([Ljava/lang/Object;)Ljava/util/HashSet;",
+              "relevant": false
+            },
+            {
+              "index": 153,
+              "instruction": "move-result-object",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 154,
+              "instruction": "check-cast",
+              "output": "v3, Ljava/util/Set;",
+              "relevant": false
+            },
+            {
+              "index": 155,
+              "instruction": "invoke-virtual",
+              "output": "v1, v3, Lorg/fossify/gallery/helpers/Config;->addPinnedFolders(Ljava/util/Set;)V",
+              "relevant": false
+            },
+            {
+              "index": 156,
+              "instruction": "move-object",
+              "output": "v1, v11",
+              "relevant": false
+            },
+            {
+              "index": 157,
+              "instruction": "check-cast",
+              "output": "v1, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 158,
+              "instruction": "invoke-static",
+              "output": "v1, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 159,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 160,
+              "instruction": "invoke-virtual",
+              "output": "v1, v2, Lorg/fossify/gallery/helpers/Config;->setWereFavoritesPinned(Z)V",
+              "relevant": false
+            },
+            {
+              "index": 161,
+              "instruction": "move-object",
+              "output": "v1, v11",
+              "relevant": false
+            },
+            {
+              "index": 162,
+              "instruction": "check-cast",
+              "output": "v1, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 163,
+              "instruction": "invoke-static",
+              "output": "v1, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 164,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 165,
+              "instruction": "invoke-virtual",
+              "output": "v1, Lorg/fossify/gallery/helpers/Config;->getWasRecycleBinPinned()Z",
+              "relevant": false
+            },
+            {
+              "index": 166,
+              "instruction": "move-result",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 167,
+              "instruction": "if-nez",
+              "output": "v1, +030h",
+              "relevant": false
+            },
+            {
+              "index": 168,
+              "instruction": "move-object",
+              "output": "v1, v11",
+              "relevant": false
+            },
+            {
+              "index": 169,
+              "instruction": "check-cast",
+              "output": "v1, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 170,
+              "instruction": "invoke-static",
+              "output": "v1, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 171,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 172,
+              "instruction": "new-array",
+              "output": "v3, v2, [Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 173,
+              "instruction": "const-string",
+              "output": "v4, \"recycle_bin\"",
+              "relevant": false
+            },
+            {
+              "index": 174,
+              "instruction": "aput-object",
+              "output": "v4, v3, v0",
+              "relevant": false
+            },
+            {
+              "index": 175,
+              "instruction": "invoke-static",
+              "output": "v3, Lkotlin/collections/SetsKt;->hashSetOf([Ljava/lang/Object;)Ljava/util/HashSet;",
+              "relevant": false
+            },
+            {
+              "index": 176,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 177,
+              "instruction": "check-cast",
+              "output": "v0, Ljava/util/Set;",
+              "relevant": false
+            },
+            {
+              "index": 178,
+              "instruction": "invoke-virtual",
+              "output": "v1, v0, Lorg/fossify/gallery/helpers/Config;->addPinnedFolders(Ljava/util/Set;)V",
+              "relevant": false
+            },
+            {
+              "index": 179,
+              "instruction": "move-object",
+              "output": "v0, v11",
+              "relevant": false
+            },
+            {
+              "index": 180,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 181,
+              "instruction": "invoke-static",
+              "output": "v0, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 182,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 183,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, Lorg/fossify/gallery/helpers/Config;->setWasRecycleBinPinned(Z)V",
+              "relevant": false
+            },
+            {
+              "index": 184,
+              "instruction": "move-object",
+              "output": "v0, v11",
+              "relevant": false
+            },
+            {
+              "index": 185,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 186,
+              "instruction": "invoke-static",
+              "output": "v0, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 187,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 188,
+              "instruction": "const-string",
+              "output": "v1, \"show_all\"",
+              "relevant": false
+            },
+            {
+              "index": 189,
+              "instruction": "const/16",
+              "output": "v3, 1028",
+              "relevant": false
+            },
+            {
+              "index": 190,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, v3, Lorg/fossify/gallery/helpers/Config;->saveFolderGrouping(Ljava/lang/String; I)V",
+              "relevant": false
+            },
+            {
+              "index": 191,
+              "instruction": "move-object",
+              "output": "v0, v11",
+              "relevant": false
+            },
+            {
+              "index": 192,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 193,
+              "instruction": "invoke-static",
+              "output": "v0, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 194,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 195,
+              "instruction": "invoke-virtual",
+              "output": "v0, Lorg/fossify/gallery/helpers/Config;->getWasSVGShowingHandled()Z",
+              "relevant": false
+            },
+            {
+              "index": 196,
+              "instruction": "move-result",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 197,
+              "instruction": "if-nez",
+              "output": "v0, +02bh",
+              "relevant": false
+            },
+            {
+              "index": 198,
+              "instruction": "move-object",
+              "output": "v0, v11",
+              "relevant": false
+            },
+            {
+              "index": 199,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 200,
+              "instruction": "invoke-static",
+              "output": "v0, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 201,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 202,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, Lorg/fossify/gallery/helpers/Config;->setWasSVGShowingHandled(Z)V",
+              "relevant": false
+            },
+            {
+              "index": 203,
+              "instruction": "move-object",
+              "output": "v0, v11",
+              "relevant": false
+            },
+            {
+              "index": 204,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 205,
+              "instruction": "invoke-static",
+              "output": "v0, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 206,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 207,
+              "instruction": "invoke-virtual",
+              "output": "v0, Lorg/fossify/gallery/helpers/Config;->getFilterMedia()I",
+              "relevant": false
+            },
+            {
+              "index": 208,
+              "instruction": "move-result",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 209,
+              "instruction": "and-int/lit8",
+              "output": "v0, v0, 16",
+              "relevant": false
+            },
+            {
+              "index": 210,
+              "instruction": "if-nez",
+              "output": "v0, +012h",
+              "relevant": false
+            },
+            {
+              "index": 211,
+              "instruction": "move-object",
+              "output": "v0, v11",
+              "relevant": false
+            },
+            {
+              "index": 212,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 213,
+              "instruction": "invoke-static",
+              "output": "v0, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 214,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 215,
+              "instruction": "invoke-virtual",
+              "output": "v0, Lorg/fossify/gallery/helpers/Config;->getFilterMedia()I",
+              "relevant": false
+            },
+            {
+              "index": 216,
+              "instruction": "move-result",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 217,
+              "instruction": "add-int/lit8",
+              "output": "v1, v1, 16",
+              "relevant": false
+            },
+            {
+              "index": 218,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, Lorg/fossify/gallery/helpers/Config;->setFilterMedia(I)V",
+              "relevant": false
+            },
+            {
+              "index": 219,
+              "instruction": "move-object",
+              "output": "v0, v11",
+              "relevant": false
+            },
+            {
+              "index": 220,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 221,
+              "instruction": "invoke-static",
+              "output": "v0, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 222,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 223,
+              "instruction": "invoke-virtual",
+              "output": "v0, Lorg/fossify/gallery/helpers/Config;->getWasSortingByNumericValueAdded()Z",
+              "relevant": false
+            },
+            {
+              "index": 224,
+              "instruction": "move-result",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 225,
+              "instruction": "if-nez",
+              "output": "v0, +025h",
+              "relevant": false
+            },
+            {
+              "index": 226,
+              "instruction": "move-object",
+              "output": "v0, v11",
+              "relevant": false
+            },
+            {
+              "index": 227,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 228,
+              "instruction": "invoke-static",
+              "output": "v0, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 229,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 230,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, Lorg/fossify/gallery/helpers/Config;->setWasSortingByNumericValueAdded(Z)V",
+              "relevant": false
+            },
+            {
+              "index": 231,
+              "instruction": "move-object",
+              "output": "v0, v11",
+              "relevant": false
+            },
+            {
+              "index": 232,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 233,
+              "instruction": "invoke-static",
+              "output": "v0, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 234,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 235,
+              "instruction": "move-object",
+              "output": "v1, v11",
+              "relevant": false
+            },
+            {
+              "index": 236,
+              "instruction": "check-cast",
+              "output": "v1, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 237,
+              "instruction": "invoke-static",
+              "output": "v1, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "relevant": false
+            },
+            {
+              "index": 238,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 239,
+              "instruction": "invoke-virtual",
+              "output": "v1, Lorg/fossify/gallery/helpers/Config;->getSorting()I",
+              "relevant": false
+            },
+            {
+              "index": 240,
+              "instruction": "move-result",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 241,
+              "instruction": "const",
+              "output": "v3, 32768",
+              "relevant": false
+            },
+            {
+              "index": 242,
+              "instruction": "or-int/2addr",
+              "output": "v1, v3",
+              "relevant": false
+            },
+            {
+              "index": 243,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, Lorg/fossify/gallery/helpers/Config;->setSorting(I)V",
+              "relevant": false
+            },
+            {
+              "index": 244,
+              "instruction": "move-object",
+              "output": "v0, v11",
+              "relevant": false
+            },
+            {
+              "index": 245,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 246,
+              "instruction": "invoke-static",
+              "output": "v0, Lorg/fossify/gallery/extensions/ContextKt;->updateWidgets(Landroid/content/Context;)V",
+              "relevant": false
+            },
+            {
+              "index": 247,
+              "instruction": "invoke-virtual",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->registerFileUpdateListener()V",
+              "relevant": false
+            },
+            {
+              "index": 248,
+              "instruction": "invoke-direct",
+              "output": "v11, Lorg/fossify/gallery/activities/MainActivity;->getBinding()Lorg/fossify/gallery/databinding/ActivityMainBinding;",
+              "relevant": false
+            },
+            {
+              "index": 249,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 250,
+              "instruction": "iget-object",
+              "output": "v0, v0, Lorg/fossify/gallery/databinding/ActivityMainBinding;->directoriesSwitchSearching Lorg/fossify/commons/views/MyTextView;",
+              "relevant": false
+            },
+            {
+              "index": 251,
+              "instruction": "new-instance",
+              "output": "v1, Lorg/fossify/gallery/activities/MainActivity$$ExternalSyntheticLambda15;",
+              "relevant": false
+            },
+            {
+              "index": 252,
+              "instruction": "invoke-direct",
+              "output": "v1, v11, Lorg/fossify/gallery/activities/MainActivity$$ExternalSyntheticLambda15;-><init>(Lorg/fossify/gallery/activities/MainActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 253,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, Lorg/fossify/commons/views/MyTextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 254,
+              "instruction": "const/4",
+              "output": "v0, 0",
+              "relevant": false
+            },
+            {
+              "index": 255,
+              "instruction": "invoke-static",
+              "output": "v11, v0, v2, v0, Lorg/fossify/gallery/activities/MainActivity;->handleMediaPermissions$default(Lorg/fossify/gallery/activities/MainActivity; Lkotlin/jvm/functions/Function0; I Ljava/lang/Object;)V",
+              "relevant": false
+            },
+            {
+              "index": 256,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            }
+          ],
+          "dependencies": [
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setWindowAnimations"
+            },
+            {
+              "from_class": "Lkotlin/collections/CollectionsKt;",
+              "from_method": "listOf"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "isPickVideoIntent"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "isPickImageIntent"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/SimpleActivity;",
+              "from_method": "onCreate"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setAttributes"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "setupOptionsMenu"
+            },
+            {
+              "from_class": "Lkotlin/jvm/internal/Intrinsics;",
+              "from_method": "checkNotNullExpressionValue"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "getAttributes"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "setFilterMedia"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "isGetAnyContentIntent"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/commons/views/MyTextView;",
+              "from_method": "setOnClickListener"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "refreshMenuItems"
+            },
+            {
+              "from_class": "Lkotlin/jvm/internal/Intrinsics;",
+              "from_method": "checkNotNullExpressionValue"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "getWasSortingByNumericValueAdded"
+            },
+            {
+              "from_class": "Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;",
+              "from_method": "setOnRefreshListener"
+            },
+            {
+              "from_class": "Lkotlin/collections/SetsKt;",
+              "from_method": "hashSetOf"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/commons/extensions/ActivityKt;",
+              "from_method": "appLaunched"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "getFilterMedia"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "addPinnedFolders"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "getWereFavoritesPinned"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "registerFileUpdateListener"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/databinding/ActivityMainBinding;",
+              "from_method": "getRoot"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "setTempSkipDeleteConfirmation"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "getBinding"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "getSorting"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity$$ExternalSyntheticLambda14;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "setWasSVGShowingHandled"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "checkWhatsNewDialog"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "setSorting"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lkotlin/jvm/internal/Intrinsics;",
+              "from_method": "checkNotNullExpressionValue"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "setTemporarilyShowHidden"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "isGetVideoContentIntent"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "getFilterMedia"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "startNewPhotoFetcher"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "getWasSVGShowingHandled"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "handleMediaPermissions$default"
+            },
+            {
+              "from_class": "Lkotlin/jvm/internal/Intrinsics;",
+              "from_method": "checkNotNullExpressionValue"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "getBinding"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Lorg/fossify/commons/activities/EdgeToEdgeActivity;",
+              "from_method": "setupEdgeToEdge$default"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "saveFolderGrouping"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "updateWidgets"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "storeStateVariables"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "addPinnedFolders"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "setWasSortingByNumericValueAdded"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "isGetImageContentIntent"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "setContentView"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "setWereFavoritesPinned"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "getBinding"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "removeTempFolder"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "setWasRecycleBinPinned"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lkotlin/jvm/internal/Intrinsics;",
+              "from_method": "checkNotNullExpressionValue"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "getWindow"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "setupLatestMediaId"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lkotlin/collections/SetsKt;",
+              "from_method": "hashSetOf"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "getWasRecycleBinPinned"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "setTemporarilyShowExcluded"
+            },
+            {
+              "from_class": "Landroid/content/Intent;",
+              "from_method": "getBooleanExtra"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "getBinding"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/extensions/ContextKt;",
+              "from_method": "getConfig"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/helpers/Config;",
+              "from_method": "setTempSkipRecycleBin"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity$$ExternalSyntheticLambda15;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "isSetWallpaperIntent"
+            },
+            {
+              "from_class": "Lorg/fossify/gallery/activities/MainActivity;",
+              "from_method": "checkRecycleBinItems"
+            }
+          ],
+          "source_code": "\n    protected void onCreate(android.os.Bundle p12)\n    {\n        super.onCreate(p12);\n        try {\n            int v0_44 = this.getWindow();\n            org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_48 = v0_44.getAttributes();\n            v1_48.type = 2038;\n            v1_48.flags = 24;\n            v1_48.alpha = 1065353216;\n            v0_44.setAttributes(v1_48);\n            v0_44.setWindowAnimations(org.fossify.gallery.R$style.GhostAnimationStyle);\n        } catch (int v0) {\n        }\n        this.setContentView(((android.view.View) this.getBinding().getRoot()));\n        org.fossify.commons.extensions.ActivityKt.appLaunched(((android.app.Activity) this), \"org.fossify.gallery.debug\");\n        if (p12 == null) {\n            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setTemporarilyShowHidden(0);\n            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setTemporarilyShowExcluded(0);\n            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setTempSkipDeleteConfirmation(0);\n            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setTempSkipRecycleBin(0);\n            this.removeTempFolder();\n            this.checkRecycleBinItems();\n            this.startNewPhotoFetcher();\n        }\n        org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_3;\n        org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_49 = this.getIntent();\n        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v1_49, \"getIntent(...)\");\n        this.mIsPickImageIntent = this.isPickImageIntent(v1_49);\n        org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_51 = this.getIntent();\n        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v1_51, \"getIntent(...)\");\n        this.mIsPickVideoIntent = this.isPickVideoIntent(v1_51);\n        org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_53 = this.getIntent();\n        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v1_53, \"getIntent(...)\");\n        this.mIsGetImageContentIntent = this.isGetImageContentIntent(v1_53);\n        org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_55 = this.getIntent();\n        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v1_55, \"getIntent(...)\");\n        this.mIsGetVideoContentIntent = this.isGetVideoContentIntent(v1_55);\n        org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_57 = this.getIntent();\n        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v1_57, \"getIntent(...)\");\n        this.mIsGetAnyContentIntent = this.isGetAnyContentIntent(v1_57);\n        this.mIsSetWallpaperIntent = this.isSetWallpaperIntent(this.getIntent());\n        this.mAllowPickingMultiple = this.getIntent().getBooleanExtra(\"android.intent.extra.ALLOW_MULTIPLE\", 0);\n        if ((!this.mIsPickImageIntent) && ((!this.mIsPickVideoIntent) && ((!this.mIsGetImageContentIntent) && ((!this.mIsGetVideoContentIntent) && ((!this.mIsGetAnyContentIntent) && (!this.mIsSetWallpaperIntent)))))) {\n            v1_3 = 0;\n        } else {\n            v1_3 = 1;\n        }\n        this.mIsThirdPartyIntent = v1_3;\n        this.setupOptionsMenu();\n        this.refreshMenuItems();\n        org.fossify.commons.activities.EdgeToEdgeActivity.setupEdgeToEdge$default(((org.fossify.commons.activities.EdgeToEdgeActivity) this), 0, 0, kotlin.collections.CollectionsKt.listOf(this.getBinding().directoriesGrid), 0, 0, 27, 0);\n        this.getBinding().directoriesRefreshLayout.setOnRefreshListener(new org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda14(this));\n        this.storeStateVariables();\n        this.checkWhatsNewDialog();\n        this.setupLatestMediaId();\n        if (!org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).getWereFavoritesPinned()) {\n            org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_14 = org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this));\n            int v3_4 = new String[1];\n            v3_4[0] = \"favorites\";\n            v1_14.addPinnedFolders(((java.util.Set) kotlin.collections.SetsKt.hashSetOf(v3_4)));\n            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setWereFavoritesPinned(1);\n        }\n        if (!org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).getWasRecycleBinPinned()) {\n            org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_24 = org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this));\n            int v3_7 = new String[1];\n            v3_7[0] = \"recycle_bin\";\n            v1_24.addPinnedFolders(((java.util.Set) kotlin.collections.SetsKt.hashSetOf(v3_7)));\n            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setWasRecycleBinPinned(1);\n            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).saveFolderGrouping(\"show_all\", 1028);\n        }\n        if (!org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).getWasSVGShowingHandled()) {\n            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setWasSVGShowingHandled(1);\n            if ((org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).getFilterMedia() & 16) == 0) {\n                int v0_25 = org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this));\n                v0_25.setFilterMedia((v0_25.getFilterMedia() + 16));\n            }\n        }\n        if (!org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).getWasSortingByNumericValueAdded()) {\n            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setWasSortingByNumericValueAdded(1);\n            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setSorting((org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).getSorting() | 32768));\n        }\n        org.fossify.gallery.extensions.ContextKt.updateWidgets(((android.content.Context) this));\n        this.registerFileUpdateListener();\n        this.getBinding().directoriesSwitchSearching.setOnClickListener(new org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15(this));\n        org.fossify.gallery.activities.MainActivity.handleMediaPermissions$default(this, 0, 1, 0);\n        return;\n    }\n"
+        }
+      ],
+      "duration": 44.16
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 58.31
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 58.72
+    }
+  }
+}

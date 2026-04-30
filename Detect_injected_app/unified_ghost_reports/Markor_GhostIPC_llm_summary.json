@@ -1,0 +1,31 @@
+{
+  "GhostIPC": {
+    "detector_name": "GhostIPC",
+    "status": "success",
+    "findings": [
+      {
+        "finding_index": 1,
+        "class_name": "Lnet/gsantner/markor/activity/MainActivity;",
+        "method_name": "onCreate",
+        "original_detection": {
+          "class": "Lnet/gsantner/markor/activity/MainActivity;",
+          "method": "onCreate",
+          "confidence": "LOW",
+          "reason": "Complete PiP call chain detected, size cannot be determined statically",
+          "chain_info": {
+            "has_builder": true,
+            "has_setTitle": true,
+            "has_build": true,
+            "has_setPiPParams": true,
+            "has_enterPiP": false,
+            "estimated_string_size": 0,
+            "string_construction_ops": 5
+          }
+        },
+        "llm_analysis": "根据提供的字节码切片，我进行了详细分析。以下是分析结果：\n\n## 分析结论\n\n**存在 GhostIPC 漏洞**，置信度为 **HIGH**。\n\n## 详细分析过程\n\n### 第一步：追踪字符串来源\n1. **setTitle() 参数来源**：\n   - 在指令 #0025 中，`setTitle(v3)` 被调用\n   - v3 来自指令 #0023-0024：`invoke-virtual v1, Ljava/lang/StringBuilder;->toString()` 的结果\n   - v1 是第二个 StringBuilder 对象，在指令 #0010-0011 创建\n\n2. **字符串构造过程**：\n   - **第一个 StringBuilder (v0)**：\n     - 指令 #0001-0002：创建 StringBuilder\n     - 指令 #0004-0009：循环 300 次（`const/16 v2, 300`）\n     - 每次循环追加 64 字节的字符串（`const-string v2, \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"`）\n     - **总大小：300 × 64 = 19,200 字节 ≈ 18.75 KB**\n\n   - **第二个 StringBuilder (v1)**：\n     - 指令 #0010-0011：创建 StringBuilder\n     - 指令 #0013-0017：循环 30 次（`const/16 v3, 30`）\n     - 每次循环追加 v0 的内容（即第一个 StringBuilder 的 CharSequence）\n     - **总大小：30 × 19,200 = 576,000 字节 ≈ 562.5 KB**\n\n### 第二步：估算字符串大小\n- **最终字符串大小**：576,000 字节（562.5 KB）\n- **GhostIPC 漏洞要求**：508-1016 KB UTF-8 字符串\n- **符合条件**：562.5 KB 在 508-1016 KB 范围内\n\n### 第三步：综合判断\n1. **字符串构造确认**：\n   - 代码通过两层循环构造了大字符串\n   - 第一层循环 300 次，每次追加 64 字节\n   - 第二层循环 30 次，每次追加第一层的结果\n   - 最终字符串大小为 576,000 字节\n\n2. **PiP 调用链完整**：\n   - ✅ 创建 PictureInPictureParams.Builder（指令 #0021-0022）\n   - ✅ 调用 setTitle() 并传入大字符串（指令 #0025）\n   - ✅ 调用 build()（指令 #0026）\n   - ✅ 调用 setPictureInPictureParams()（指令 #0028）\n\n3. **漏洞触发条件满足**：\n   - 字符串大小（562.5 KB）在 GhostIPC 漏洞要求的范围内\n   - 完整的 PiP 调用链存在\n   - 字符串是动态构造的，但大小在编译时已确定（300 和 30 是常量）\n\n## 额外发现\n- 相关方法（深度 #1）中的字符串操作与主漏洞无关，它们处理的是应用设置和文件路径\n- 主方法中的字符串构造是明确的，没有依赖外部输入或动态数据\n\n## 建议\n这是一个典型的 GhostIPC 漏洞，建议：\n1. 移除或限制 PiP 标题字符串的大小\n2. 或者避免在 PiP 参数中使用动态构造的大字符串\n3. 对 setTitle() 的参数进行大小检查，确保不超过安全限制\n\n**结论：确认存在 GhostIPC 漏洞，需要修复。**",
+        "llm_verdict": "YES",
+        "llm_confidence": "HIGH"
+      }
+    ]
+  }
+}

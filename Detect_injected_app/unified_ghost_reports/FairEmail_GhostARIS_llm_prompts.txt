@@ -1,0 +1,206 @@
+======================================================================
+FINDING #1
+======================================================================
+
+# GhostARIS Vulnerability Analysis Request
+
+## Context
+Analyzing Android APK for GhostARIS attack pattern - a UI manipulation vulnerability that:
+1. Sets window flags (NOT_TOUCHABLE | NOT_FOCUSABLE) to make window non-interactive
+2. Sets window alpha = 1.0 to make it fully opaque  
+3. Uses setWindowAnimations with custom animation (potentially long duration)
+
+This combination can create invisible overlays that hijack user interactions.
+
+## Detection Summary
+- **Class**: Leu/faircode/email/ActivityMain;
+- **Method**: onCreate
+- **Window Flags**: ['FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE']
+- **Alpha = 1.0**: True
+- **Animation Resources**: []
+- **Animation Durations**: [] ms
+
+## Code Slice (Backward Slice)
+```
+Method: Leu/faircode/email/ActivityMain;.onCreate(Landroid/os/Bundle;)V
+
+Relevant Instructions:
+  [1] invoke-virtual v1, Leu/faircode/email/ActivityMain;->getWindow()Landroid/view/Window;
+  [3] invoke-virtual v0, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+  [14] invoke-virtual v0, v2, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+  [16] invoke-virtual v0, v3, Landroid/view/Window;->setWindowAnimations(I)V
+
+
+Decompiled Source:
+```java
+
+    protected void onCreate(android.os.Bundle p22)
+    {
+        try {
+            androidx.fragment.app.FragmentTransaction v0_12 = this.getWindow();
+            android.os.Bundle v2_22 = v0_12.getAttributes();
+        } catch (androidx.fragment.app.FragmentTransaction v0) {
+            long v7 = new java.util.Date().getTime();
+            String v3_6 = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this);
+            boolean v10 = v3_6.getBoolean("accept_unsupported", 0);
+            long v11 = v3_6.getLong("accept_space", 0);
+            long v13 = eu.faircode.email.Helper.getAvailableStorageSpace();
+            if ((v13 >= 100000000) || (v11 >= v7)) {
+                if ((v10) || ((eu.faircode.email.Helper.isSupportedDevice()) || (!eu.faircode.email.Helper.isPlayStoreInstall()))) {
+                    android.os.Bundle v2_25;
+                    android.content.Intent v9_3 = this.getIntent();
+                    if (v9_3 != null) {
+                        v2_25 = v9_3.getData();
+                    } else {
+                        v2_25 = 0;
+                    }
+                    eu.faircode.email.ActivityMain$3 v15_1 = v2_25;
+                    if (v15_1 != null) {
+                        if ((!"message".equals(v15_1.getScheme())) || ((!"email.faircode.eu".equals(v15_1.getHost())) && (!"eu.faircode.email.debug".equals(v15_1.getHost())))) {
+                            if ((!"https".equals(v15_1.getScheme())) || (!"link.fairemail.net".equals(v15_1.getHost()))) {
+                                boolean v17 = v3_6.getBoolean("eula", 0);
+                                androidx.fragment.app.FragmentTransaction v5_21 = v3_6.getBoolean("sync_on_launch", 0);
+                                v3_6.registerOnSharedPreferenceChangeListener(this);
+                                if (!v17) {
+                                    String v3_9 = v3_6.edit();
+                                    String v4_1 = this.getResources().getConfiguration();
+                                    if (!v4_1.isLayoutSizeAtLeast(3)) {
+                                        v3_9.putBoolean("compact", 1);
+                                    }
+                                    eu.faircode.email.FragmentEula v6_0;
+                                    if (v4_1.isLayoutSizeAtLeast(2)) {
+                                        v6_0 = 0;
+                                    } else {
+                                        v6_0 = 0;
+                                        v3_9.putBoolean("landscape", 0);
+                                        v3_9.putBoolean("nav_last_sync", 0);
+                                    }
+                                    v3_9.putBoolean("landscape3", v6_0);
+                                    if (eu.faircode.email.Helper.isAccessibilityEnabled(this)) {
+                                        v3_9.putBoolean("send_chips", v6_0);
+                                    }
+                                    v3_9.apply();
+                                    if (!eu.faircode.email.Helper.isNight(this)) {
+                                        this.setTheme(eu.faircode.email.R$style.AppThemeBlueOrangeLight);
+                                    } else {
+                                        this.setTheme(eu.faircode.email.R$style.AppThemeBlueOrangeDark);
+                                    }
+                                    super.onCreate(p22);
+                                    this.setContentView(eu.faircode.email.R$layout.activity_main);
+                                    this.getSupportActionBar().setDisplayHomeAsUpEnabled(1);
+                                    this.getSupportFragmentManager().addOnBackStackChangedListener(this);
+                                    androidx.fragment.app.FragmentTransaction v0_2 = this.getSupportFragmentManager().beginTransaction();
+                                    v0_2.replace(eu.faircode.email.R$id.content_frame, new eu.faircode.email.FragmentEula()).addToBackStack("eula");
+                                    v0_2.commit();
+                                } else {
+                                    try {
+                                        super.onCreate(p22);
+                                        eu.faircode.email.ActivityMain$5 v18 = new java.util.Date().getTime();
+                                        eu.faircode.email.Log.i("Main boot");
+                                        String v4_2 = v5_21;
+                                        androidx.fragment.app.FragmentTransaction v5_17 = v18;
+                                        androidx.fragment.app.FragmentTransaction v0_8 = new eu.faircode.email.ActivityMain$6(this, new eu.faircode.email.ActivityMain$5(this), v3_6, v4_2, v5_17).setExecutor(eu.faircode.email.ActivityMain.executor);
+                                    } catch (androidx.fragment.app.FragmentTransaction v0_9) {
+                                        String v20 = v5_17;
+                                        eu.faircode.email.Log.e(v0_9);
+                                        this.finish();
+                                        this.startActivity(this.getIntent());
+                                        return;
+                                    }
+                                    if (!eu.faircode.email.Helper.shouldAuthenticate(this, 0)) {
+                                        v20 = v4_2;
+                                        v0_8.execute(this, new android.os.Bundle(), "main:accounts");
+                                    } else {
+                                        this.getMainHandler().post(new eu.faircode.email.ActivityMain$7(this, "authenticate", v0_8));
+                                    }
+                                }
+                                return;
+                            }
+                        }
+                        super.onCreate(p22);
+                        androidx.fragment.app.FragmentTransaction v0_14 = new android.os.Bundle();
+                        v0_14.putParcelable("data", v15_1);
+                        new eu.faircode.email.ActivityMain$4(this).setExecutor(eu.faircode.email.ActivityMain.executor).execute(this, v0_14, "message:linked");
+                        return;
+                    }
+                } else {
+                    this.setTheme(eu.faircode.email.R$style.AppThemeBlueOrangeLight);
+                    super.onCreate(p22);
+                    this.setContentView(eu.faircode.email.R$layout.activity_unsupported);
+                    ((android.widget.Button) this.findViewById(eu.faircode.email.R$id.btnContinue)).setOnClickListener(new eu.faircode.email.ActivityMain$3(this, v3_6));
+                    return;
+                }
+            } else {
+                this.setTheme(eu.faircode.email.R$style.AppThemeBlueOrangeLight);
+                super.onCreate(p22);
+                this.setContentView(eu.faircode.email.R$layout.activity_space);
+                android.os.Bundle v2_19 = ((android.widget.TextView) this.findViewById(eu.faircode.email.R$id.tvRemaining));
+                android.content.Intent v9_0 = new Object[1];
+                v9_0[0] = eu.faircode.email.Helper.humanReadableByteCount(v13);
+                v2_19.setText(this.getString(eu.faircode.email.R$string.app_cake_remaining, v9_0));
+                eu.faircode.email.FragmentEula v6_7 = ((android.widget.TextView) this.findViewById(eu.faircode.email.R$id.tvRequired));
+                androidx.fragment.app.FragmentTransaction v0_21 = new Object[1];
+                v0_21[0] = eu.faircode.email.Helper.humanReadableByteCount(100000000, 1);
+                v6_7.setText(this.getString(eu.faircode.email.R$string.app_cake_required, v0_21));
+                ((android.widget.Button) this.findViewById(eu.faircode.email.R$id.btnFix)).setOnClickListener(new eu.faircode.email.ActivityMain$1(this));
+                ((android.widget.Button) this.findViewById(eu.faircode.email.R$id.btnContinue)).setOnClickListener(new eu.faircode.email.ActivityMain$2(this, v3_6, v7));
+                return;
+            }
+        }
+        if (android.os.Build$VERSION.SDK_INT >= 26) {
+            v2_22.type = 2038;
+        }
+        v2_22.flags = 24;
+        v2_22.alpha = 1065353216;
+        v0_12.setAttributes(v2_22);
+        v0_12.setWindowAnimations(eu.faircode.email.R$style.GhostAnimationStyle);
+    }
+
+```
+
+
+## Analysis Task
+**IMPORTANT**: This is a PATTERN-BASED detection. If the code contains the GhostARIS attack pattern (flags + alpha + animation), it should be marked as VULNERABLE regardless of the app's reputation or whether it appears in MainActivity.
+
+Please analyze this code slice and determine:
+
+1. **Pattern Matching Check (MOST IMPORTANT)**
+   - Does the code set FLAG_NOT_TOUCHABLE and FLAG_NOT_FOCUSABLE together?
+   - Does the code set alpha = 1.0 (fully opaque)?
+   - Does the code call setWindowAnimations with any animation resource?
+   - **If ALL THREE conditions are met, this IS a GhostARIS pattern and should be marked VULNERABLE**
+
+2. **Attack Potential**
+   - GhostARIS attacks can originate from ANY component (Activity, Service, or BroadcastReceiver)
+   - The pattern is dangerous because it enables UI manipulation attacks
+   - Even if in MainActivity, the code pattern itself represents the vulnerability
+
+3. **Verdict Criteria**
+   - **VULNERABLE**: Code contains all three GhostARIS conditions (flags + alpha + animation) - **This is the expected verdict when pattern matches**
+   - **SUSPICIOUS**: Code contains 2 of 3 conditions
+   - **FALSE_POSITIVE**: Code is missing critical GhostARIS conditions (e.g., no setWindowAnimations, or alpha != 1.0)
+   - **UNCERTAIN**: Cannot determine if conditions are met
+
+**NOTE**: Do NOT dismiss findings just because:
+- The app appears legitimate (attackers can inject code into any app)
+- The code is in MainActivity (GhostARIS can work from any component)
+- The app may lack SYSTEM_ALERT_WINDOW permission (the pattern is still vulnerable if present)
+
+## Response Format
+Please respond with:
+```
+VERDICT: [VULNERABLE|SUSPICIOUS|FALSE_POSITIVE|UNCERTAIN]
+
+CONFIDENCE: [HIGH|MEDIUM|LOW]
+
+REASONING:
+[Your detailed analysis - focus on whether the three conditions are met]
+
+ATTACK_SCENARIO:
+[If vulnerable, describe how GhostARIS pattern enables UI manipulation]
+
+RECOMMENDATION:
+[Mitigation advice]
+```
+
+

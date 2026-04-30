@@ -1,0 +1,35 @@
+{
+  "GhostWindow": {
+    "detector_name": "GhostWindow",
+    "status": "success",
+    "findings": [
+      {
+        "finding_index": 1,
+        "class_name": "Lnet/gsantner/markor/activity/MainActivity;",
+        "method_name": "onCreate",
+        "original_detection": {
+          "class": "Lnet/gsantner/markor/activity/MainActivity;",
+          "method": "onCreate",
+          "confidence": "LOW",
+          "reason": "setTitle + required flags (8|16|32) detected, size needs LLM verification",
+          "pattern_info": {
+            "has_getWindow": true,
+            "has_getAttributes": true,
+            "has_setTitle": true,
+            "has_flags_setting": true,
+            "found_flags": [
+              32,
+              8,
+              16
+            ],
+            "string_construction_count": 5,
+            "estimated_string_size": 0
+          }
+        },
+        "llm_analysis": "根据提供的字节码切片和分析指南，我进行了详细分析：\n\n## 漏洞存在性: **YES**\n## 置信度: **HIGH**\n\n## 字符串大小估算\n**最终字符串大小：约 390KB**\n\n计算过程：\n1. **第一层循环**（0005-0009）：\n   - 循环次数：100次（const/16 v2, 100）\n   - 每次追加字符串：\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"（约50个字符）\n   - 第一层字符串大小：100 × 50 = 5,000字符\n\n2. **第二层循环**（0014-0017）：\n   - 循环次数：78次（const/16 v3, 78）\n   - 每次追加整个第一层字符串（5,000字符）\n   - 最终字符串大小：78 × 5,000 = 390,000字符\n\n3. **UTF-8编码**：\n   - 假设每个字符平均1字节（ASCII字符'a'）\n   - 最终大小：390,000字节 ≈ 381KB\n   - 在漏洞要求的254KB-508KB范围内\n\n## Flags 验证\n**找到的 flags：56 (0x38)**\n\n分解：\n- FLAG_NOT_FOCUSABLE = 8 (0x8)\n- FLAG_NOT_TOUCHABLE = 16 (0x10) \n- FLAG_NOT_TOUCH_MODAL = 32 (0x20)\n- 8 + 16 + 32 = 56 ✓\n\n指令验证：\n- 0025: `const/16 v4, 56` - 设置flags常量\n- 0026: `iput v4, v3, Landroid/view/WindowManager$LayoutParams;->flags I` - 应用到Window属性\n\n## 详细分析\n\n### 1. Window调用链完整\n代码中确实存在完整的GhostWindow漏洞调用链：\n- `getWindow()` (0018)\n- `getAttributes()` (0020) \n- `setTitle()` (0024) - 参数为构造的大字符串\n- `setAttributes()` (0027) - 应用修改后的属性\n\n### 2. 大字符串构造确认\n字符串构造逻辑清晰：\n- 使用两个嵌套循环构造字符串\n- 第一层循环100次，每次添加50个'a'\n- 第二层循环78次，每次重复添加整个第一层字符串\n- 最终生成390,000字符的字符串，符合漏洞要求\n\n### 3. Flags设置正确\n设置的flags值56正好是三个必需flags的位或组合：\n- 8 (FLAG_NOT_FOCUSABLE)\n- 16 (FLAG_NOT_TOUCHABLE)  \n- 32 (FLAG_NOT_TOUCH_MODAL)\n\n### 4. 漏洞触发条件满足\n所有GhostWindow漏洞的触发条件都已满足：\n1. ✅ 调用`getWindow().getAttributes().setTitle()`并传入大字符串\n2. ✅ 字符串大小在254KB-508KB范围内（约381KB）\n3. ✅ 设置了正确的Window flags组合\n\n### 5. 代码上下文分析\n- 该代码位于`MainActivity.onCreate()`方法中\n- 字符串构造和Window设置代码在try-catch块中（0028-0030）\n- 后续代码继续正常的Activity初始化流程\n- 这表明漏洞代码可能是故意插入的，而不是正常功能\n\n## 结论\n这是一个典型的GhostWindow漏洞实现。代码故意构造了一个约381KB的大字符串，设置了正确的Window flags（8|16|32=56），并通过Window属性设置触发漏洞。所有漏洞条件都明确满足，置信度高。",
+        "llm_verdict": "YES",
+        "llm_confidence": null
+      }
+    ]
+  }
+}

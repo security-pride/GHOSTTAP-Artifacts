@@ -1,0 +1,498 @@
+{
+  "apk_path": "40apps/Feeder_GhostTrust.apk",
+  "apk_name": "Feeder_GhostTrust.apk",
+  "total_duration": 219.71,
+  "detectors": {
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 30.56
+    },
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 36.65
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 47.92
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class": "Lcom/nononsenseapps/feeder/ui/MainActivity;",
+          "method": "onCreate",
+          "confidence": "LOW",
+          "reason": "Complete GhostTrust call chain detected, size cannot be determined statically",
+          "pattern_info": {
+            "has_window_animation": true,
+            "animation_methods": [
+              "setWindowAnimations"
+            ],
+            "has_builder": true,
+            "has_setTitle": true,
+            "has_build": true,
+            "has_enterPiP": true,
+            "estimated_string_size": 0,
+            "string_construction_ops": 5
+          }
+        }
+      ],
+      "code_slices": [
+        {
+          "method_name": "Lcom/nononsenseapps/feeder/ui/MainActivity; onCreate (Landroid/os/Bundle;)V",
+          "class_name": "Lcom/nononsenseapps/feeder/ui/MainActivity;",
+          "pattern_info": {
+            "has_window_animation": true,
+            "animation_methods": [
+              {
+                "index": 5,
+                "instruction": "invoke-virtual v0, v1, Landroid/view/Window;->setWindowAnimations(I)V",
+                "type": "setWindowAnimations"
+              }
+            ],
+            "has_builder": true,
+            "has_setTitle": true,
+            "has_build": true,
+            "has_enterPiP": true,
+            "setTitle_instructions": [
+              {
+                "index": 38,
+                "instruction": "invoke-virtual v1, v3, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+                "type": "setTitle_call"
+              }
+            ],
+            "all_related_instructions": [
+              {
+                "index": 2,
+                "instruction": "invoke-virtual v6, Lcom/nononsenseapps/feeder/ui/MainActivity;->getWindow()Landroid/view/Window;",
+                "type": "getWindow_call"
+              },
+              {
+                "index": 5,
+                "instruction": "invoke-virtual v0, v1, Landroid/view/Window;->setWindowAnimations(I)V",
+                "type": "animation_call"
+              },
+              {
+                "index": 33,
+                "instruction": "new-instance v1, Landroid/app/PictureInPictureParams$Builder;",
+                "type": "builder_create"
+              },
+              {
+                "index": 34,
+                "instruction": "invoke-direct v1, Landroid/app/PictureInPictureParams$Builder;-><init>()V",
+                "type": "build_call"
+              },
+              {
+                "index": 38,
+                "instruction": "invoke-virtual v1, v3, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+                "type": "setTitle_call"
+              },
+              {
+                "index": 38,
+                "instruction": "invoke-virtual v1, v3, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+                "type": "build_call"
+              },
+              {
+                "index": 39,
+                "instruction": "invoke-virtual v1, Landroid/app/PictureInPictureParams$Builder;->build()Landroid/app/PictureInPictureParams;",
+                "type": "build_call"
+              },
+              {
+                "index": 41,
+                "instruction": "invoke-virtual v6, v3, Lcom/nononsenseapps/feeder/ui/MainActivity;->enterPictureInPictureMode(Landroid/app/PictureInPictureParams;)Z",
+                "type": "enterPiP_call"
+              }
+            ],
+            "string_construction": [
+              {
+                "index": 6,
+                "instruction": "new-instance v0, Ljava/lang/StringBuilder;",
+                "type": "stringbuilder_create"
+              },
+              {
+                "index": 15,
+                "instruction": "invoke-virtual v0, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                "type": "append_call"
+              },
+              {
+                "index": 19,
+                "instruction": "new-instance v2, Ljava/lang/StringBuilder;",
+                "type": "stringbuilder_create"
+              },
+              {
+                "index": 28,
+                "instruction": "invoke-virtual v2, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;",
+                "type": "append_call"
+              },
+              {
+                "index": 35,
+                "instruction": "invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+                "type": "toString_call"
+              }
+            ],
+            "estimated_string_size": 0
+          },
+          "bytecode": [
+            {
+              "index": 0,
+              "instruction": "invoke-super v6, v7, Lcom/nononsenseapps/feeder/base/DIAwareComponentActivity;->onCreate(Landroid/os/Bundle;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 1,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 2,
+              "instruction": "invoke-virtual v6, Lcom/nononsenseapps/feeder/ui/MainActivity;->getWindow()Landroid/view/Window;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 3,
+              "instruction": "move-result-object v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 4,
+              "instruction": "const/high16 v1, 16973824",
+              "is_key_instruction": false
+            },
+            {
+              "index": 5,
+              "instruction": "invoke-virtual v0, v1, Landroid/view/Window;->setWindowAnimations(I)V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 6,
+              "instruction": "new-instance v0, Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 7,
+              "instruction": "invoke-direct v0, Ljava/lang/StringBuilder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 8,
+              "instruction": "const/4 v1, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 9,
+              "instruction": "move v2, v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 10,
+              "instruction": "const/16 v3, 250",
+              "is_key_instruction": false
+            },
+            {
+              "index": 11,
+              "instruction": "if-ge v2, v3, +00dh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 12,
+              "instruction": "move v3, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 13,
+              "instruction": "const/4 v4, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 14,
+              "instruction": "const-string v5, \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 15,
+              "instruction": "invoke-virtual v0, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 16,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 17,
+              "instruction": "add-int/lit8 v2, v2, 1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 18,
+              "instruction": "goto -eh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 19,
+              "instruction": "new-instance v2, Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 20,
+              "instruction": "invoke-direct v2, Ljava/lang/StringBuilder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 21,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 22,
+              "instruction": "const/16 v3, 40",
+              "is_key_instruction": false
+            },
+            {
+              "index": 23,
+              "instruction": "if-ge v1, v3, +00eh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 24,
+              "instruction": "move v3, v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 25,
+              "instruction": "const/4 v4, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 26,
+              "instruction": "move-object v5, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 27,
+              "instruction": "check-cast v5, Ljava/lang/CharSequence;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 28,
+              "instruction": "invoke-virtual v2, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 29,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 30,
+              "instruction": "add-int/lit8 v1, v1, 1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 31,
+              "instruction": "goto -fh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 32,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 33,
+              "instruction": "new-instance v1, Landroid/app/PictureInPictureParams$Builder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 34,
+              "instruction": "invoke-direct v1, Landroid/app/PictureInPictureParams$Builder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 35,
+              "instruction": "invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 36,
+              "instruction": "move-result-object v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 37,
+              "instruction": "check-cast v3, Ljava/lang/CharSequence;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 38,
+              "instruction": "invoke-virtual v1, v3, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 39,
+              "instruction": "invoke-virtual v1, Landroid/app/PictureInPictureParams$Builder;->build()Landroid/app/PictureInPictureParams;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 40,
+              "instruction": "move-result-object v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 41,
+              "instruction": "invoke-virtual v6, v3, Lcom/nononsenseapps/feeder/ui/MainActivity;->enterPictureInPictureMode(Landroid/app/PictureInPictureParams;)Z",
+              "is_key_instruction": true
+            },
+            {
+              "index": 42,
+              "instruction": "goto +5h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 43,
+              "instruction": "move-exception v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 44,
+              "instruction": "invoke-virtual v0, Ljava/lang/Exception;->printStackTrace()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 45,
+              "instruction": "invoke-direct v6, Lcom/nononsenseapps/feeder/ui/MainActivity;->getMainActivityViewModel()Lcom/nononsenseapps/feeder/ui/MainActivityViewModel;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 46,
+              "instruction": "move-result-object v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 47,
+              "instruction": "invoke-virtual v0, Lcom/nononsenseapps/feeder/ui/MainActivityViewModel;->ensurePeriodicSyncConfigured()Lkotlinx/coroutines/Job;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 48,
+              "instruction": "invoke-direct v6, Lcom/nononsenseapps/feeder/ui/MainActivity;->maybeRequestNotificationPermission()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 49,
+              "instruction": "invoke-virtual v6, Lcom/nononsenseapps/feeder/ui/MainActivity;->getDi()Lorg/kodein/di/DI;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 50,
+              "instruction": "move-result-object v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 51,
+              "instruction": "invoke-static v0, Lcom/nononsenseapps/feeder/background/CleanupOrphanedFilesJobKt;->schedulePeriodicOrphanedFilesCleanup(Lorg/kodein/di/DI;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 52,
+              "instruction": "move-object v0, v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 53,
+              "instruction": "check-cast v0, Landroidx/activity/ComponentActivity;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 54,
+              "instruction": "const/4 v1, 3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 55,
+              "instruction": "const/4 v2, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 56,
+              "instruction": "invoke-static v0, v2, v2, v1, v2, Landroidx/activity/EdgeToEdge;->enable$default(Landroidx/activity/ComponentActivity; Landroidx/activity/SystemBarStyle; Landroidx/activity/SystemBarStyle; I Ljava/lang/Object;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 57,
+              "instruction": "move-object v0, v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 58,
+              "instruction": "check-cast v0, Landroidx/activity/ComponentActivity;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 59,
+              "instruction": "new-instance v1, Lcom/nononsenseapps/feeder/ui/MainActivity$$ExternalSyntheticLambda0;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 60,
+              "instruction": "invoke-direct v1, v6, Lcom/nononsenseapps/feeder/ui/MainActivity$$ExternalSyntheticLambda0;-><init>(Lcom/nononsenseapps/feeder/ui/MainActivity;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 61,
+              "instruction": "const v3, -1488600200",
+              "is_key_instruction": false
+            },
+            {
+              "index": 62,
+              "instruction": "const/4 v4, 1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 63,
+              "instruction": "invoke-static v3, v4, v1, Landroidx/compose/runtime/internal/ComposableLambdaKt;->composableLambdaInstance(I Z Ljava/lang/Object;)Landroidx/compose/runtime/internal/ComposableLambda;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 64,
+              "instruction": "move-result-object v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 65,
+              "instruction": "check-cast v1, Lkotlin/jvm/functions/Function2;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 66,
+              "instruction": "invoke-static v0, v2, v1, v4, v2, Landroidx/activity/compose/ComponentActivityKt;->setContent$default(Landroidx/activity/ComponentActivity; Landroidx/compose/runtime/CompositionContext; Lkotlin/jvm/functions/Function2; I Ljava/lang/Object;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 67,
+              "instruction": "return-void ",
+              "is_key_instruction": false
+            }
+          ],
+          "related_methods": [],
+          "summary": "Window animations: setWindowAnimations; Creates PictureInPictureParams.Builder; Calls setTitle(); Calls build(); Calls enterPictureInPictureMode(); String construction detected (5 operations)"
+        }
+      ],
+      "duration": 47.9
+    }
+  }
+}

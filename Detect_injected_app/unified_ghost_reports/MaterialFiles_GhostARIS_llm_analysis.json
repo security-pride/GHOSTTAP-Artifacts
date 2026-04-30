@@ -1,0 +1,21 @@
+{
+  "apk_name": "MaterialFiles_GhostARIS",
+  "model": "deepseek-chat",
+  "total_findings": 1,
+  "verdict_summary": {
+    "VULNERABLE": 1,
+    "SUSPICIOUS": 0,
+    "FALSE_POSITIVE": 0,
+    "UNCERTAIN": 0
+  },
+  "analyses": [
+    {
+      "finding_index": 0,
+      "class_name": "Lme/zhanghai/android/files/filelist/FileListActivity;",
+      "method_name": "onCreate",
+      "llm_analysis": "VERDICT: VULNERABLE\n\nCONFIDENCE: HIGH\n\nREASONING:\nThe code slice contains all three critical components of the GhostARIS attack pattern:\n\n1. **FLAG_NOT_TOUCHABLE and FLAG_NOT_FOCUSABLE together**: The code sets `v1_8.flags = 24`. In hexadecimal, 24 (0x18) corresponds to `FLAG_NOT_TOUCHABLE` (0x10) + `FLAG_NOT_FOCUSABLE` (0x8). This combination makes the window non-interactive, preventing user input from reaching underlying UI elements.\n\n2. **Alpha = 1.0 (fully opaque)**: The code sets `v1_8.alpha = 1065353216`. This is the IEEE 754 floating-point representation of 1.0f (0x3F800000 in hex). A fully opaque window with non-interactive flags creates an invisible overlay that blocks user interactions.\n\n3. **setWindowAnimations with animation resource**: The code calls `v0_3.setWindowAnimations(me.zhanghai.android.files.R$style.GhostAnimationStyle)`. This sets a custom animation style named \"GhostAnimationStyle\" which, based on the attack pattern, could potentially have long durations to maintain the overlay state.\n\nAll three conditions are definitively present in the code, making this a textbook GhostARIS vulnerability pattern. The detection summary's note about empty animation resources/durations appears to be a parsing error, as the decompiled source clearly shows an animation style being set.\n\nATTACK_SCENARIO:\nThis vulnerability enables sophisticated UI manipulation attacks. An attacker could:\n1. Launch this activity to create a fully opaque but non-interactive overlay covering the entire screen\n2. The \"GhostAnimationStyle\" could potentially implement long-duration animations (entrance/exit) to maintain the overlay state\n3. While the overlay blocks user interactions with underlying apps, the attacker could:\n   - Capture sensitive input (passwords, PINs) via keylogging\n   - Display phishing interfaces that appear to be from legitimate apps\n   - Prevent users from interacting with security dialogs or permission prompts\n   - Create persistent overlays that survive app switching\n4. Since this is in FileListActivity, it could be triggered during file operations when users are less suspicious\n\nRECOMMENDATION:\n1. **Remove the dangerous flag combination**: Avoid using `FLAG_NOT_TOUCHABLE | FLAG_NOT_FOCUSABLE` together on opaque windows. If non-interactive windows are necessary, use transparent alpha values (< 1.0) or ensure they're only temporary.\n2. **Review animation durations**: Ensure any window animations have reasonable durations and don't create persistent overlay states.\n3. **Implement proper use cases**: If this pattern was intended for legitimate purposes (like splash screens or loading indicators), redesign using:\n   - Standard Android progress dialogs\n   - Transparent overlays with appropriate touch handling\n   - System alert windows with proper permissions and user awareness\n4. **Security testing**: Conduct UI manipulation vulnerability testing using tools like Android Lint, Drozer, or custom overlay detection scripts.\n5. **User education**: If the app requires overlay functionality for legitimate features, clearly inform users and request the SYSTEM_ALERT_WINDOW permission with explicit justification.",
+      "verdict": "VULNERABLE",
+      "timestamp": null
+    }
+  ]
+}

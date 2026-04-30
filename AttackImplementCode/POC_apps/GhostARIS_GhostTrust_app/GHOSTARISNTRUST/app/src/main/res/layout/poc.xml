@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#8BC34A">
+
+    <!-- Score Display -->
+
+    <!-- Game Title -->
+    <TextView
+        android:id="@+id/game_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="30dp"
+        android:text="@string/game_title"
+        android:textSize="20sp"
+        android:textColor="#5D4037"
+        android:textStyle="bold"/>
+
+    <!-- Game Area with Hole and Mole -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/game_title"
+        android:layout_marginTop="40dp">
+
+        <!-- Hole (always visible) -->
+        <View
+            android:id="@+id/hole"
+            android:layout_width="120dp"
+            android:layout_height="80dp"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="240dp"
+            android:background="@drawable/hole"/>
+
+        <!-- Mole Icon (centered on hole) -->
+        <ImageView
+            android:id="@+id/mole"
+            android:layout_width="100dp"
+            android:layout_height="80dp"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="240dp"
+            android:src="@drawable/mole"
+            android:contentDescription="@string/hit"/>
+
+        <!-- Clickable Button over the Mole -->
+        <Button
+            android:id="@+id/mole_button"
+            android:layout_width="100dp"
+            android:layout_height="80dp"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="240dp"
+            android:background="@android:color/transparent"
+            android:text=""
+            android:clickable="true"
+            android:focusable="true"/>
+
+    </FrameLayout>
+
+</RelativeLayout>

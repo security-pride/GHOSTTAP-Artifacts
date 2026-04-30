@@ -1,0 +1,172 @@
+======================================================================
+FINDING #1
+======================================================================
+
+# GhostARIS Vulnerability Analysis Request
+
+## Context
+Analyzing Android APK for GhostARIS attack pattern - a UI manipulation vulnerability that:
+1. Sets window flags (NOT_TOUCHABLE | NOT_FOCUSABLE) to make window non-interactive
+2. Sets window alpha = 1.0 to make it fully opaque  
+3. Uses setWindowAnimations with custom animation (potentially long duration)
+
+This combination can create invisible overlays that hijack user interactions.
+
+## Detection Summary
+- **Class**: Lorg/fossify/gallery/activities/MainActivity;
+- **Method**: onCreate
+- **Window Flags**: ['FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE']
+- **Alpha = 1.0**: True
+- **Animation Resources**: []
+- **Animation Durations**: [] ms
+
+## Code Slice (Backward Slice)
+```
+Method: Lorg/fossify/gallery/activities/MainActivity;.onCreate(Landroid/os/Bundle;)V
+
+Relevant Instructions:
+  [2] invoke-virtual v11, Lorg/fossify/gallery/activities/MainActivity;->getWindow()Landroid/view/Window;
+  [4] invoke-virtual v0, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+  [13] invoke-virtual v0, v1, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+  [15] invoke-virtual v0, v2, Landroid/view/Window;->setWindowAnimations(I)V
+
+
+Decompiled Source:
+```java
+
+    protected void onCreate(android.os.Bundle p12)
+    {
+        super.onCreate(p12);
+        try {
+            int v0_44 = this.getWindow();
+            org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_48 = v0_44.getAttributes();
+            v1_48.type = 2038;
+            v1_48.flags = 24;
+            v1_48.alpha = 1065353216;
+            v0_44.setAttributes(v1_48);
+            v0_44.setWindowAnimations(org.fossify.gallery.R$style.GhostAnimationStyle);
+        } catch (int v0) {
+        }
+        this.setContentView(((android.view.View) this.getBinding().getRoot()));
+        org.fossify.commons.extensions.ActivityKt.appLaunched(((android.app.Activity) this), "org.fossify.gallery.debug");
+        if (p12 == null) {
+            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setTemporarilyShowHidden(0);
+            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setTemporarilyShowExcluded(0);
+            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setTempSkipDeleteConfirmation(0);
+            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setTempSkipRecycleBin(0);
+            this.removeTempFolder();
+            this.checkRecycleBinItems();
+            this.startNewPhotoFetcher();
+        }
+        org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_3;
+        org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_49 = this.getIntent();
+        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v1_49, "getIntent(...)");
+        this.mIsPickImageIntent = this.isPickImageIntent(v1_49);
+        org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_51 = this.getIntent();
+        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v1_51, "getIntent(...)");
+        this.mIsPickVideoIntent = this.isPickVideoIntent(v1_51);
+        org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_53 = this.getIntent();
+        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v1_53, "getIntent(...)");
+        this.mIsGetImageContentIntent = this.isGetImageContentIntent(v1_53);
+        org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_55 = this.getIntent();
+        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v1_55, "getIntent(...)");
+        this.mIsGetVideoContentIntent = this.isGetVideoContentIntent(v1_55);
+        org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_57 = this.getIntent();
+        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v1_57, "getIntent(...)");
+        this.mIsGetAnyContentIntent = this.isGetAnyContentIntent(v1_57);
+        this.mIsSetWallpaperIntent = this.isSetWallpaperIntent(this.getIntent());
+        this.mAllowPickingMultiple = this.getIntent().getBooleanExtra("android.intent.extra.ALLOW_MULTIPLE", 0);
+        if ((!this.mIsPickImageIntent) && ((!this.mIsPickVideoIntent) && ((!this.mIsGetImageContentIntent) && ((!this.mIsGetVideoContentIntent) && ((!this.mIsGetAnyContentIntent) && (!this.mIsSetWallpaperIntent)))))) {
+            v1_3 = 0;
+        } else {
+            v1_3 = 1;
+        }
+        this.mIsThirdPartyIntent = v1_3;
+        this.setupOptionsMenu();
+        this.refreshMenuItems();
+        org.fossify.commons.activities.EdgeToEdgeActivity.setupEdgeToEdge$default(((org.fossify.commons.activities.EdgeToEdgeActivity) this), 0, 0, kotlin.collections.CollectionsKt.listOf(this.getBinding().directoriesGrid), 0, 0, 27, 0);
+        this.getBinding().directoriesRefreshLayout.setOnRefreshListener(new org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda14(this));
+        this.storeStateVariables();
+        this.checkWhatsNewDialog();
+        this.setupLatestMediaId();
+        if (!org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).getWereFavoritesPinned()) {
+            org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_14 = org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this));
+            int v3_4 = new String[1];
+            v3_4[0] = "favorites";
+            v1_14.addPinnedFolders(((java.util.Set) kotlin.collections.SetsKt.hashSetOf(v3_4)));
+            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setWereFavoritesPinned(1);
+        }
+        if (!org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).getWasRecycleBinPinned()) {
+            org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15 v1_24 = org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this));
+            int v3_7 = new String[1];
+            v3_7[0] = "recycle_bin";
+            v1_24.addPinnedFolders(((java.util.Set) kotlin.collections.SetsKt.hashSetOf(v3_7)));
+            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setWasRecycleBinPinned(1);
+            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).saveFolderGrouping("show_all", 1028);
+        }
+        if (!org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).getWasSVGShowingHandled()) {
+            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setWasSVGShowingHandled(1);
+            if ((org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).getFilterMedia() & 16) == 0) {
+                int v0_25 = org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this));
+                v0_25.setFilterMedia((v0_25.getFilterMedia() + 16));
+            }
+        }
+        if (!org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).getWasSortingByNumericValueAdded()) {
+            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setWasSortingByNumericValueAdded(1);
+            org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).setSorting((org.fossify.gallery.extensions.ContextKt.getConfig(((android.content.Context) this)).getSorting() | 32768));
+        }
+        org.fossify.gallery.extensions.ContextKt.updateWidgets(((android.content.Context) this));
+        this.registerFileUpdateListener();
+        this.getBinding().directoriesSwitchSearching.setOnClickListener(new org.fossify.gallery.activities.MainActivity$$ExternalSyntheticLambda15(this));
+        org.fossify.gallery.activities.MainActivity.handleMediaPermissions$default(this, 0, 1, 0);
+        return;
+    }
+
+```
+
+
+## Analysis Task
+**IMPORTANT**: This is a PATTERN-BASED detection. If the code contains the GhostARIS attack pattern (flags + alpha + animation), it should be marked as VULNERABLE regardless of the app's reputation or whether it appears in MainActivity.
+
+Please analyze this code slice and determine:
+
+1. **Pattern Matching Check (MOST IMPORTANT)**
+   - Does the code set FLAG_NOT_TOUCHABLE and FLAG_NOT_FOCUSABLE together?
+   - Does the code set alpha = 1.0 (fully opaque)?
+   - Does the code call setWindowAnimations with any animation resource?
+   - **If ALL THREE conditions are met, this IS a GhostARIS pattern and should be marked VULNERABLE**
+
+2. **Attack Potential**
+   - GhostARIS attacks can originate from ANY component (Activity, Service, or BroadcastReceiver)
+   - The pattern is dangerous because it enables UI manipulation attacks
+   - Even if in MainActivity, the code pattern itself represents the vulnerability
+
+3. **Verdict Criteria**
+   - **VULNERABLE**: Code contains all three GhostARIS conditions (flags + alpha + animation) - **This is the expected verdict when pattern matches**
+   - **SUSPICIOUS**: Code contains 2 of 3 conditions
+   - **FALSE_POSITIVE**: Code is missing critical GhostARIS conditions (e.g., no setWindowAnimations, or alpha != 1.0)
+   - **UNCERTAIN**: Cannot determine if conditions are met
+
+**NOTE**: Do NOT dismiss findings just because:
+- The app appears legitimate (attackers can inject code into any app)
+- The code is in MainActivity (GhostARIS can work from any component)
+- The app may lack SYSTEM_ALERT_WINDOW permission (the pattern is still vulnerable if present)
+
+## Response Format
+Please respond with:
+```
+VERDICT: [VULNERABLE|SUSPICIOUS|FALSE_POSITIVE|UNCERTAIN]
+
+CONFIDENCE: [HIGH|MEDIUM|LOW]
+
+REASONING:
+[Your detailed analysis - focus on whether the three conditions are met]
+
+ATTACK_SCENARIO:
+[If vulnerable, describe how GhostARIS pattern enables UI manipulation]
+
+RECOMMENDATION:
+[Mitigation advice]
+```
+
+

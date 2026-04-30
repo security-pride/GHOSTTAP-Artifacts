@@ -1,0 +1,31 @@
+{
+  "GhostIPC": {
+    "detector_name": "GhostIPC",
+    "status": "success",
+    "findings": [
+      {
+        "finding_index": 1,
+        "class_name": "Lde/danoeh/antennapod/activity/MainActivity;",
+        "method_name": "onCreate",
+        "original_detection": {
+          "class": "Lde/danoeh/antennapod/activity/MainActivity;",
+          "method": "onCreate",
+          "confidence": "LOW",
+          "reason": "Complete PiP call chain detected, size cannot be determined statically",
+          "chain_info": {
+            "has_builder": true,
+            "has_setTitle": true,
+            "has_build": true,
+            "has_setPiPParams": true,
+            "has_enterPiP": false,
+            "estimated_string_size": 0,
+            "string_construction_ops": 5
+          }
+        },
+        "llm_analysis": "根据提供的字节码切片分析，**存在 GhostIPC 漏洞**。以下是详细分析：\n\n## 漏洞确认分析\n\n### 1. 完整的 PiP 调用链已存在\n代码中明确包含了 GhostIPC 漏洞触发所需的全部步骤：\n- **步骤1** (builder_create): `new-instance v3, Landroid/app/PictureInPictureParams$Builder;` (指令 0035)\n- **步骤2** (setTitle_call): `invoke-virtual v3, v4, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;` (指令 0039)\n- **步骤3** (build_call): `invoke-virtual v3, Landroid/app/PictureInPictureParams$Builder;->build()Landroid/app/PictureInPictureParams;` (指令 0040)\n- **步骤4** (setPiPParams_call): `invoke-virtual v8, v4, Lde/danoeh/antennapod/activity/MainActivity;->setPictureInPictureParams(Landroid/app/PictureInPictureParams;)V` (指令 0042)\n\n### 2. 大字符串构造逻辑清晰\n通过追踪 `setTitle()` 的参数 `v4`，发现它是通过多层循环构造的大字符串：\n\n**第一层循环** (指令 0017-0023):\n- 循环次数: `const/16 v3, 300` (300次)\n- 每次追加: `const-string v3, \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"` (64个'A')\n- 第一层总大小: 300 × 64 = 19,200 字符\n\n**第二层循环** (指令 0026-0031):\n- 循环次数: `const/16 v4, 30` (30次)\n- 每次追加: 整个第一层构造的字符串 (19,200字符)\n- **最终字符串大小**: 30 × 19,200 = 576,000 字符\n\n### 3. 字符串大小计算\n- 每个字符在UTF-8中通常为1字节（ASCII字符'A'）\n- 最终字符串大小: 576,000 字节 ≈ 562.5 KB\n- **这正好落在漏洞要求的 508KB-1016KB 范围内**\n\n### 4. 参数传递路径\n字符串构造和传递路径清晰：\n```\nStringBuilder v1 (第一层循环) → StringBuilder v2 (第二层循环) → \nv2.toString() → v4 → setTitle(v4)\n```\n\n### 5. 条件检查\n代码中还有版本检查确保只在 Android 8.0+ 执行：\n```\nsget v3, Landroid/os/Build$VERSION;->SDK_INT I\nconst/16 v4, 26  # Android 8.0\nif-lt v3, v4, +015h  # 如果SDK>=26则跳转到PiP代码\n```\n\n## 结论\n\n**存在 GhostIPC 漏洞**，置信度应为 **HIGH** 而非检测报告中的 LOW。\n\n**理由**：\n1. **完整的漏洞触发链**：所有4个必要步骤都存在\n2. **明确的大字符串构造**：通过两层循环构造了约562.5KB的字符串\n3. **直接参数传递**：构造的字符串直接传递给 `setTitle()`\n4. **大小符合要求**：562.5KB在508KB-1016KB的漏洞触发范围内\n\n该漏洞允许攻击者通过构造特制的PiP参数，导致系统服务崩溃或拒绝服务。建议修复方案是限制 `setTitle()` 接受的字符串大小，或对用户输入进行适当的长度验证。",
+        "llm_verdict": "YES",
+        "llm_confidence": "HIGH"
+      }
+    ]
+  }
+}

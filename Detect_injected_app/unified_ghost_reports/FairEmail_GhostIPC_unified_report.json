@@ -1,0 +1,3154 @@
+{
+  "apk_path": "40apps/FairEmail_GhostIPC.apk",
+  "apk_name": "FairEmail_GhostIPC.apk",
+  "total_duration": 269.55,
+  "detectors": {
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 48.97
+    },
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 63.3
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class": "Leu/faircode/email/ActivityMain;",
+          "method": "onCreate",
+          "confidence": "LOW",
+          "reason": "Complete PiP call chain detected, size cannot be determined statically",
+          "chain_info": {
+            "has_builder": true,
+            "has_setTitle": true,
+            "has_build": true,
+            "has_setPiPParams": true,
+            "has_enterPiP": false,
+            "estimated_string_size": 0,
+            "string_construction_ops": 5
+          }
+        }
+      ],
+      "code_slices": [
+        {
+          "method_name": "Leu/faircode/email/ActivityMain; onCreate (Landroid/os/Bundle;)V",
+          "class_name": "Leu/faircode/email/ActivityMain;",
+          "chain_info": {
+            "has_builder": true,
+            "has_setTitle": true,
+            "has_build": true,
+            "has_setPiPParams": true,
+            "has_enterPiP": false,
+            "setTitle_instructions": [
+              {
+                "index": 25,
+                "instruction": "invoke-virtual v3, v4, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+                "type": "setTitle_call"
+              }
+            ],
+            "all_related_instructions": [
+              {
+                "index": 21,
+                "instruction": "new-instance v3, Landroid/app/PictureInPictureParams$Builder;",
+                "type": "builder_create"
+              },
+              {
+                "index": 22,
+                "instruction": "invoke-direct v3, Landroid/app/PictureInPictureParams$Builder;-><init>()V",
+                "type": "build_call"
+              },
+              {
+                "index": 25,
+                "instruction": "invoke-virtual v3, v4, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+                "type": "setTitle_call"
+              },
+              {
+                "index": 25,
+                "instruction": "invoke-virtual v3, v4, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+                "type": "build_call"
+              },
+              {
+                "index": 26,
+                "instruction": "invoke-virtual v3, Landroid/app/PictureInPictureParams$Builder;->build()Landroid/app/PictureInPictureParams;",
+                "type": "build_call"
+              },
+              {
+                "index": 28,
+                "instruction": "invoke-virtual v1, v4, Leu/faircode/email/ActivityMain;->setPictureInPictureParams(Landroid/app/PictureInPictureParams;)V",
+                "type": "setPiPParams_call"
+              }
+            ],
+            "string_construction": [
+              {
+                "index": 1,
+                "instruction": "new-instance v0, Ljava/lang/StringBuilder;",
+                "type": "stringbuilder_create"
+              },
+              {
+                "index": 7,
+                "instruction": "invoke-virtual v0, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                "type": "append_call"
+              },
+              {
+                "index": 10,
+                "instruction": "new-instance v2, Ljava/lang/StringBuilder;",
+                "type": "stringbuilder_create"
+              },
+              {
+                "index": 15,
+                "instruction": "invoke-virtual v2, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;",
+                "type": "append_call"
+              },
+              {
+                "index": 23,
+                "instruction": "invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+                "type": "toString_call"
+              }
+            ],
+            "estimated_string_size": 0
+          },
+          "bytecode": [
+            {
+              "index": 0,
+              "instruction": "move-object/from16 v1, v21",
+              "is_key_instruction": false
+            },
+            {
+              "index": 1,
+              "instruction": "new-instance v0, Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 2,
+              "instruction": "invoke-direct v0, Ljava/lang/StringBuilder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 3,
+              "instruction": "const/4 v2, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 4,
+              "instruction": "const/16 v3, 300",
+              "is_key_instruction": false
+            },
+            {
+              "index": 5,
+              "instruction": "if-ge v2, v3, +00ah",
+              "is_key_instruction": false
+            },
+            {
+              "index": 6,
+              "instruction": "const-string v3, \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 7,
+              "instruction": "invoke-virtual v0, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 8,
+              "instruction": "add-int/lit8 v2, v2, 1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 9,
+              "instruction": "goto -bh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 10,
+              "instruction": "new-instance v2, Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 11,
+              "instruction": "invoke-direct v2, Ljava/lang/StringBuilder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 12,
+              "instruction": "const/4 v3, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 13,
+              "instruction": "const/16 v4, 30",
+              "is_key_instruction": false
+            },
+            {
+              "index": 14,
+              "instruction": "if-ge v3, v4, +008h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 15,
+              "instruction": "invoke-virtual v2, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 16,
+              "instruction": "add-int/lit8 v3, v3, 1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 17,
+              "instruction": "goto -9h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 18,
+              "instruction": "sget v3, Landroid/os/Build$VERSION;->SDK_INT I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 19,
+              "instruction": "const/16 v4, 26",
+              "is_key_instruction": false
+            },
+            {
+              "index": 20,
+              "instruction": "if-lt v3, v4, +015h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 21,
+              "instruction": "new-instance v3, Landroid/app/PictureInPictureParams$Builder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 22,
+              "instruction": "invoke-direct v3, Landroid/app/PictureInPictureParams$Builder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 23,
+              "instruction": "invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 24,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 25,
+              "instruction": "invoke-virtual v3, v4, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 26,
+              "instruction": "invoke-virtual v3, Landroid/app/PictureInPictureParams$Builder;->build()Landroid/app/PictureInPictureParams;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 27,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 28,
+              "instruction": "invoke-virtual v1, v4, Leu/faircode/email/ActivityMain;->setPictureInPictureParams(Landroid/app/PictureInPictureParams;)V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 29,
+              "instruction": "goto +5h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 30,
+              "instruction": "move-exception v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 31,
+              "instruction": "invoke-virtual v0, Ljava/lang/Exception;->printStackTrace()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 32,
+              "instruction": "new-instance v0, Ljava/util/Date;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 33,
+              "instruction": "invoke-direct v0, Ljava/util/Date;-><init>()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 34,
+              "instruction": "invoke-virtual v0, Ljava/util/Date;->getTime()J",
+              "is_key_instruction": false
+            },
+            {
+              "index": 35,
+              "instruction": "move-result-wide v7",
+              "is_key_instruction": false
+            },
+            {
+              "index": 36,
+              "instruction": "invoke-static v1, Landroidx/preference/PreferenceManager;->getDefaultSharedPreferences(Landroid/content/Context;)Landroid/content/SharedPreferences;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 37,
+              "instruction": "move-result-object v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 38,
+              "instruction": "const-string v0, \"accept_unsupported\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 39,
+              "instruction": "const/4 v9, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 40,
+              "instruction": "invoke-interface v3, v0, v9, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String; Z)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 41,
+              "instruction": "move-result v10",
+              "is_key_instruction": false
+            },
+            {
+              "index": 42,
+              "instruction": "const-string v0, \"accept_space\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 43,
+              "instruction": "const-wide/16 v4, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 44,
+              "instruction": "invoke-interface v3, v0, v4, v5, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String; J)J",
+              "is_key_instruction": false
+            },
+            {
+              "index": 45,
+              "instruction": "move-result-wide v11",
+              "is_key_instruction": false
+            },
+            {
+              "index": 46,
+              "instruction": "invoke-static Leu/faircode/email/Helper;->getAvailableStorageSpace()J",
+              "is_key_instruction": false
+            },
+            {
+              "index": 47,
+              "instruction": "move-result-wide v13",
+              "is_key_instruction": false
+            },
+            {
+              "index": 48,
+              "instruction": "const-wide/32 v4, 100000000",
+              "is_key_instruction": false
+            },
+            {
+              "index": 49,
+              "instruction": "const/4 v0, 1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 50,
+              "instruction": "cmp-long v2, v13, v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 51,
+              "instruction": "if-gez v2, +068h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 52,
+              "instruction": "cmp-long v2, v11, v7",
+              "is_key_instruction": false
+            },
+            {
+              "index": 53,
+              "instruction": "if-gez v2, +064h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 54,
+              "instruction": "sget v2, Leu/faircode/email/R$style;->AppThemeBlueOrangeLight I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 55,
+              "instruction": "invoke-virtual v1, v2, Leu/faircode/email/ActivityMain;->setTheme(I)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 56,
+              "instruction": "invoke-super/range v21 ... v22, Leu/faircode/email/ActivityBase;->onCreate(Landroid/os/Bundle;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 57,
+              "instruction": "sget v2, Leu/faircode/email/R$layout;->activity_space I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 58,
+              "instruction": "invoke-virtual v1, v2, Leu/faircode/email/ActivityMain;->setContentView(I)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 59,
+              "instruction": "sget v2, Leu/faircode/email/R$id;->tvRemaining I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 60,
+              "instruction": "invoke-virtual v1, v2, Leu/faircode/email/ActivityMain;->findViewById(I)Landroid/view/View;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 61,
+              "instruction": "move-result-object v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 62,
+              "instruction": "check-cast v2, Landroid/widget/TextView;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 63,
+              "instruction": "sget v6, Leu/faircode/email/R$string;->app_cake_remaining I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 64,
+              "instruction": "invoke-static v13, v14, Leu/faircode/email/Helper;->humanReadableByteCount(J)Ljava/lang/String;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 65,
+              "instruction": "move-result-object v15",
+              "is_key_instruction": false
+            },
+            {
+              "index": 66,
+              "instruction": "const/16 v16, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 67,
+              "instruction": "new-array v9, v0, [Ljava/lang/Object;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 68,
+              "instruction": "aput-object v15, v9, v16",
+              "is_key_instruction": false
+            },
+            {
+              "index": 69,
+              "instruction": "invoke-virtual v1, v6, v9, Leu/faircode/email/ActivityMain;->getString(I [Ljava/lang/Object;)Ljava/lang/String;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 70,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 71,
+              "instruction": "invoke-virtual v2, v6, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 72,
+              "instruction": "sget v6, Leu/faircode/email/R$id;->tvRequired I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 73,
+              "instruction": "invoke-virtual v1, v6, Leu/faircode/email/ActivityMain;->findViewById(I)Landroid/view/View;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 74,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 75,
+              "instruction": "check-cast v6, Landroid/widget/TextView;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 76,
+              "instruction": "sget v9, Leu/faircode/email/R$string;->app_cake_required I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 77,
+              "instruction": "invoke-static v4, v5, v0, Leu/faircode/email/Helper;->humanReadableByteCount(J Z)Ljava/lang/String;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 78,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 79,
+              "instruction": "new-array v0, v0, [Ljava/lang/Object;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 80,
+              "instruction": "aput-object v4, v0, v16",
+              "is_key_instruction": false
+            },
+            {
+              "index": 81,
+              "instruction": "invoke-virtual v1, v9, v0, Leu/faircode/email/ActivityMain;->getString(I [Ljava/lang/Object;)Ljava/lang/String;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 82,
+              "instruction": "move-result-object v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 83,
+              "instruction": "invoke-virtual v6, v0, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 84,
+              "instruction": "sget v0, Leu/faircode/email/R$id;->btnFix I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 85,
+              "instruction": "invoke-virtual v1, v0, Leu/faircode/email/ActivityMain;->findViewById(I)Landroid/view/View;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 86,
+              "instruction": "move-result-object v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 87,
+              "instruction": "check-cast v0, Landroid/widget/Button;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 88,
+              "instruction": "new-instance v4, Leu/faircode/email/ActivityMain$1;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 89,
+              "instruction": "invoke-direct v4, v1, Leu/faircode/email/ActivityMain$1;-><init>(Leu/faircode/email/ActivityMain;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 90,
+              "instruction": "invoke-virtual v0, v4, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 91,
+              "instruction": "sget v4, Leu/faircode/email/R$id;->btnContinue I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 92,
+              "instruction": "invoke-virtual v1, v4, Leu/faircode/email/ActivityMain;->findViewById(I)Landroid/view/View;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 93,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 94,
+              "instruction": "check-cast v4, Landroid/widget/Button;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 95,
+              "instruction": "new-instance v5, Leu/faircode/email/ActivityMain$2;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 96,
+              "instruction": "invoke-direct v5, v1, v3, v7, v8, Leu/faircode/email/ActivityMain$2;-><init>(Leu/faircode/email/ActivityMain; Landroid/content/SharedPreferences; J)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 97,
+              "instruction": "invoke-virtual v4, v5, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 98,
+              "instruction": "return-void ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 99,
+              "instruction": "const/16 v16, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 100,
+              "instruction": "if-nez v10, +02ch",
+              "is_key_instruction": false
+            },
+            {
+              "index": 101,
+              "instruction": "invoke-static Leu/faircode/email/Helper;->isSupportedDevice()Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 102,
+              "instruction": "move-result v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 103,
+              "instruction": "if-nez v2, +026h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 104,
+              "instruction": "invoke-static Leu/faircode/email/Helper;->isPlayStoreInstall()Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 105,
+              "instruction": "move-result v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 106,
+              "instruction": "if-eqz v2, +020h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 107,
+              "instruction": "sget v0, Leu/faircode/email/R$style;->AppThemeBlueOrangeLight I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 108,
+              "instruction": "invoke-virtual v1, v0, Leu/faircode/email/ActivityMain;->setTheme(I)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 109,
+              "instruction": "invoke-super/range v21 ... v22, Leu/faircode/email/ActivityBase;->onCreate(Landroid/os/Bundle;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 110,
+              "instruction": "sget v0, Leu/faircode/email/R$layout;->activity_unsupported I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 111,
+              "instruction": "invoke-virtual v1, v0, Leu/faircode/email/ActivityMain;->setContentView(I)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 112,
+              "instruction": "sget v0, Leu/faircode/email/R$id;->btnContinue I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 113,
+              "instruction": "invoke-virtual v1, v0, Leu/faircode/email/ActivityMain;->findViewById(I)Landroid/view/View;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 114,
+              "instruction": "move-result-object v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 115,
+              "instruction": "check-cast v0, Landroid/widget/Button;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 116,
+              "instruction": "new-instance v2, Leu/faircode/email/ActivityMain$3;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 117,
+              "instruction": "invoke-direct v2, v1, v3, Leu/faircode/email/ActivityMain$3;-><init>(Leu/faircode/email/ActivityMain; Landroid/content/SharedPreferences;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 118,
+              "instruction": "invoke-virtual v0, v2, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 119,
+              "instruction": "return-void ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 120,
+              "instruction": "invoke-virtual v1, Leu/faircode/email/ActivityMain;->getIntent()Landroid/content/Intent;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 121,
+              "instruction": "move-result-object v9",
+              "is_key_instruction": false
+            },
+            {
+              "index": 122,
+              "instruction": "if-nez v9, +004h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 123,
+              "instruction": "const/4 v2, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 124,
+              "instruction": "goto +5h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 125,
+              "instruction": "invoke-virtual v9, Landroid/content/Intent;->getData()Landroid/net/Uri;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 126,
+              "instruction": "move-result-object v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 127,
+              "instruction": "move-object v15, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 128,
+              "instruction": "if-eqz v15, +05dh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 129,
+              "instruction": "invoke-virtual v15, Landroid/net/Uri;->getScheme()Ljava/lang/String;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 130,
+              "instruction": "move-result-object v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 131,
+              "instruction": "const-string v4, \"message\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 132,
+              "instruction": "invoke-virtual v4, v2, Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 133,
+              "instruction": "move-result v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 134,
+              "instruction": "if-eqz v2, +01ah",
+              "is_key_instruction": false
+            },
+            {
+              "index": 135,
+              "instruction": "invoke-virtual v15, Landroid/net/Uri;->getHost()Ljava/lang/String;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 136,
+              "instruction": "move-result-object v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 137,
+              "instruction": "const-string v4, \"email.faircode.eu\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 138,
+              "instruction": "invoke-virtual v4, v2, Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 139,
+              "instruction": "move-result v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 140,
+              "instruction": "if-nez v2, +027h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 141,
+              "instruction": "invoke-virtual v15, Landroid/net/Uri;->getHost()Ljava/lang/String;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 142,
+              "instruction": "move-result-object v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 143,
+              "instruction": "const-string v4, \"eu.faircode.email.debug\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 144,
+              "instruction": "invoke-virtual v4, v2, Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 145,
+              "instruction": "move-result v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 146,
+              "instruction": "if-nez v2, +01bh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 147,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 148,
+              "instruction": "invoke-virtual v15, Landroid/net/Uri;->getScheme()Ljava/lang/String;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 149,
+              "instruction": "move-result-object v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 150,
+              "instruction": "const-string v4, \"https\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 151,
+              "instruction": "invoke-virtual v4, v2, Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 152,
+              "instruction": "move-result v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 153,
+              "instruction": "if-eqz v2, +02ch",
+              "is_key_instruction": false
+            },
+            {
+              "index": 154,
+              "instruction": "invoke-virtual v15, Landroid/net/Uri;->getHost()Ljava/lang/String;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 155,
+              "instruction": "move-result-object v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 156,
+              "instruction": "const-string v4, \"link.fairemail.net\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 157,
+              "instruction": "invoke-virtual v4, v2, Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 158,
+              "instruction": "move-result v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 159,
+              "instruction": "if-eqz v2, +020h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 160,
+              "instruction": "invoke-super/range v21 ... v22, Leu/faircode/email/ActivityBase;->onCreate(Landroid/os/Bundle;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 161,
+              "instruction": "new-instance v0, Landroid/os/Bundle;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 162,
+              "instruction": "invoke-direct v0, Landroid/os/Bundle;-><init>()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 163,
+              "instruction": "const-string v2, \"data\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 164,
+              "instruction": "invoke-virtual v0, v2, v15, Landroid/os/Bundle;->putParcelable(Ljava/lang/String; Landroid/os/Parcelable;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 165,
+              "instruction": "new-instance v2, Leu/faircode/email/ActivityMain$4;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 166,
+              "instruction": "invoke-direct v2, v1, Leu/faircode/email/ActivityMain$4;-><init>(Leu/faircode/email/ActivityMain;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 167,
+              "instruction": "sget-object v4, Leu/faircode/email/ActivityMain;->executor Ljava/util/concurrent/ExecutorService;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 168,
+              "instruction": "invoke-virtual v2, v4, Leu/faircode/email/ActivityMain$4;->setExecutor(Ljava/util/concurrent/ExecutorService;)Leu/faircode/email/SimpleTask;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 169,
+              "instruction": "move-result-object v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 170,
+              "instruction": "const-string v4, \"message:linked\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 171,
+              "instruction": "invoke-virtual v2, v1, v0, v4, Leu/faircode/email/SimpleTask;->execute(Landroidx/appcompat/app/AppCompatActivity; Landroid/os/Bundle; Ljava/lang/String;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 172,
+              "instruction": "return-void ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 173,
+              "instruction": "const-string v2, \"eula\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 174,
+              "instruction": "const/4 v4, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 175,
+              "instruction": "invoke-interface v3, v2, v4, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String; Z)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 176,
+              "instruction": "move-result v17",
+              "is_key_instruction": false
+            },
+            {
+              "index": 177,
+              "instruction": "const-string v5, \"sync_on_launch\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 178,
+              "instruction": "invoke-interface v3, v5, v4, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String; Z)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 179,
+              "instruction": "move-result v5",
+              "is_key_instruction": false
+            },
+            {
+              "index": 180,
+              "instruction": "invoke-interface v3, v1, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 181,
+              "instruction": "if-eqz v17, +066h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 182,
+              "instruction": "invoke-super/range v21 ... v22, Leu/faircode/email/ActivityBase;->onCreate(Landroid/os/Bundle;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 183,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 184,
+              "instruction": "new-instance v0, Ljava/util/Date;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 185,
+              "instruction": "invoke-direct v0, Ljava/util/Date;-><init>()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 186,
+              "instruction": "invoke-virtual v0, Ljava/util/Date;->getTime()J",
+              "is_key_instruction": false
+            },
+            {
+              "index": 187,
+              "instruction": "move-result-wide v18",
+              "is_key_instruction": false
+            },
+            {
+              "index": 188,
+              "instruction": "const-string v0, \"Main boot\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 189,
+              "instruction": "invoke-static v0, Leu/faircode/email/Log;->i(Ljava/lang/String;)I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 190,
+              "instruction": "new-instance v2, Leu/faircode/email/ActivityMain$5;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 191,
+              "instruction": "invoke-direct v2, v1, Leu/faircode/email/ActivityMain$5;-><init>(Leu/faircode/email/ActivityMain;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 192,
+              "instruction": "new-instance v0, Leu/faircode/email/ActivityMain$6;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 193,
+              "instruction": "move v4, v5",
+              "is_key_instruction": false
+            },
+            {
+              "index": 194,
+              "instruction": "move-wide/from16 v5, v18",
+              "is_key_instruction": false
+            },
+            {
+              "index": 195,
+              "instruction": "invoke-direct/range v0 ... v6, Leu/faircode/email/ActivityMain$6;-><init>(Leu/faircode/email/ActivityMain; Ljava/lang/Runnable; Landroid/content/SharedPreferences; Z J)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 196,
+              "instruction": "move-object/from16 v18, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 197,
+              "instruction": "sget-object v2, Leu/faircode/email/ActivityMain;->executor Ljava/util/concurrent/ExecutorService;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 198,
+              "instruction": "invoke-virtual v0, v2, Leu/faircode/email/ActivityMain$6;->setExecutor(Ljava/util/concurrent/ExecutorService;)Leu/faircode/email/SimpleTask;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 199,
+              "instruction": "move-result-object v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 200,
+              "instruction": "const/4 v2, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 201,
+              "instruction": "invoke-static v1, v2, Leu/faircode/email/Helper;->shouldAuthenticate(Landroid/content/Context; Z)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 202,
+              "instruction": "move-result v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 203,
+              "instruction": "if-eqz v2, +015h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 204,
+              "instruction": "invoke-virtual v1, Leu/faircode/email/ActivityMain;->getMainHandler()Landroid/os/Handler;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 205,
+              "instruction": "move-result-object v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 206,
+              "instruction": "move-object/from16 v19, v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 207,
+              "instruction": "new-instance v3, Leu/faircode/email/ActivityMain$7;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 208,
+              "instruction": "move/from16 v20, v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 209,
+              "instruction": "const-string v4, \"authenticate\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 210,
+              "instruction": "invoke-direct v3, v1, v4, v0, Leu/faircode/email/ActivityMain$7;-><init>(Leu/faircode/email/ActivityMain; Ljava/lang/String; Leu/faircode/email/SimpleTask;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 211,
+              "instruction": "invoke-virtual v2, v3, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 212,
+              "instruction": "goto +fh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 213,
+              "instruction": "move-object/from16 v19, v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 214,
+              "instruction": "move/from16 v20, v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 215,
+              "instruction": "new-instance v2, Landroid/os/Bundle;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 216,
+              "instruction": "invoke-direct v2, Landroid/os/Bundle;-><init>()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 217,
+              "instruction": "const-string v3, \"main:accounts\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 218,
+              "instruction": "invoke-virtual v0, v1, v2, v3, Leu/faircode/email/SimpleTask;->execute(Landroidx/appcompat/app/AppCompatActivity; Landroid/os/Bundle; Ljava/lang/String;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 219,
+              "instruction": "goto/16 +098h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 220,
+              "instruction": "move-exception v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 221,
+              "instruction": "move-object/from16 v19, v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 222,
+              "instruction": "move/from16 v20, v5",
+              "is_key_instruction": false
+            },
+            {
+              "index": 223,
+              "instruction": "invoke-static v0, Leu/faircode/email/Log;->e(Ljava/lang/Throwable;)I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 224,
+              "instruction": "invoke-virtual v1, Leu/faircode/email/ActivityMain;->finish()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 225,
+              "instruction": "invoke-virtual v1, Leu/faircode/email/ActivityMain;->getIntent()Landroid/content/Intent;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 226,
+              "instruction": "move-result-object v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 227,
+              "instruction": "invoke-virtual v1, v2, Leu/faircode/email/ActivityMain;->startActivity(Landroid/content/Intent;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 228,
+              "instruction": "return-void ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 229,
+              "instruction": "move-object/from16 v19, v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 230,
+              "instruction": "move/from16 v20, v5",
+              "is_key_instruction": false
+            },
+            {
+              "index": 231,
+              "instruction": "invoke-interface/range v19, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 232,
+              "instruction": "move-result-object v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 233,
+              "instruction": "invoke-virtual v1, Leu/faircode/email/ActivityMain;->getResources()Landroid/content/res/Resources;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 234,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 235,
+              "instruction": "invoke-virtual v4, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 236,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 237,
+              "instruction": "const/4 v5, 3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 238,
+              "instruction": "invoke-virtual v4, v5, Landroid/content/res/Configuration;->isLayoutSizeAtLeast(I)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 239,
+              "instruction": "move-result v5",
+              "is_key_instruction": false
+            },
+            {
+              "index": 240,
+              "instruction": "if-nez v5, +007h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 241,
+              "instruction": "const-string v5, \"compact\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 242,
+              "instruction": "invoke-interface v3, v5, v0, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String; Z)Landroid/content/SharedPreferences$Editor;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 243,
+              "instruction": "const/4 v5, 2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 244,
+              "instruction": "invoke-virtual v4, v5, Landroid/content/res/Configuration;->isLayoutSizeAtLeast(I)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 245,
+              "instruction": "move-result v5",
+              "is_key_instruction": false
+            },
+            {
+              "index": 246,
+              "instruction": "if-nez v5, +00eh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 247,
+              "instruction": "const-string v5, \"landscape\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 248,
+              "instruction": "const/4 v6, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 249,
+              "instruction": "invoke-interface v3, v5, v6, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String; Z)Landroid/content/SharedPreferences$Editor;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 250,
+              "instruction": "const-string v5, \"nav_last_sync\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 251,
+              "instruction": "invoke-interface v3, v5, v6, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String; Z)Landroid/content/SharedPreferences$Editor;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 252,
+              "instruction": "goto +2h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 253,
+              "instruction": "const/4 v6, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 254,
+              "instruction": "const-string v5, \"landscape3\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 255,
+              "instruction": "invoke-interface v3, v5, v6, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String; Z)Landroid/content/SharedPreferences$Editor;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 256,
+              "instruction": "invoke-static v1, Leu/faircode/email/Helper;->isAccessibilityEnabled(Landroid/content/Context;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 257,
+              "instruction": "move-result v5",
+              "is_key_instruction": false
+            },
+            {
+              "index": 258,
+              "instruction": "if-eqz v5, +007h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 259,
+              "instruction": "const-string v5, \"send_chips\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 260,
+              "instruction": "invoke-interface v3, v5, v6, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String; Z)Landroid/content/SharedPreferences$Editor;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 261,
+              "instruction": "invoke-interface v3, Landroid/content/SharedPreferences$Editor;->apply()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 262,
+              "instruction": "invoke-static v1, Leu/faircode/email/Helper;->isNight(Landroid/content/Context;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 263,
+              "instruction": "move-result v5",
+              "is_key_instruction": false
+            },
+            {
+              "index": 264,
+              "instruction": "if-eqz v5, +008h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 265,
+              "instruction": "sget v5, Leu/faircode/email/R$style;->AppThemeBlueOrangeDark I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 266,
+              "instruction": "invoke-virtual v1, v5, Leu/faircode/email/ActivityMain;->setTheme(I)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 267,
+              "instruction": "goto +6h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 268,
+              "instruction": "sget v5, Leu/faircode/email/R$style;->AppThemeBlueOrangeLight I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 269,
+              "instruction": "invoke-virtual v1, v5, Leu/faircode/email/ActivityMain;->setTheme(I)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 270,
+              "instruction": "invoke-super/range v21 ... v22, Leu/faircode/email/ActivityBase;->onCreate(Landroid/os/Bundle;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 271,
+              "instruction": "sget v5, Leu/faircode/email/R$layout;->activity_main I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 272,
+              "instruction": "invoke-virtual v1, v5, Leu/faircode/email/ActivityMain;->setContentView(I)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 273,
+              "instruction": "invoke-virtual v1, Leu/faircode/email/ActivityMain;->getSupportActionBar()Landroidx/appcompat/app/ActionBar;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 274,
+              "instruction": "move-result-object v5",
+              "is_key_instruction": false
+            },
+            {
+              "index": 275,
+              "instruction": "invoke-virtual v5, v0, Landroidx/appcompat/app/ActionBar;->setDisplayHomeAsUpEnabled(Z)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 276,
+              "instruction": "invoke-virtual v1, Leu/faircode/email/ActivityMain;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 277,
+              "instruction": "move-result-object v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 278,
+              "instruction": "invoke-virtual v0, v1, Landroidx/fragment/app/FragmentManager;->addOnBackStackChangedListener(Landroidx/fragment/app/FragmentManager$OnBackStackChangedListener;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 279,
+              "instruction": "invoke-virtual v1, Leu/faircode/email/ActivityMain;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 280,
+              "instruction": "move-result-object v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 281,
+              "instruction": "invoke-virtual v0, Landroidx/fragment/app/FragmentManager;->beginTransaction()Landroidx/fragment/app/FragmentTransaction;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 282,
+              "instruction": "move-result-object v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 283,
+              "instruction": "sget v5, Leu/faircode/email/R$id;->content_frame I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 284,
+              "instruction": "new-instance v6, Leu/faircode/email/FragmentEula;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 285,
+              "instruction": "invoke-direct v6, Leu/faircode/email/FragmentEula;-><init>()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 286,
+              "instruction": "invoke-virtual v0, v5, v6, Landroidx/fragment/app/FragmentTransaction;->replace(I Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 287,
+              "instruction": "move-result-object v5",
+              "is_key_instruction": false
+            },
+            {
+              "index": 288,
+              "instruction": "invoke-virtual v5, v2, Landroidx/fragment/app/FragmentTransaction;->addToBackStack(Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 289,
+              "instruction": "invoke-virtual v0, Landroidx/fragment/app/FragmentTransaction;->commit()I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 290,
+              "instruction": "return-void ",
+              "is_key_instruction": false
+            }
+          ],
+          "related_methods": [
+            {
+              "class": "Leu/faircode/email/Helper;",
+              "method": "humanReadableByteCount",
+              "descriptor": "(J)Ljava/lang/String;",
+              "call_site_index": 64,
+              "parent_method": "Leu/faircode/email/ActivityMain;->onCreate",
+              "depth": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "const/4 v0, 1",
+                  "is_key": false
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v1, v2, v0, Leu/faircode/email/Helper;->humanReadableByteCount(J Z)Ljava/lang/String;",
+                  "is_key": false
+                },
+                {
+                  "index": 2,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 3,
+                  "instruction": "return-object v0",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                false,
+                0
+              ]
+            },
+            {
+              "class": "Leu/faircode/email/Helper;",
+              "method": "humanReadableByteCount",
+              "descriptor": "(J Z)Ljava/lang/String;",
+              "call_site_index": 77,
+              "parent_method": "Leu/faircode/email/ActivityMain;->onCreate",
+              "depth": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "const/4 v0, 1",
+                  "is_key": false
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v1, v2, v0, Leu/faircode/email/Helper;->humanReadableByteCount(J Z)Ljava/lang/String;",
+                  "is_key": false
+                },
+                {
+                  "index": 2,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 3,
+                  "instruction": "return-object v0",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                false,
+                0
+              ]
+            },
+            {
+              "class": "Leu/faircode/email/SimpleTask;",
+              "method": "execute",
+              "descriptor": "(Landroidx/appcompat/app/AppCompatActivity; Landroid/os/Bundle; Ljava/lang/String;)V",
+              "call_site_index": 171,
+              "parent_method": "Leu/faircode/email/ActivityMain;->onCreate",
+              "depth": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "invoke-direct v0, v1, v2, v3, v4, Leu/faircode/email/SimpleTask;->run(Landroid/content/Context; Landroidx/lifecycle/LifecycleOwner; Landroid/os/Bundle; Ljava/lang/String;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 1,
+                  "instruction": "return-void ",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                false,
+                0
+              ]
+            },
+            {
+              "class": "Leu/faircode/email/Log;",
+              "method": "i",
+              "descriptor": "(Ljava/lang/String;)I",
+              "call_site_index": 189,
+              "parent_method": "Leu/faircode/email/ActivityMain;->onCreate",
+              "depth": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "const-string v0, \"fairemail\"",
+                  "is_key": true
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v0, v1, Leu/faircode/email/Log;->i(Ljava/lang/String; Ljava/lang/String;)I",
+                  "is_key": false
+                },
+                {
+                  "index": 2,
+                  "instruction": "move-result v0",
+                  "is_key": false
+                },
+                {
+                  "index": 3,
+                  "instruction": "return v0",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                false,
+                0
+              ]
+            },
+            {
+              "class": "Leu/faircode/email/SimpleTask;",
+              "method": "execute",
+              "descriptor": "(Landroidx/appcompat/app/AppCompatActivity; Landroid/os/Bundle; Ljava/lang/String;)V",
+              "call_site_index": 218,
+              "parent_method": "Leu/faircode/email/ActivityMain;->onCreate",
+              "depth": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "invoke-direct v0, v1, v2, v3, v4, Leu/faircode/email/SimpleTask;->run(Landroid/content/Context; Landroidx/lifecycle/LifecycleOwner; Landroid/os/Bundle; Ljava/lang/String;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 1,
+                  "instruction": "return-void ",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                false,
+                0
+              ]
+            },
+            {
+              "class": "Landroidx/fragment/app/FragmentTransaction;",
+              "method": "addToBackStack",
+              "descriptor": "(Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;",
+              "call_site_index": 288,
+              "parent_method": "Leu/faircode/email/ActivityMain;->onCreate",
+              "depth": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "iget-boolean v0, v2, Landroidx/fragment/app/FragmentTransaction;->mAllowAddToBackStack Z",
+                  "is_key": false
+                },
+                {
+                  "index": 1,
+                  "instruction": "if-eqz v0, +008h",
+                  "is_key": false
+                },
+                {
+                  "index": 2,
+                  "instruction": "const/4 v0, 1",
+                  "is_key": false
+                },
+                {
+                  "index": 3,
+                  "instruction": "iput-boolean v0, v2, Landroidx/fragment/app/FragmentTransaction;->mAddToBackStack Z",
+                  "is_key": false
+                },
+                {
+                  "index": 4,
+                  "instruction": "iput-object v3, v2, Landroidx/fragment/app/FragmentTransaction;->mName Ljava/lang/String;",
+                  "is_key": false
+                },
+                {
+                  "index": 5,
+                  "instruction": "return-object v2",
+                  "is_key": false
+                },
+                {
+                  "index": 6,
+                  "instruction": "new-instance v0, Ljava/lang/IllegalStateException;",
+                  "is_key": false
+                },
+                {
+                  "index": 7,
+                  "instruction": "const-string v1, \"This FragmentTransaction is not allowed to be added to the back stack.\"",
+                  "is_key": true
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-direct v0, v1, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 9,
+                  "instruction": "throw v0",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                true,
+                1
+              ]
+            },
+            {
+              "class": "Leu/faircode/email/SimpleTask;",
+              "method": "run",
+              "descriptor": "(Landroid/content/Context; Landroidx/lifecycle/LifecycleOwner; Landroid/os/Bundle; Ljava/lang/String;)V",
+              "call_site_index": 0,
+              "parent_method": "Leu/faircode/email/SimpleTask;->execute",
+              "depth": 2,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "iput-object v15, v11, Leu/faircode/email/SimpleTask;->name Ljava/lang/String;",
+                  "is_key": false
+                },
+                {
+                  "index": 1,
+                  "instruction": "new-instance v0, Ljava/util/Date;",
+                  "is_key": false
+                },
+                {
+                  "index": 2,
+                  "instruction": "invoke-direct v0, Ljava/util/Date;-><init>()V",
+                  "is_key": false
+                },
+                {
+                  "index": 3,
+                  "instruction": "invoke-virtual v0, Ljava/util/Date;->getTime()J",
+                  "is_key": false
+                },
+                {
+                  "index": 4,
+                  "instruction": "move-result-wide v0",
+                  "is_key": false
+                },
+                {
+                  "index": 5,
+                  "instruction": "iput-wide v0, v11, Leu/faircode/email/SimpleTask;->started J",
+                  "is_key": false
+                },
+                {
+                  "index": 6,
+                  "instruction": "invoke-static Leu/faircode/email/Log;->isTestRelease()Z",
+                  "is_key": false
+                },
+                {
+                  "index": 7,
+                  "instruction": "move-result v0",
+                  "is_key": false
+                },
+                {
+                  "index": 8,
+                  "instruction": "if-eqz v0, +007h",
+                  "is_key": false
+                },
+                {
+                  "index": 9,
+                  "instruction": "const-string v0, \"SimpleTask\"",
+                  "is_key": true
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-static v0, v14, Leu/faircode/email/Log;->breadcrumb(Ljava/lang/String; Landroid/os/Bundle;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 11,
+                  "instruction": "invoke-virtual v14, Landroid/os/Bundle;->keySet()Ljava/util/Set;",
+                  "is_key": false
+                },
+                {
+                  "index": 12,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 13,
+                  "instruction": "invoke-interface v0, Ljava/util/Set;->iterator()Ljava/util/Iterator;",
+                  "is_key": false
+                },
+                {
+                  "index": 14,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 15,
+                  "instruction": "invoke-interface v0, Ljava/util/Iterator;->hasNext()Z",
+                  "is_key": false
+                },
+                {
+                  "index": 16,
+                  "instruction": "move-result v1",
+                  "is_key": false
+                },
+                {
+                  "index": 17,
+                  "instruction": "if-eqz v1, +01ch",
+                  "is_key": false
+                },
+                {
+                  "index": 18,
+                  "instruction": "invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 19,
+                  "instruction": "move-result-object v1",
+                  "is_key": false
+                },
+                {
+                  "index": 20,
+                  "instruction": "check-cast v1, Ljava/lang/String;",
+                  "is_key": false
+                },
+                {
+                  "index": 21,
+                  "instruction": "invoke-virtual v14, v1, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 22,
+                  "instruction": "move-result-object v2",
+                  "is_key": false
+                },
+                {
+                  "index": 23,
+                  "instruction": "instance-of v3, v2, Landroid/text/Spanned;",
+                  "is_key": false
+                },
+                {
+                  "index": 24,
+                  "instruction": "if-eqz v3, +00dh",
+                  "is_key": false
+                },
+                {
+                  "index": 25,
+                  "instruction": "new-instance v3, Leu/faircode/email/SpannableStringBuilderEx;",
+                  "is_key": true
+                },
+                {
+                  "index": 26,
+                  "instruction": "move-object v4, v2",
+                  "is_key": false
+                },
+                {
+                  "index": 27,
+                  "instruction": "check-cast v4, Landroid/text/Spanned;",
+                  "is_key": false
+                },
+                {
+                  "index": 28,
+                  "instruction": "invoke-direct v3, v4, Leu/faircode/email/SpannableStringBuilderEx;-><init>(Ljava/lang/CharSequence;)V",
+                  "is_key": true
+                },
+                {
+                  "index": 29,
+                  "instruction": "invoke-virtual v14, v1, v3, Landroid/os/Bundle;->putCharSequence(Ljava/lang/String; Ljava/lang/CharSequence;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 30,
+                  "instruction": "goto -1fh",
+                  "is_key": false
+                },
+                {
+                  "index": 31,
+                  "instruction": "instance-of v0, v13, Leu/faircode/email/TwoStateOwner;",
+                  "is_key": false
+                },
+                {
+                  "index": 32,
+                  "instruction": "if-eqz v0, +00ch",
+                  "is_key": false
+                },
+                {
+                  "index": 33,
+                  "instruction": "new-instance v0, Ljava/lang/Throwable;",
+                  "is_key": false
+                },
+                {
+                  "index": 34,
+                  "instruction": "const-string v1, \"SimpleTask/TwoStateOwner\"",
+                  "is_key": true
+                },
+                {
+                  "index": 35,
+                  "instruction": "invoke-direct v0, v1, Ljava/lang/Throwable;-><init>(Ljava/lang/String;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 36,
+                  "instruction": "invoke-static v0, Leu/faircode/email/Log;->e(Ljava/lang/Throwable;)I",
+                  "is_key": false
+                },
+                {
+                  "index": 37,
+                  "instruction": "sget-object v1, Leu/faircode/email/SimpleTask;->tasks Ljava/util/List;",
+                  "is_key": false
+                },
+                {
+                  "index": 38,
+                  "instruction": "monitor-enter v1",
+                  "is_key": false
+                },
+                {
+                  "index": 39,
+                  "instruction": "iget-object v0, v11, Leu/faircode/email/SimpleTask;->id Ljava/lang/String;",
+                  "is_key": false
+                },
+                {
+                  "index": 40,
+                  "instruction": "if-eqz v0, +02fh",
+                  "is_key": false
+                },
+                {
+                  "index": 41,
+                  "instruction": "new-instance v0, Ljava/util/ArrayList;",
+                  "is_key": false
+                },
+                {
+                  "index": 42,
+                  "instruction": "sget-object v2, Leu/faircode/email/SimpleTask;->tasks Ljava/util/List;",
+                  "is_key": false
+                },
+                {
+                  "index": 43,
+                  "instruction": "invoke-direct v0, v2, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 44,
+                  "instruction": "invoke-virtual v0, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;",
+                  "is_key": false
+                },
+                {
+                  "index": 45,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 46,
+                  "instruction": "invoke-interface v0, Ljava/util/Iterator;->hasNext()Z",
+                  "is_key": false
+                },
+                {
+                  "index": 47,
+                  "instruction": "move-result v2",
+                  "is_key": false
+                },
+                {
+                  "index": 48,
+                  "instruction": "if-eqz v2, +01eh",
+                  "is_key": false
+                },
+                {
+                  "index": 49,
+                  "instruction": "invoke-interface v0, Ljava/util/Iterator;->next()Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 50,
+                  "instruction": "move-result-object v2",
+                  "is_key": false
+                },
+                {
+                  "index": 51,
+                  "instruction": "check-cast v2, Leu/faircode/email/SimpleTask;",
+                  "is_key": false
+                },
+                {
+                  "index": 52,
+                  "instruction": "iget-object v3, v11, Leu/faircode/email/SimpleTask;->id Ljava/lang/String;",
+                  "is_key": false
+                },
+                {
+                  "index": 53,
+                  "instruction": "iget-object v4, v2, Leu/faircode/email/SimpleTask;->id Ljava/lang/String;",
+                  "is_key": false
+                },
+                {
+                  "index": 54,
+                  "instruction": "invoke-virtual v3, v4, Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+                  "is_key": false
+                },
+                {
+                  "index": 55,
+                  "instruction": "move-result v3",
+                  "is_key": false
+                },
+                {
+                  "index": 56,
+                  "instruction": "if-eqz v3, +005h",
+                  "is_key": false
+                },
+                {
+                  "index": 57,
+                  "instruction": "invoke-virtual v2, v12, Leu/faircode/email/SimpleTask;->cancel(Landroid/content/Context;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 58,
+                  "instruction": "goto -19h",
+                  "is_key": false
+                },
+                {
+                  "index": 59,
+                  "instruction": "move-exception v0",
+                  "is_key": false
+                },
+                {
+                  "index": 60,
+                  "instruction": "move-object v3, v11",
+                  "is_key": false
+                },
+                {
+                  "index": 61,
+                  "instruction": "move-object v4, v12",
+                  "is_key": false
+                },
+                {
+                  "index": 62,
+                  "instruction": "move-object v7, v13",
+                  "is_key": false
+                },
+                {
+                  "index": 63,
+                  "instruction": "move-object v6, v14",
+                  "is_key": false
+                },
+                {
+                  "index": 64,
+                  "instruction": "move-object v5, v15",
+                  "is_key": false
+                },
+                {
+                  "index": 65,
+                  "instruction": "goto/16 +06bh",
+                  "is_key": false
+                },
+                {
+                  "index": 66,
+                  "instruction": "sget-object v0, Leu/faircode/email/SimpleTask;->tasks Ljava/util/List;",
+                  "is_key": false
+                },
+                {
+                  "index": 67,
+                  "instruction": "invoke-interface v0, v11, Ljava/util/List;->add(Ljava/lang/Object;)Z",
+                  "is_key": false
+                },
+                {
+                  "index": 68,
+                  "instruction": "monitor-exit v1",
+                  "is_key": false
+                },
+                {
+                  "index": 69,
+                  "instruction": "invoke-virtual v11, v14, Leu/faircode/email/SimpleTask;->onPreExecute(Landroid/os/Bundle;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 70,
+                  "instruction": "goto +eh",
+                  "is_key": false
+                },
+                {
+                  "index": 71,
+                  "instruction": "move-exception v0",
+                  "is_key": false
+                },
+                {
+                  "index": 72,
+                  "instruction": "move-object v1, v0",
+                  "is_key": false
+                },
+                {
+                  "index": 73,
+                  "instruction": "invoke-static v1, Leu/faircode/email/Log;->e(Ljava/lang/Throwable;)I",
+                  "is_key": false
+                },
+                {
+                  "index": 74,
+                  "instruction": "invoke-virtual v11, v14, v1, Leu/faircode/email/SimpleTask;->onException(Landroid/os/Bundle; Ljava/lang/Throwable;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 75,
+                  "instruction": "goto +5h",
+                  "is_key": false
+                },
+                {
+                  "index": 76,
+                  "instruction": "move-exception v0",
+                  "is_key": false
+                },
+                {
+                  "index": 77,
+                  "instruction": "invoke-static v0, Leu/faircode/email/Log;->e(Ljava/lang/Throwable;)I",
+                  "is_key": false
+                },
+                {
+                  "index": 78,
+                  "instruction": "new-instance v2, Leu/faircode/email/SimpleTask$1;",
+                  "is_key": false
+                },
+                {
+                  "index": 79,
+                  "instruction": "move-object v3, v11",
+                  "is_key": false
+                },
+                {
+                  "index": 80,
+                  "instruction": "move-object v4, v12",
+                  "is_key": false
+                },
+                {
+                  "index": 81,
+                  "instruction": "move-object v7, v13",
+                  "is_key": false
+                },
+                {
+                  "index": 82,
+                  "instruction": "move-object v6, v14",
+                  "is_key": false
+                },
+                {
+                  "index": 83,
+                  "instruction": "move-object v5, v15",
+                  "is_key": false
+                },
+                {
+                  "index": 84,
+                  "instruction": "invoke-direct/range v2 ... v7, Leu/faircode/email/SimpleTask$1;-><init>(Leu/faircode/email/SimpleTask; Landroid/content/Context; Ljava/lang/String; Landroid/os/Bundle; Landroidx/lifecycle/LifecycleOwner;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 85,
+                  "instruction": "move-object v10, v2",
+                  "is_key": false
+                },
+                {
+                  "index": 86,
+                  "instruction": "instance-of v12, v4, Leu/faircode/email/ActivityBase;",
+                  "is_key": false
+                },
+                {
+                  "index": 87,
+                  "instruction": "if-eqz v12, +016h",
+                  "is_key": false
+                },
+                {
+                  "index": 88,
+                  "instruction": "move-object v12, v4",
+                  "is_key": false
+                },
+                {
+                  "index": 89,
+                  "instruction": "check-cast v12, Leu/faircode/email/ActivityBase;",
+                  "is_key": false
+                },
+                {
+                  "index": 90,
+                  "instruction": "invoke-virtual v12, Leu/faircode/email/ActivityBase;->getThemeId()I",
+                  "is_key": false
+                },
+                {
+                  "index": 91,
+                  "instruction": "move-result v12",
+                  "is_key": false
+                },
+                {
+                  "index": 92,
+                  "instruction": "if-nez v12, +008h",
+                  "is_key": false
+                },
+                {
+                  "index": 93,
+                  "instruction": "invoke-virtual v4, Landroid/content/Context;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;",
+                  "is_key": false
+                },
+                {
+                  "index": 94,
+                  "instruction": "move-result-object v13",
+                  "is_key": false
+                },
+                {
+                  "index": 95,
+                  "instruction": "iget v12, v13, Landroid/content/pm/ApplicationInfo;->theme I",
+                  "is_key": false
+                },
+                {
+                  "index": 96,
+                  "instruction": "invoke-static v4, v12, Leu/faircode/email/ApplicationEx;->getThemedContext(Landroid/content/Context; I)Landroid/content/Context;",
+                  "is_key": false
+                },
+                {
+                  "index": 97,
+                  "instruction": "move-result-object v12",
+                  "is_key": false
+                },
+                {
+                  "index": 98,
+                  "instruction": "goto +5h",
+                  "is_key": false
+                },
+                {
+                  "index": 99,
+                  "instruction": "invoke-virtual v4, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;",
+                  "is_key": false
+                },
+                {
+                  "index": 100,
+                  "instruction": "move-result-object v12",
+                  "is_key": false
+                },
+                {
+                  "index": 101,
+                  "instruction": "invoke-direct v11, v4, Leu/faircode/email/SimpleTask;->getExecutor(Landroid/content/Context;)Ljava/util/concurrent/ExecutorService;",
+                  "is_key": false
+                },
+                {
+                  "index": 102,
+                  "instruction": "move-result-object v13",
+                  "is_key": false
+                },
+                {
+                  "index": 103,
+                  "instruction": "new-instance v3, Leu/faircode/email/SimpleTask$2;",
+                  "is_key": false
+                },
+                {
+                  "index": 104,
+                  "instruction": "move-object v9, v4",
+                  "is_key": false
+                },
+                {
+                  "index": 105,
+                  "instruction": "move-object v8, v7",
+                  "is_key": false
+                },
+                {
+                  "index": 106,
+                  "instruction": "move-object v4, v11",
+                  "is_key": false
+                },
+                {
+                  "index": 107,
+                  "instruction": "move-object v7, v6",
+                  "is_key": false
+                },
+                {
+                  "index": 108,
+                  "instruction": "move-object v6, v12",
+                  "is_key": false
+                },
+                {
+                  "index": 109,
+                  "instruction": "invoke-direct/range v3 ... v10, Leu/faircode/email/SimpleTask$2;-><init>(Leu/faircode/email/SimpleTask; Ljava/lang/String; Landroid/content/Context; Landroid/os/Bundle; Landroidx/lifecycle/LifecycleOwner; Landroid/content/Context; Landroidx/lifecycle/LifecycleObserver;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 110,
+                  "instruction": "move-object v12, v3",
+                  "is_key": false
+                },
+                {
+                  "index": 111,
+                  "instruction": "move-object v3, v4",
+                  "is_key": false
+                },
+                {
+                  "index": 112,
+                  "instruction": "move-object v14, v6",
+                  "is_key": false
+                },
+                {
+                  "index": 113,
+                  "instruction": "move-object v6, v7",
+                  "is_key": false
+                },
+                {
+                  "index": 114,
+                  "instruction": "move-object v7, v8",
+                  "is_key": false
+                },
+                {
+                  "index": 115,
+                  "instruction": "move-object v4, v9",
+                  "is_key": false
+                },
+                {
+                  "index": 116,
+                  "instruction": "invoke-interface v13, v12, Ljava/util/concurrent/ExecutorService;->submit(Ljava/lang/Runnable;)Ljava/util/concurrent/Future;",
+                  "is_key": false
+                },
+                {
+                  "index": 117,
+                  "instruction": "move-result-object v12",
+                  "is_key": false
+                },
+                {
+                  "index": 118,
+                  "instruction": "iput-object v12, v3, Leu/faircode/email/SimpleTask;->future Ljava/util/concurrent/Future;",
+                  "is_key": false
+                },
+                {
+                  "index": 119,
+                  "instruction": "invoke-interface v7, Landroidx/lifecycle/LifecycleOwner;->getLifecycle()Landroidx/lifecycle/Lifecycle;",
+                  "is_key": false
+                },
+                {
+                  "index": 120,
+                  "instruction": "move-result-object v12",
+                  "is_key": false
+                },
+                {
+                  "index": 121,
+                  "instruction": "invoke-virtual v12, v10, Landroidx/lifecycle/Lifecycle;->addObserver(Landroidx/lifecycle/LifecycleObserver;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 122,
+                  "instruction": "invoke-direct v11, v4, Leu/faircode/email/SimpleTask;->updateTaskCount(Landroid/content/Context;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 123,
+                  "instruction": "return-void ",
+                  "is_key": false
+                },
+                {
+                  "index": 124,
+                  "instruction": "move-exception v0",
+                  "is_key": false
+                },
+                {
+                  "index": 125,
+                  "instruction": "move-object v3, v11",
+                  "is_key": false
+                },
+                {
+                  "index": 126,
+                  "instruction": "move-object v4, v12",
+                  "is_key": false
+                },
+                {
+                  "index": 127,
+                  "instruction": "move-object v7, v13",
+                  "is_key": false
+                },
+                {
+                  "index": 128,
+                  "instruction": "move-object v6, v14",
+                  "is_key": false
+                },
+                {
+                  "index": 129,
+                  "instruction": "move-object v5, v15",
+                  "is_key": false
+                },
+                {
+                  "index": 130,
+                  "instruction": "monitor-exit v1",
+                  "is_key": false
+                },
+                {
+                  "index": 131,
+                  "instruction": "throw v0",
+                  "is_key": false
+                },
+                {
+                  "index": 132,
+                  "instruction": "move-exception v0",
+                  "is_key": false
+                },
+                {
+                  "index": 133,
+                  "instruction": "goto -3h",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                true,
+                9
+              ]
+            },
+            {
+              "class": "Leu/faircode/email/Helper;",
+              "method": "humanReadableByteCount",
+              "descriptor": "(J Z)Ljava/lang/String;",
+              "call_site_index": 1,
+              "parent_method": "Leu/faircode/email/Helper;->humanReadableByteCount",
+              "depth": 2,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "const/4 v0, 1",
+                  "is_key": false
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v1, v2, v0, Leu/faircode/email/Helper;->humanReadableByteCount(J Z)Ljava/lang/String;",
+                  "is_key": false
+                },
+                {
+                  "index": 2,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 3,
+                  "instruction": "return-object v0",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                false,
+                0
+              ]
+            },
+            {
+              "class": "Leu/faircode/email/Log;",
+              "method": "i",
+              "descriptor": "(Ljava/lang/String; Ljava/lang/String;)I",
+              "call_site_index": 1,
+              "parent_method": "Leu/faircode/email/Log;->i",
+              "depth": 2,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "const-string v0, \"fairemail\"",
+                  "is_key": true
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v0, v1, Leu/faircode/email/Log;->i(Ljava/lang/String; Ljava/lang/String;)I",
+                  "is_key": false
+                },
+                {
+                  "index": 2,
+                  "instruction": "move-result v0",
+                  "is_key": false
+                },
+                {
+                  "index": 3,
+                  "instruction": "return v0",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                false,
+                0
+              ]
+            },
+            {
+              "class": "Leu/faircode/email/Log;",
+              "method": "breadcrumb",
+              "descriptor": "(Ljava/lang/String; Landroid/os/Bundle;)V",
+              "call_site_index": 10,
+              "parent_method": "Leu/faircode/email/SimpleTask;->run",
+              "depth": 3,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "new-instance v0, Ljava/util/HashMap;",
+                  "is_key": false
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-direct v0, Ljava/util/HashMap;-><init>()V",
+                  "is_key": false
+                },
+                {
+                  "index": 2,
+                  "instruction": "invoke-virtual v9, Landroid/os/Bundle;->keySet()Ljava/util/Set;",
+                  "is_key": false
+                },
+                {
+                  "index": 3,
+                  "instruction": "move-result-object v1",
+                  "is_key": false
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-interface v1, Ljava/util/Set;->iterator()Ljava/util/Iterator;",
+                  "is_key": false
+                },
+                {
+                  "index": 5,
+                  "instruction": "move-result-object v1",
+                  "is_key": false
+                },
+                {
+                  "index": 6,
+                  "instruction": "invoke-interface v1, Ljava/util/Iterator;->hasNext()Z",
+                  "is_key": false
+                },
+                {
+                  "index": 7,
+                  "instruction": "move-result v2",
+                  "is_key": false
+                },
+                {
+                  "index": 8,
+                  "instruction": "if-eqz v2, +0cfh",
+                  "is_key": false
+                },
+                {
+                  "index": 9,
+                  "instruction": "invoke-interface v1, Ljava/util/Iterator;->next()Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 10,
+                  "instruction": "move-result-object v2",
+                  "is_key": false
+                },
+                {
+                  "index": 11,
+                  "instruction": "check-cast v2, Ljava/lang/String;",
+                  "is_key": false
+                },
+                {
+                  "index": 12,
+                  "instruction": "invoke-virtual v9, v2, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 13,
+                  "instruction": "move-result-object v3",
+                  "is_key": false
+                },
+                {
+                  "index": 14,
+                  "instruction": "instance-of v4, v3, Ljava/lang/Boolean;",
+                  "is_key": false
+                },
+                {
+                  "index": 15,
+                  "instruction": "if-eqz v4, +012h",
+                  "is_key": false
+                },
+                {
+                  "index": 16,
+                  "instruction": "move-object v4, v3",
+                  "is_key": false
+                },
+                {
+                  "index": 17,
+                  "instruction": "check-cast v4, Ljava/lang/Boolean;",
+                  "is_key": false
+                },
+                {
+                  "index": 18,
+                  "instruction": "invoke-virtual v4, Ljava/lang/Boolean;->booleanValue()Z",
+                  "is_key": false
+                },
+                {
+                  "index": 19,
+                  "instruction": "move-result v4",
+                  "is_key": false
+                },
+                {
+                  "index": 20,
+                  "instruction": "invoke-static v4, Ljava/lang/Boolean;->toString(Z)Ljava/lang/String;",
+                  "is_key": true
+                },
+                {
+                  "index": 21,
+                  "instruction": "move-result-object v4",
+                  "is_key": false
+                },
+                {
+                  "index": 22,
+                  "instruction": "invoke-interface v0, v2, v4, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 23,
+                  "instruction": "goto/16 +0afh",
+                  "is_key": false
+                },
+                {
+                  "index": 24,
+                  "instruction": "instance-of v4, v3, Ljava/lang/Integer;",
+                  "is_key": false
+                },
+                {
+                  "index": 25,
+                  "instruction": "if-eqz v4, +012h",
+                  "is_key": false
+                },
+                {
+                  "index": 26,
+                  "instruction": "move-object v4, v3",
+                  "is_key": false
+                },
+                {
+                  "index": 27,
+                  "instruction": "check-cast v4, Ljava/lang/Integer;",
+                  "is_key": false
+                },
+                {
+                  "index": 28,
+                  "instruction": "invoke-virtual v4, Ljava/lang/Integer;->intValue()I",
+                  "is_key": false
+                },
+                {
+                  "index": 29,
+                  "instruction": "move-result v4",
+                  "is_key": false
+                },
+                {
+                  "index": 30,
+                  "instruction": "invoke-static v4, Ljava/lang/Integer;->toString(I)Ljava/lang/String;",
+                  "is_key": true
+                },
+                {
+                  "index": 31,
+                  "instruction": "move-result-object v4",
+                  "is_key": false
+                },
+                {
+                  "index": 32,
+                  "instruction": "invoke-interface v0, v2, v4, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 33,
+                  "instruction": "goto/16 +09bh",
+                  "is_key": false
+                },
+                {
+                  "index": 34,
+                  "instruction": "instance-of v4, v3, Ljava/lang/Long;",
+                  "is_key": false
+                },
+                {
+                  "index": 35,
+                  "instruction": "if-eqz v4, +012h",
+                  "is_key": false
+                },
+                {
+                  "index": 36,
+                  "instruction": "move-object v4, v3",
+                  "is_key": false
+                },
+                {
+                  "index": 37,
+                  "instruction": "check-cast v4, Ljava/lang/Long;",
+                  "is_key": false
+                },
+                {
+                  "index": 38,
+                  "instruction": "invoke-virtual v4, Ljava/lang/Long;->longValue()J",
+                  "is_key": false
+                },
+                {
+                  "index": 39,
+                  "instruction": "move-result-wide v4",
+                  "is_key": false
+                },
+                {
+                  "index": 40,
+                  "instruction": "invoke-static v4, v5, Ljava/lang/Long;->toString(J)Ljava/lang/String;",
+                  "is_key": true
+                },
+                {
+                  "index": 41,
+                  "instruction": "move-result-object v4",
+                  "is_key": false
+                },
+                {
+                  "index": 42,
+                  "instruction": "invoke-interface v0, v2, v4, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 43,
+                  "instruction": "goto/16 +087h",
+                  "is_key": false
+                },
+                {
+                  "index": 44,
+                  "instruction": "instance-of v4, v3, Ljava/lang/Float;",
+                  "is_key": false
+                },
+                {
+                  "index": 45,
+                  "instruction": "if-eqz v4, +012h",
+                  "is_key": false
+                },
+                {
+                  "index": 46,
+                  "instruction": "move-object v4, v3",
+                  "is_key": false
+                },
+                {
+                  "index": 47,
+                  "instruction": "check-cast v4, Ljava/lang/Float;",
+                  "is_key": false
+                },
+                {
+                  "index": 48,
+                  "instruction": "invoke-virtual v4, Ljava/lang/Float;->floatValue()F",
+                  "is_key": false
+                },
+                {
+                  "index": 49,
+                  "instruction": "move-result v4",
+                  "is_key": false
+                },
+                {
+                  "index": 50,
+                  "instruction": "invoke-static v4, Ljava/lang/Float;->toString(F)Ljava/lang/String;",
+                  "is_key": true
+                },
+                {
+                  "index": 51,
+                  "instruction": "move-result-object v4",
+                  "is_key": false
+                },
+                {
+                  "index": 52,
+                  "instruction": "invoke-interface v0, v2, v4, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 53,
+                  "instruction": "goto/16 +073h",
+                  "is_key": false
+                },
+                {
+                  "index": 54,
+                  "instruction": "instance-of v4, v3, Ljava/lang/Double;",
+                  "is_key": false
+                },
+                {
+                  "index": 55,
+                  "instruction": "if-eqz v4, +011h",
+                  "is_key": false
+                },
+                {
+                  "index": 56,
+                  "instruction": "move-object v4, v3",
+                  "is_key": false
+                },
+                {
+                  "index": 57,
+                  "instruction": "check-cast v4, Ljava/lang/Double;",
+                  "is_key": false
+                },
+                {
+                  "index": 58,
+                  "instruction": "invoke-virtual v4, Ljava/lang/Double;->doubleValue()D",
+                  "is_key": false
+                },
+                {
+                  "index": 59,
+                  "instruction": "move-result-wide v4",
+                  "is_key": false
+                },
+                {
+                  "index": 60,
+                  "instruction": "invoke-static v4, v5, Ljava/lang/Double;->toString(D)Ljava/lang/String;",
+                  "is_key": true
+                },
+                {
+                  "index": 61,
+                  "instruction": "move-result-object v4",
+                  "is_key": false
+                },
+                {
+                  "index": 62,
+                  "instruction": "invoke-interface v0, v2, v4, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 63,
+                  "instruction": "goto +5fh",
+                  "is_key": false
+                },
+                {
+                  "index": 64,
+                  "instruction": "instance-of v4, v3, Ljava/lang/String;",
+                  "is_key": false
+                },
+                {
+                  "index": 65,
+                  "instruction": "if-nez v4, +034h",
+                  "is_key": false
+                },
+                {
+                  "index": 66,
+                  "instruction": "instance-of v4, v3, Landroid/text/Spanned;",
+                  "is_key": false
+                },
+                {
+                  "index": 67,
+                  "instruction": "if-eqz v4, +003h",
+                  "is_key": false
+                },
+                {
+                  "index": 68,
+                  "instruction": "goto +2eh",
+                  "is_key": false
+                },
+                {
+                  "index": 69,
+                  "instruction": "if-nez v3, +008h",
+                  "is_key": false
+                },
+                {
+                  "index": 70,
+                  "instruction": "const-string v4, \"<null>\"",
+                  "is_key": true
+                },
+                {
+                  "index": 71,
+                  "instruction": "invoke-interface v0, v2, v4, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 72,
+                  "instruction": "goto +4eh",
+                  "is_key": false
+                },
+                {
+                  "index": 73,
+                  "instruction": "new-instance v4, Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 74,
+                  "instruction": "invoke-direct v4, Ljava/lang/StringBuilder;-><init>()V",
+                  "is_key": true
+                },
+                {
+                  "index": 75,
+                  "instruction": "const-string v5, \"<\"",
+                  "is_key": true
+                },
+                {
+                  "index": 76,
+                  "instruction": "invoke-virtual v4, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 77,
+                  "instruction": "move-result-object v4",
+                  "is_key": false
+                },
+                {
+                  "index": 78,
+                  "instruction": "invoke-virtual v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;",
+                  "is_key": false
+                },
+                {
+                  "index": 79,
+                  "instruction": "move-result-object v5",
+                  "is_key": false
+                },
+                {
+                  "index": 80,
+                  "instruction": "invoke-virtual v5, Ljava/lang/Class;->getName()Ljava/lang/String;",
+                  "is_key": false
+                },
+                {
+                  "index": 81,
+                  "instruction": "move-result-object v5",
+                  "is_key": false
+                },
+                {
+                  "index": 82,
+                  "instruction": "invoke-virtual v4, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 83,
+                  "instruction": "move-result-object v4",
+                  "is_key": false
+                },
+                {
+                  "index": 84,
+                  "instruction": "const-string v5, \">\"",
+                  "is_key": true
+                },
+                {
+                  "index": 85,
+                  "instruction": "invoke-virtual v4, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 86,
+                  "instruction": "move-result-object v4",
+                  "is_key": false
+                },
+                {
+                  "index": 87,
+                  "instruction": "invoke-virtual v4, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+                  "is_key": true
+                },
+                {
+                  "index": 88,
+                  "instruction": "move-result-object v4",
+                  "is_key": false
+                },
+                {
+                  "index": 89,
+                  "instruction": "invoke-interface v0, v2, v4, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 90,
+                  "instruction": "goto +29h",
+                  "is_key": false
+                },
+                {
+                  "index": 91,
+                  "instruction": "invoke-virtual v3, Ljava/lang/Object;->toString()Ljava/lang/String;",
+                  "is_key": true
+                },
+                {
+                  "index": 92,
+                  "instruction": "move-result-object v4",
+                  "is_key": false
+                },
+                {
+                  "index": 93,
+                  "instruction": "invoke-virtual v4, Ljava/lang/String;->length()I",
+                  "is_key": false
+                },
+                {
+                  "index": 94,
+                  "instruction": "move-result v5",
+                  "is_key": false
+                },
+                {
+                  "index": 95,
+                  "instruction": "const/16 v6, 50",
+                  "is_key": false
+                },
+                {
+                  "index": 96,
+                  "instruction": "if-le v5, v6, +01ah",
+                  "is_key": false
+                },
+                {
+                  "index": 97,
+                  "instruction": "new-instance v5, Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 98,
+                  "instruction": "invoke-direct v5, Ljava/lang/StringBuilder;-><init>()V",
+                  "is_key": true
+                },
+                {
+                  "index": 99,
+                  "instruction": "const/4 v7, 0",
+                  "is_key": false
+                },
+                {
+                  "index": 100,
+                  "instruction": "invoke-virtual v4, v7, v6, Ljava/lang/String;->substring(I I)Ljava/lang/String;",
+                  "is_key": false
+                },
+                {
+                  "index": 101,
+                  "instruction": "move-result-object v6",
+                  "is_key": false
+                },
+                {
+                  "index": 102,
+                  "instruction": "invoke-virtual v5, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 103,
+                  "instruction": "move-result-object v5",
+                  "is_key": false
+                },
+                {
+                  "index": 104,
+                  "instruction": "const-string v6, \"...\"",
+                  "is_key": true
+                },
+                {
+                  "index": 105,
+                  "instruction": "invoke-virtual v5, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 106,
+                  "instruction": "move-result-object v5",
+                  "is_key": false
+                },
+                {
+                  "index": 107,
+                  "instruction": "invoke-virtual v5, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+                  "is_key": true
+                },
+                {
+                  "index": 108,
+                  "instruction": "move-result-object v4",
+                  "is_key": false
+                },
+                {
+                  "index": 109,
+                  "instruction": "invoke-interface v0, v2, v4, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 110,
+                  "instruction": "nop ",
+                  "is_key": false
+                },
+                {
+                  "index": 111,
+                  "instruction": "goto/16 -0d1h",
+                  "is_key": false
+                },
+                {
+                  "index": 112,
+                  "instruction": "invoke-static v8, v0, Leu/faircode/email/Log;->breadcrumb(Ljava/lang/String; Ljava/util/Map;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 113,
+                  "instruction": "return-void ",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                true,
+                10
+              ]
+            }
+          ],
+          "summary": "Creates PictureInPictureParams.Builder; Calls setTitle(); Calls build(); Calls setPictureInPictureParams(); String construction detected (5 operations); Cross-method tracing: 10 related methods"
+        }
+      ],
+      "duration": 67.48
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 67.85
+    }
+  }
+}

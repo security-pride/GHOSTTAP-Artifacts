@@ -1,0 +1,616 @@
+{
+  "apk_path": "40apps/OpenTracks_GhostARIS.apk",
+  "apk_name": "OpenTracks_GhostARIS.apk",
+  "total_duration": 43.39,
+  "detectors": {
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 4.22
+    },
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class_name": "Lde/dennisguse/opentracks/TrackListActivity;",
+          "method_name": "onCreate",
+          "flags": {
+            "has_not_touchable": true,
+            "has_not_focusable": true,
+            "found_flags": [
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE"
+            ]
+          },
+          "alpha": {
+            "has_alpha_1": true
+          },
+          "animation": {
+            "has_long_animation": false,
+            "resource_names": [],
+            "durations": []
+          },
+          "slice_id": 0,
+          "confidence": "HIGH"
+        }
+      ],
+      "code_slices": [
+        {
+          "method_signature": "Lde/dennisguse/opentracks/TrackListActivity;.onCreate(Landroid/os/Bundle;)V",
+          "instructions": [
+            {
+              "index": 0,
+              "instruction": "invoke-super",
+              "output": "v5, v6, Lde/dennisguse/opentracks/AbstractTrackDeleteActivity;->onCreate(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 1,
+              "instruction": "invoke-virtual",
+              "output": "v5, Lde/dennisguse/opentracks/TrackListActivity;->getWindow()Landroid/view/Window;",
+              "relevant": true
+            },
+            {
+              "index": 2,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 3,
+              "instruction": "invoke-virtual",
+              "output": "v0, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;",
+              "relevant": true
+            },
+            {
+              "index": 4,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 5,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 6,
+              "instruction": "const/16",
+              "output": "v2, 2038",
+              "relevant": false
+            },
+            {
+              "index": 7,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->type I",
+              "relevant": false
+            },
+            {
+              "index": 8,
+              "instruction": "const/16",
+              "output": "v2, 24",
+              "relevant": false
+            },
+            {
+              "index": 9,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->flags I",
+              "relevant": false
+            },
+            {
+              "index": 10,
+              "instruction": "const/high16",
+              "output": "v2, 1065353216",
+              "relevant": false
+            },
+            {
+              "index": 11,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->alpha F",
+              "relevant": false
+            },
+            {
+              "index": 12,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V",
+              "relevant": true
+            },
+            {
+              "index": 13,
+              "instruction": "sget",
+              "output": "v2, Lde/dennisguse/opentracks/R$style;->GhostAnimationStyle I",
+              "relevant": false
+            },
+            {
+              "index": 14,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, Landroid/view/Window;->setWindowAnimations(I)V",
+              "relevant": true
+            },
+            {
+              "index": 15,
+              "instruction": "goto",
+              "output": "+2h",
+              "relevant": false
+            },
+            {
+              "index": 16,
+              "instruction": "move-exception",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 17,
+              "instruction": "const/4",
+              "output": "v0, 3",
+              "relevant": false
+            },
+            {
+              "index": 18,
+              "instruction": "invoke-virtual",
+              "output": "v5, v0, Lde/dennisguse/opentracks/TrackListActivity;->setDefaultKeyMode(I)V",
+              "relevant": false
+            },
+            {
+              "index": 19,
+              "instruction": "invoke-direct",
+              "output": "v5, Lde/dennisguse/opentracks/TrackListActivity;->requestRequiredPermissions()V",
+              "relevant": false
+            },
+            {
+              "index": 20,
+              "instruction": "new-instance",
+              "output": "v0, Lde/dennisguse/opentracks/services/TrackRecordingServiceConnection;",
+              "relevant": false
+            },
+            {
+              "index": 21,
+              "instruction": "iget-object",
+              "output": "v1, v5, Lde/dennisguse/opentracks/TrackListActivity;->bindChangedCallback Lde/dennisguse/opentracks/services/TrackRecordingServiceConnection$Callback;",
+              "relevant": false
+            },
+            {
+              "index": 22,
+              "instruction": "invoke-direct",
+              "output": "v0, v1, Lde/dennisguse/opentracks/services/TrackRecordingServiceConnection;-><init>(Lde/dennisguse/opentracks/services/TrackRecordingServiceConnection$Callback;)V",
+              "relevant": false
+            },
+            {
+              "index": 23,
+              "instruction": "iput-object",
+              "output": "v0, v5, Lde/dennisguse/opentracks/TrackListActivity;->recordingStatusConnection Lde/dennisguse/opentracks/services/TrackRecordingServiceConnection;",
+              "relevant": false
+            },
+            {
+              "index": 24,
+              "instruction": "iget-object",
+              "output": "v0, v5, Lde/dennisguse/opentracks/TrackListActivity;->viewBinding Lde/dennisguse/opentracks/databinding/TrackListBinding;",
+              "relevant": false
+            },
+            {
+              "index": 25,
+              "instruction": "iget-object",
+              "output": "v0, v0, Lde/dennisguse/opentracks/databinding/TrackListBinding;->aggregatedStatsButton Lcom/google/android/material/button/MaterialButton;",
+              "relevant": false
+            },
+            {
+              "index": 26,
+              "instruction": "new-instance",
+              "output": "v1, Lde/dennisguse/opentracks/TrackListActivity$$ExternalSyntheticLambda9;",
+              "relevant": false
+            },
+            {
+              "index": 27,
+              "instruction": "invoke-direct",
+              "output": "v1, v5, Lde/dennisguse/opentracks/TrackListActivity$$ExternalSyntheticLambda9;-><init>(Lde/dennisguse/opentracks/TrackListActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 28,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, Lcom/google/android/material/button/MaterialButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 29,
+              "instruction": "iget-object",
+              "output": "v0, v5, Lde/dennisguse/opentracks/TrackListActivity;->viewBinding Lde/dennisguse/opentracks/databinding/TrackListBinding;",
+              "relevant": false
+            },
+            {
+              "index": 30,
+              "instruction": "iget-object",
+              "output": "v0, v0, Lde/dennisguse/opentracks/databinding/TrackListBinding;->sensorStartButton Lcom/google/android/material/button/MaterialButton;",
+              "relevant": false
+            },
+            {
+              "index": 31,
+              "instruction": "new-instance",
+              "output": "v1, Lde/dennisguse/opentracks/TrackListActivity$$ExternalSyntheticLambda10;",
+              "relevant": false
+            },
+            {
+              "index": 32,
+              "instruction": "invoke-direct",
+              "output": "v1, v5, Lde/dennisguse/opentracks/TrackListActivity$$ExternalSyntheticLambda10;-><init>(Lde/dennisguse/opentracks/TrackListActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 33,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, Lcom/google/android/material/button/MaterialButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 34,
+              "instruction": "new-instance",
+              "output": "v0, Landroidx/recyclerview/widget/LinearLayoutManager;",
+              "relevant": false
+            },
+            {
+              "index": 35,
+              "instruction": "invoke-direct",
+              "output": "v0, v5, Landroidx/recyclerview/widget/LinearLayoutManager;-><init>(Landroid/content/Context;)V",
+              "relevant": false
+            },
+            {
+              "index": 36,
+              "instruction": "new-instance",
+              "output": "v1, Lde/dennisguse/opentracks/ui/TrackListAdapter;",
+              "relevant": false
+            },
+            {
+              "index": 37,
+              "instruction": "iget-object",
+              "output": "v2, v5, Lde/dennisguse/opentracks/TrackListActivity;->viewBinding Lde/dennisguse/opentracks/databinding/TrackListBinding;",
+              "relevant": false
+            },
+            {
+              "index": 38,
+              "instruction": "iget-object",
+              "output": "v2, v2, Lde/dennisguse/opentracks/databinding/TrackListBinding;->trackList Landroidx/recyclerview/widget/RecyclerView;",
+              "relevant": false
+            },
+            {
+              "index": 39,
+              "instruction": "iget-object",
+              "output": "v3, v5, Lde/dennisguse/opentracks/TrackListActivity;->recordingStatus Lde/dennisguse/opentracks/services/RecordingStatus;",
+              "relevant": false
+            },
+            {
+              "index": 40,
+              "instruction": "iget-object",
+              "output": "v4, v5, Lde/dennisguse/opentracks/TrackListActivity;->unitSystem Lde/dennisguse/opentracks/settings/UnitSystem;",
+              "relevant": false
+            },
+            {
+              "index": 41,
+              "instruction": "invoke-direct",
+              "output": "v1, v5, v2, v3, v4, Lde/dennisguse/opentracks/ui/TrackListAdapter;-><init>(Landroidx/appcompat/app/AppCompatActivity; Landroidx/recyclerview/widget/RecyclerView; Lde/dennisguse/opentracks/services/RecordingStatus; Lde/dennisguse/opentracks/settings/UnitSystem;)V",
+              "relevant": false
+            },
+            {
+              "index": 42,
+              "instruction": "iput-object",
+              "output": "v1, v5, Lde/dennisguse/opentracks/TrackListActivity;->adapter Lde/dennisguse/opentracks/ui/TrackListAdapter;",
+              "relevant": false
+            },
+            {
+              "index": 43,
+              "instruction": "iget-object",
+              "output": "v1, v5, Lde/dennisguse/opentracks/TrackListActivity;->viewBinding Lde/dennisguse/opentracks/databinding/TrackListBinding;",
+              "relevant": false
+            },
+            {
+              "index": 44,
+              "instruction": "iget-object",
+              "output": "v1, v1, Lde/dennisguse/opentracks/databinding/TrackListBinding;->trackList Landroidx/recyclerview/widget/RecyclerView;",
+              "relevant": false
+            },
+            {
+              "index": 45,
+              "instruction": "invoke-virtual",
+              "output": "v1, v0, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V",
+              "relevant": false
+            },
+            {
+              "index": 46,
+              "instruction": "iget-object",
+              "output": "v1, v5, Lde/dennisguse/opentracks/TrackListActivity;->viewBinding Lde/dennisguse/opentracks/databinding/TrackListBinding;",
+              "relevant": false
+            },
+            {
+              "index": 47,
+              "instruction": "iget-object",
+              "output": "v1, v1, Lde/dennisguse/opentracks/databinding/TrackListBinding;->trackList Landroidx/recyclerview/widget/RecyclerView;",
+              "relevant": false
+            },
+            {
+              "index": 48,
+              "instruction": "iget-object",
+              "output": "v2, v5, Lde/dennisguse/opentracks/TrackListActivity;->adapter Lde/dennisguse/opentracks/ui/TrackListAdapter;",
+              "relevant": false
+            },
+            {
+              "index": 49,
+              "instruction": "invoke-virtual",
+              "output": "v1, v2, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V",
+              "relevant": false
+            },
+            {
+              "index": 50,
+              "instruction": "new-instance",
+              "output": "v1, Landroidx/recyclerview/widget/ItemTouchHelper;",
+              "relevant": false
+            },
+            {
+              "index": 51,
+              "instruction": "new-instance",
+              "output": "v2, Lde/dennisguse/opentracks/TrackListActivity$2;",
+              "relevant": false
+            },
+            {
+              "index": 52,
+              "instruction": "invoke-direct",
+              "output": "v2, v5, v5, Lde/dennisguse/opentracks/TrackListActivity$2;-><init>(Lde/dennisguse/opentracks/TrackListActivity; Landroid/content/Context;)V",
+              "relevant": false
+            },
+            {
+              "index": 53,
+              "instruction": "invoke-direct",
+              "output": "v1, v2, Landroidx/recyclerview/widget/ItemTouchHelper;-><init>(Landroidx/recyclerview/widget/ItemTouchHelper$Callback;)V",
+              "relevant": false
+            },
+            {
+              "index": 54,
+              "instruction": "iget-object",
+              "output": "v2, v5, Lde/dennisguse/opentracks/TrackListActivity;->viewBinding Lde/dennisguse/opentracks/databinding/TrackListBinding;",
+              "relevant": false
+            },
+            {
+              "index": 55,
+              "instruction": "iget-object",
+              "output": "v2, v2, Lde/dennisguse/opentracks/databinding/TrackListBinding;->trackList Landroidx/recyclerview/widget/RecyclerView;",
+              "relevant": false
+            },
+            {
+              "index": 56,
+              "instruction": "invoke-virtual",
+              "output": "v1, v2, Landroidx/recyclerview/widget/ItemTouchHelper;->attachToRecyclerView(Landroidx/recyclerview/widget/RecyclerView;)V",
+              "relevant": false
+            },
+            {
+              "index": 57,
+              "instruction": "iget-object",
+              "output": "v2, v5, Lde/dennisguse/opentracks/TrackListActivity;->viewBinding Lde/dennisguse/opentracks/databinding/TrackListBinding;",
+              "relevant": false
+            },
+            {
+              "index": 58,
+              "instruction": "iget-object",
+              "output": "v2, v2, Lde/dennisguse/opentracks/databinding/TrackListBinding;->trackListFabAction Lcom/google/android/material/floatingactionbutton/FloatingActionButton;",
+              "relevant": false
+            },
+            {
+              "index": 59,
+              "instruction": "new-instance",
+              "output": "v3, Lde/dennisguse/opentracks/TrackListActivity$$ExternalSyntheticLambda11;",
+              "relevant": false
+            },
+            {
+              "index": 60,
+              "instruction": "invoke-direct",
+              "output": "v3, v5, Lde/dennisguse/opentracks/TrackListActivity$$ExternalSyntheticLambda11;-><init>(Lde/dennisguse/opentracks/TrackListActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 61,
+              "instruction": "invoke-virtual",
+              "output": "v2, v3, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 62,
+              "instruction": "iget-object",
+              "output": "v2, v5, Lde/dennisguse/opentracks/TrackListActivity;->viewBinding Lde/dennisguse/opentracks/databinding/TrackListBinding;",
+              "relevant": false
+            },
+            {
+              "index": 63,
+              "instruction": "iget-object",
+              "output": "v2, v2, Lde/dennisguse/opentracks/databinding/TrackListBinding;->trackListFabAction Lcom/google/android/material/floatingactionbutton/FloatingActionButton;",
+              "relevant": false
+            },
+            {
+              "index": 64,
+              "instruction": "new-instance",
+              "output": "v3, Lde/dennisguse/opentracks/TrackListActivity$$ExternalSyntheticLambda12;",
+              "relevant": false
+            },
+            {
+              "index": 65,
+              "instruction": "invoke-direct",
+              "output": "v3, v5, Lde/dennisguse/opentracks/TrackListActivity$$ExternalSyntheticLambda12;-><init>(Lde/dennisguse/opentracks/TrackListActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 66,
+              "instruction": "invoke-virtual",
+              "output": "v2, v3, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 67,
+              "instruction": "iget-object",
+              "output": "v2, v5, Lde/dennisguse/opentracks/TrackListActivity;->viewBinding Lde/dennisguse/opentracks/databinding/TrackListBinding;",
+              "relevant": false
+            },
+            {
+              "index": 68,
+              "instruction": "iget-object",
+              "output": "v2, v2, Lde/dennisguse/opentracks/databinding/TrackListBinding;->trackListToolbar Lcom/google/android/material/search/SearchBar;",
+              "relevant": false
+            },
+            {
+              "index": 69,
+              "instruction": "invoke-virtual",
+              "output": "v5, v2, Lde/dennisguse/opentracks/TrackListActivity;->setSupportActionBar(Landroidx/appcompat/widget/Toolbar;)V",
+              "relevant": false
+            },
+            {
+              "index": 70,
+              "instruction": "iget-object",
+              "output": "v2, v5, Lde/dennisguse/opentracks/TrackListActivity;->adapter Lde/dennisguse/opentracks/ui/TrackListAdapter;",
+              "relevant": false
+            },
+            {
+              "index": 71,
+              "instruction": "iget-object",
+              "output": "v3, v5, Lde/dennisguse/opentracks/TrackListActivity;->contextualActionModeCallback Lde/dennisguse/opentracks/ui/util/ActivityUtils$ContextualActionModeCallback;",
+              "relevant": false
+            },
+            {
+              "index": 72,
+              "instruction": "invoke-virtual",
+              "output": "v2, v3, Lde/dennisguse/opentracks/ui/TrackListAdapter;->setActionModeCallback(Lde/dennisguse/opentracks/ui/util/ActivityUtils$ContextualActionModeCallback;)V",
+              "relevant": false
+            },
+            {
+              "index": 73,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            }
+          ],
+          "dependencies": [
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setAttributes"
+            },
+            {
+              "from_class": "Lde/dennisguse/opentracks/TrackListActivity$$ExternalSyntheticLambda10;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "getAttributes"
+            },
+            {
+              "from_class": "Lde/dennisguse/opentracks/TrackListActivity$$ExternalSyntheticLambda9;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lde/dennisguse/opentracks/TrackListActivity$$ExternalSyntheticLambda12;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Landroidx/recyclerview/widget/RecyclerView;",
+              "from_method": "setAdapter"
+            },
+            {
+              "from_class": "Lde/dennisguse/opentracks/ui/TrackListAdapter;",
+              "from_method": "setActionModeCallback"
+            },
+            {
+              "from_class": "Lde/dennisguse/opentracks/TrackListActivity$2;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lde/dennisguse/opentracks/ui/TrackListAdapter;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lde/dennisguse/opentracks/TrackListActivity;",
+              "from_method": "setDefaultKeyMode"
+            },
+            {
+              "from_class": "Lde/dennisguse/opentracks/TrackListActivity;",
+              "from_method": "getWindow"
+            },
+            {
+              "from_class": "Lcom/google/android/material/floatingactionbutton/FloatingActionButton;",
+              "from_method": "setOnLongClickListener"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setWindowAnimations"
+            },
+            {
+              "from_class": "Lde/dennisguse/opentracks/TrackListActivity;",
+              "from_method": "setSupportActionBar"
+            },
+            {
+              "from_class": "Landroidx/recyclerview/widget/ItemTouchHelper;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lde/dennisguse/opentracks/AbstractTrackDeleteActivity;",
+              "from_method": "onCreate"
+            },
+            {
+              "from_class": "Lcom/google/android/material/button/MaterialButton;",
+              "from_method": "setOnClickListener"
+            },
+            {
+              "from_class": "Landroidx/recyclerview/widget/LinearLayoutManager;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lde/dennisguse/opentracks/TrackListActivity;",
+              "from_method": "requestRequiredPermissions"
+            },
+            {
+              "from_class": "Lde/dennisguse/opentracks/services/TrackRecordingServiceConnection;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lde/dennisguse/opentracks/TrackListActivity$$ExternalSyntheticLambda11;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lcom/google/android/material/floatingactionbutton/FloatingActionButton;",
+              "from_method": "setOnClickListener"
+            },
+            {
+              "from_class": "Lcom/google/android/material/button/MaterialButton;",
+              "from_method": "setOnClickListener"
+            },
+            {
+              "from_class": "Landroidx/recyclerview/widget/ItemTouchHelper;",
+              "from_method": "attachToRecyclerView"
+            },
+            {
+              "from_class": "Landroidx/recyclerview/widget/RecyclerView;",
+              "from_method": "setLayoutManager"
+            }
+          ],
+          "source_code": "\n    protected void onCreate(android.os.Bundle p6)\n    {\n        super.onCreate(p6);\n        try {\n            androidx.recyclerview.widget.LinearLayoutManager v0_2 = this.getWindow();\n            androidx.recyclerview.widget.ItemTouchHelper v1_6 = v0_2.getAttributes();\n            v1_6.type = 2038;\n            v1_6.flags = 24;\n            v1_6.alpha = 1065353216;\n            v0_2.setAttributes(v1_6);\n            v0_2.setWindowAnimations(de.dennisguse.opentracks.R$style.GhostAnimationStyle);\n        } catch (androidx.recyclerview.widget.LinearLayoutManager v0) {\n        }\n        this.setDefaultKeyMode(3);\n        this.requestRequiredPermissions();\n        this.recordingStatusConnection = new de.dennisguse.opentracks.services.TrackRecordingServiceConnection(this.bindChangedCallback);\n        this.viewBinding.aggregatedStatsButton.setOnClickListener(new de.dennisguse.opentracks.TrackListActivity$$ExternalSyntheticLambda9(this));\n        this.viewBinding.sensorStartButton.setOnClickListener(new de.dennisguse.opentracks.TrackListActivity$$ExternalSyntheticLambda10(this));\n        androidx.recyclerview.widget.LinearLayoutManager v0_9 = new androidx.recyclerview.widget.LinearLayoutManager(this);\n        this.adapter = new de.dennisguse.opentracks.ui.TrackListAdapter(this, this.viewBinding.trackList, this.recordingStatus, this.unitSystem);\n        this.viewBinding.trackList.setLayoutManager(v0_9);\n        this.viewBinding.trackList.setAdapter(this.adapter);\n        new androidx.recyclerview.widget.ItemTouchHelper(new de.dennisguse.opentracks.TrackListActivity$2(this, this)).attachToRecyclerView(this.viewBinding.trackList);\n        this.viewBinding.trackListFabAction.setOnClickListener(new de.dennisguse.opentracks.TrackListActivity$$ExternalSyntheticLambda11(this));\n        this.viewBinding.trackListFabAction.setOnLongClickListener(new de.dennisguse.opentracks.TrackListActivity$$ExternalSyntheticLambda12(this));\n        this.setSupportActionBar(this.viewBinding.trackListToolbar);\n        this.adapter.setActionModeCallback(this.contextualActionModeCallback);\n        return;\n    }\n"
+        }
+      ],
+      "duration": 7.48
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 8.51
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 8.68
+    }
+  }
+}

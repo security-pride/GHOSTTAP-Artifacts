@@ -1,0 +1,35 @@
+{
+  "GhostWindow": {
+    "detector_name": "GhostWindow",
+    "status": "success",
+    "findings": [
+      {
+        "finding_index": 1,
+        "class_name": "Leu/faircode/email/ActivityMain;",
+        "method_name": "onCreate",
+        "original_detection": {
+          "class": "Leu/faircode/email/ActivityMain;",
+          "method": "onCreate",
+          "confidence": "LOW",
+          "reason": "setTitle + required flags (8|16|32) detected, size needs LLM verification",
+          "pattern_info": {
+            "has_getWindow": true,
+            "has_getAttributes": true,
+            "has_setTitle": true,
+            "has_flags_setting": true,
+            "found_flags": [
+              32,
+              8,
+              16
+            ],
+            "string_construction_count": 6,
+            "estimated_string_size": 0
+          }
+        },
+        "llm_analysis": "## 分析结果\n\n### 1. **漏洞存在性**: YES\n### 2. **置信度**: HIGH\n### 3. **字符串大小估算**: 约 390KB (在 254KB-508KB 范围内)\n### 4. **Flags 验证**: 找到 flags = 56 (0x38)，包含：\n   - FLAG_NOT_FOCUSABLE (8)\n   - FLAG_NOT_TOUCHABLE (16) \n   - FLAG_NOT_TOUCH_MODAL (32)\n   - 8 | 16 | 32 = 56，完全匹配\n\n### 5. **详细分析**：\n\n#### **第一步：Window 调用链验证**\n代码中明确存在完整的 GhostWindow 漏洞调用链：\n- `getWindow()` (指令 0022)\n- `getAttributes()` (指令 0024)  \n- `setTitle()` (指令 0028)\n- 设置 flags (指令 0030)\n\n#### **第二步：字符串大小计算**\n字符串构造过程分析：\n1. **第一层循环** (指令 0004-0010):\n   - 循环 100 次 (`const/16 v2, 100`)\n   - 每次追加 50 个 'a' (`const-string v2, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"`)\n   - 第一层大小：100 × 50 = 5,000 字符\n\n2. **第二层循环** (指令 0016-0021):\n   - 循环 78 次 (`const/16 v2, 78`)\n   - 每次追加整个第一层字符串 (5,000 字符)\n   - 最终大小：5,000 × 78 = 390,000 字符\n\n3. **UTF-8 编码**：\n   - 每个 'a' 字符在 UTF-8 中占 1 字节\n   - 总字节数：390,000 字节 ≈ 390KB\n   - 完全符合漏洞要求的 254KB-508KB 范围\n\n#### **第三步：Flags 验证**\n- 指令 0029: `const/16 v0, 56` 将 56 加载到寄存器 v0\n- 指令 0030: `iput v0, v11, Landroid/view/WindowManager$LayoutParams;->flags I` 设置 flags\n- 56 = 0x38 = 8 | 16 | 32，包含所有必需的 flags：\n  - FLAG_NOT_FOCUSABLE (8)\n  - FLAG_NOT_TOUCHABLE (16)\n  - FLAG_NOT_TOUCH_MODAL (32)\n\n#### **第四步：综合判断**\n该代码完全符合 GhostWindow 漏洞的所有特征：\n1. ✅ 调用 `getWindow().getAttributes().setTitle()` 设置窗口标题\n2. ✅ 标题参数是通过两层循环构造的大字符串 (390KB)\n3. ✅ 设置了正确的 Window flags (8|16|32 = 56)\n4. ✅ 字符串大小在漏洞触发范围 (254KB-508KB) 内\n\n**额外说明**：虽然检测结果摘要中标注置信度为 LOW，但经过详细分析字符串构造逻辑和精确计算大小后，可以确认这是一个明确的 GhostWindow 漏洞实现。代码中的字符串构造是确定性的（固定循环次数），不是基于运行时数据，因此可以准确计算最终大小。",
+        "llm_verdict": "YES",
+        "llm_confidence": null
+      }
+    ]
+  }
+}

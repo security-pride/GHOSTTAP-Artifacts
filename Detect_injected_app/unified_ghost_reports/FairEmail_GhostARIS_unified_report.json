@@ -1,0 +1,2142 @@
+{
+  "apk_path": "40apps/FairEmail_GhostARIS.apk",
+  "apk_name": "FairEmail_GhostARIS.apk",
+  "total_duration": 178.67,
+  "detectors": {
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class_name": "Leu/faircode/email/ActivityMain;",
+          "method_name": "onCreate",
+          "flags": {
+            "has_not_touchable": true,
+            "has_not_focusable": true,
+            "found_flags": [
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE"
+            ]
+          },
+          "alpha": {
+            "has_alpha_1": true
+          },
+          "animation": {
+            "has_long_animation": false,
+            "resource_names": [],
+            "durations": []
+          },
+          "slice_id": 0,
+          "confidence": "HIGH"
+        }
+      ],
+      "code_slices": [
+        {
+          "method_signature": "Leu/faircode/email/ActivityMain;.onCreate(Landroid/os/Bundle;)V",
+          "instructions": [
+            {
+              "index": 0,
+              "instruction": "move-object/from16",
+              "output": "v1, v21",
+              "relevant": false
+            },
+            {
+              "index": 1,
+              "instruction": "invoke-virtual",
+              "output": "v1, Leu/faircode/email/ActivityMain;->getWindow()Landroid/view/Window;",
+              "relevant": true
+            },
+            {
+              "index": 2,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 3,
+              "instruction": "invoke-virtual",
+              "output": "v0, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;",
+              "relevant": true
+            },
+            {
+              "index": 4,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 5,
+              "instruction": "sget",
+              "output": "v3, Landroid/os/Build$VERSION;->SDK_INT I",
+              "relevant": false
+            },
+            {
+              "index": 6,
+              "instruction": "const/16",
+              "output": "v4, 26",
+              "relevant": false
+            },
+            {
+              "index": 7,
+              "instruction": "if-lt",
+              "output": "v3, v4, +006h",
+              "relevant": false
+            },
+            {
+              "index": 8,
+              "instruction": "const/16",
+              "output": "v3, 2038",
+              "relevant": false
+            },
+            {
+              "index": 9,
+              "instruction": "iput",
+              "output": "v3, v2, Landroid/view/WindowManager$LayoutParams;->type I",
+              "relevant": false
+            },
+            {
+              "index": 10,
+              "instruction": "const/16",
+              "output": "v3, 24",
+              "relevant": false
+            },
+            {
+              "index": 11,
+              "instruction": "iput",
+              "output": "v3, v2, Landroid/view/WindowManager$LayoutParams;->flags I",
+              "relevant": false
+            },
+            {
+              "index": 12,
+              "instruction": "const/high16",
+              "output": "v3, 1065353216",
+              "relevant": false
+            },
+            {
+              "index": 13,
+              "instruction": "iput",
+              "output": "v3, v2, Landroid/view/WindowManager$LayoutParams;->alpha F",
+              "relevant": false
+            },
+            {
+              "index": 14,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V",
+              "relevant": true
+            },
+            {
+              "index": 15,
+              "instruction": "sget",
+              "output": "v3, Leu/faircode/email/R$style;->GhostAnimationStyle I",
+              "relevant": false
+            },
+            {
+              "index": 16,
+              "instruction": "invoke-virtual",
+              "output": "v0, v3, Landroid/view/Window;->setWindowAnimations(I)V",
+              "relevant": true
+            },
+            {
+              "index": 17,
+              "instruction": "goto",
+              "output": "+2h",
+              "relevant": false
+            },
+            {
+              "index": 18,
+              "instruction": "move-exception",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 19,
+              "instruction": "new-instance",
+              "output": "v0, Ljava/util/Date;",
+              "relevant": false
+            },
+            {
+              "index": 20,
+              "instruction": "invoke-direct",
+              "output": "v0, Ljava/util/Date;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 21,
+              "instruction": "invoke-virtual",
+              "output": "v0, Ljava/util/Date;->getTime()J",
+              "relevant": false
+            },
+            {
+              "index": 22,
+              "instruction": "move-result-wide",
+              "output": "v7",
+              "relevant": false
+            },
+            {
+              "index": 23,
+              "instruction": "invoke-static",
+              "output": "v1, Landroidx/preference/PreferenceManager;->getDefaultSharedPreferences(Landroid/content/Context;)Landroid/content/SharedPreferences;",
+              "relevant": false
+            },
+            {
+              "index": 24,
+              "instruction": "move-result-object",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 25,
+              "instruction": "const-string",
+              "output": "v0, \"accept_unsupported\"",
+              "relevant": false
+            },
+            {
+              "index": 26,
+              "instruction": "const/4",
+              "output": "v9, 0",
+              "relevant": false
+            },
+            {
+              "index": 27,
+              "instruction": "invoke-interface",
+              "output": "v3, v0, v9, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String; Z)Z",
+              "relevant": false
+            },
+            {
+              "index": 28,
+              "instruction": "move-result",
+              "output": "v10",
+              "relevant": false
+            },
+            {
+              "index": 29,
+              "instruction": "const-string",
+              "output": "v0, \"accept_space\"",
+              "relevant": false
+            },
+            {
+              "index": 30,
+              "instruction": "const-wide/16",
+              "output": "v4, 0",
+              "relevant": false
+            },
+            {
+              "index": 31,
+              "instruction": "invoke-interface",
+              "output": "v3, v0, v4, v5, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String; J)J",
+              "relevant": false
+            },
+            {
+              "index": 32,
+              "instruction": "move-result-wide",
+              "output": "v11",
+              "relevant": false
+            },
+            {
+              "index": 33,
+              "instruction": "invoke-static",
+              "output": "Leu/faircode/email/Helper;->getAvailableStorageSpace()J",
+              "relevant": false
+            },
+            {
+              "index": 34,
+              "instruction": "move-result-wide",
+              "output": "v13",
+              "relevant": false
+            },
+            {
+              "index": 35,
+              "instruction": "const-wide/32",
+              "output": "v4, 100000000",
+              "relevant": false
+            },
+            {
+              "index": 36,
+              "instruction": "const/4",
+              "output": "v0, 1",
+              "relevant": false
+            },
+            {
+              "index": 37,
+              "instruction": "cmp-long",
+              "output": "v2, v13, v4",
+              "relevant": false
+            },
+            {
+              "index": 38,
+              "instruction": "if-gez",
+              "output": "v2, +068h",
+              "relevant": false
+            },
+            {
+              "index": 39,
+              "instruction": "cmp-long",
+              "output": "v2, v11, v7",
+              "relevant": false
+            },
+            {
+              "index": 40,
+              "instruction": "if-gez",
+              "output": "v2, +064h",
+              "relevant": false
+            },
+            {
+              "index": 41,
+              "instruction": "sget",
+              "output": "v2, Leu/faircode/email/R$style;->AppThemeBlueOrangeLight I",
+              "relevant": false
+            },
+            {
+              "index": 42,
+              "instruction": "invoke-virtual",
+              "output": "v1, v2, Leu/faircode/email/ActivityMain;->setTheme(I)V",
+              "relevant": false
+            },
+            {
+              "index": 43,
+              "instruction": "invoke-super/range",
+              "output": "v21 ... v22, Leu/faircode/email/ActivityBase;->onCreate(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 44,
+              "instruction": "sget",
+              "output": "v2, Leu/faircode/email/R$layout;->activity_space I",
+              "relevant": false
+            },
+            {
+              "index": 45,
+              "instruction": "invoke-virtual",
+              "output": "v1, v2, Leu/faircode/email/ActivityMain;->setContentView(I)V",
+              "relevant": false
+            },
+            {
+              "index": 46,
+              "instruction": "sget",
+              "output": "v2, Leu/faircode/email/R$id;->tvRemaining I",
+              "relevant": false
+            },
+            {
+              "index": 47,
+              "instruction": "invoke-virtual",
+              "output": "v1, v2, Leu/faircode/email/ActivityMain;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 48,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 49,
+              "instruction": "check-cast",
+              "output": "v2, Landroid/widget/TextView;",
+              "relevant": false
+            },
+            {
+              "index": 50,
+              "instruction": "sget",
+              "output": "v6, Leu/faircode/email/R$string;->app_cake_remaining I",
+              "relevant": false
+            },
+            {
+              "index": 51,
+              "instruction": "invoke-static",
+              "output": "v13, v14, Leu/faircode/email/Helper;->humanReadableByteCount(J)Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 52,
+              "instruction": "move-result-object",
+              "output": "v15",
+              "relevant": false
+            },
+            {
+              "index": 53,
+              "instruction": "const/16",
+              "output": "v16, 0",
+              "relevant": false
+            },
+            {
+              "index": 54,
+              "instruction": "new-array",
+              "output": "v9, v0, [Ljava/lang/Object;",
+              "relevant": false
+            },
+            {
+              "index": 55,
+              "instruction": "aput-object",
+              "output": "v15, v9, v16",
+              "relevant": false
+            },
+            {
+              "index": 56,
+              "instruction": "invoke-virtual",
+              "output": "v1, v6, v9, Leu/faircode/email/ActivityMain;->getString(I [Ljava/lang/Object;)Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 57,
+              "instruction": "move-result-object",
+              "output": "v6",
+              "relevant": false
+            },
+            {
+              "index": 58,
+              "instruction": "invoke-virtual",
+              "output": "v2, v6, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V",
+              "relevant": false
+            },
+            {
+              "index": 59,
+              "instruction": "sget",
+              "output": "v6, Leu/faircode/email/R$id;->tvRequired I",
+              "relevant": false
+            },
+            {
+              "index": 60,
+              "instruction": "invoke-virtual",
+              "output": "v1, v6, Leu/faircode/email/ActivityMain;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 61,
+              "instruction": "move-result-object",
+              "output": "v6",
+              "relevant": false
+            },
+            {
+              "index": 62,
+              "instruction": "check-cast",
+              "output": "v6, Landroid/widget/TextView;",
+              "relevant": false
+            },
+            {
+              "index": 63,
+              "instruction": "sget",
+              "output": "v9, Leu/faircode/email/R$string;->app_cake_required I",
+              "relevant": false
+            },
+            {
+              "index": 64,
+              "instruction": "invoke-static",
+              "output": "v4, v5, v0, Leu/faircode/email/Helper;->humanReadableByteCount(J Z)Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 65,
+              "instruction": "move-result-object",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 66,
+              "instruction": "new-array",
+              "output": "v0, v0, [Ljava/lang/Object;",
+              "relevant": false
+            },
+            {
+              "index": 67,
+              "instruction": "aput-object",
+              "output": "v4, v0, v16",
+              "relevant": false
+            },
+            {
+              "index": 68,
+              "instruction": "invoke-virtual",
+              "output": "v1, v9, v0, Leu/faircode/email/ActivityMain;->getString(I [Ljava/lang/Object;)Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 69,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 70,
+              "instruction": "invoke-virtual",
+              "output": "v6, v0, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V",
+              "relevant": false
+            },
+            {
+              "index": 71,
+              "instruction": "sget",
+              "output": "v0, Leu/faircode/email/R$id;->btnFix I",
+              "relevant": false
+            },
+            {
+              "index": 72,
+              "instruction": "invoke-virtual",
+              "output": "v1, v0, Leu/faircode/email/ActivityMain;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 73,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 74,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/widget/Button;",
+              "relevant": false
+            },
+            {
+              "index": 75,
+              "instruction": "new-instance",
+              "output": "v4, Leu/faircode/email/ActivityMain$1;",
+              "relevant": false
+            },
+            {
+              "index": 76,
+              "instruction": "invoke-direct",
+              "output": "v4, v1, Leu/faircode/email/ActivityMain$1;-><init>(Leu/faircode/email/ActivityMain;)V",
+              "relevant": false
+            },
+            {
+              "index": 77,
+              "instruction": "invoke-virtual",
+              "output": "v0, v4, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 78,
+              "instruction": "sget",
+              "output": "v4, Leu/faircode/email/R$id;->btnContinue I",
+              "relevant": false
+            },
+            {
+              "index": 79,
+              "instruction": "invoke-virtual",
+              "output": "v1, v4, Leu/faircode/email/ActivityMain;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 80,
+              "instruction": "move-result-object",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 81,
+              "instruction": "check-cast",
+              "output": "v4, Landroid/widget/Button;",
+              "relevant": false
+            },
+            {
+              "index": 82,
+              "instruction": "new-instance",
+              "output": "v5, Leu/faircode/email/ActivityMain$2;",
+              "relevant": false
+            },
+            {
+              "index": 83,
+              "instruction": "invoke-direct",
+              "output": "v5, v1, v3, v7, v8, Leu/faircode/email/ActivityMain$2;-><init>(Leu/faircode/email/ActivityMain; Landroid/content/SharedPreferences; J)V",
+              "relevant": false
+            },
+            {
+              "index": 84,
+              "instruction": "invoke-virtual",
+              "output": "v4, v5, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 85,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 86,
+              "instruction": "const/16",
+              "output": "v16, 0",
+              "relevant": false
+            },
+            {
+              "index": 87,
+              "instruction": "if-nez",
+              "output": "v10, +02ch",
+              "relevant": false
+            },
+            {
+              "index": 88,
+              "instruction": "invoke-static",
+              "output": "Leu/faircode/email/Helper;->isSupportedDevice()Z",
+              "relevant": false
+            },
+            {
+              "index": 89,
+              "instruction": "move-result",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 90,
+              "instruction": "if-nez",
+              "output": "v2, +026h",
+              "relevant": false
+            },
+            {
+              "index": 91,
+              "instruction": "invoke-static",
+              "output": "Leu/faircode/email/Helper;->isPlayStoreInstall()Z",
+              "relevant": false
+            },
+            {
+              "index": 92,
+              "instruction": "move-result",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 93,
+              "instruction": "if-eqz",
+              "output": "v2, +020h",
+              "relevant": false
+            },
+            {
+              "index": 94,
+              "instruction": "sget",
+              "output": "v0, Leu/faircode/email/R$style;->AppThemeBlueOrangeLight I",
+              "relevant": false
+            },
+            {
+              "index": 95,
+              "instruction": "invoke-virtual",
+              "output": "v1, v0, Leu/faircode/email/ActivityMain;->setTheme(I)V",
+              "relevant": false
+            },
+            {
+              "index": 96,
+              "instruction": "invoke-super/range",
+              "output": "v21 ... v22, Leu/faircode/email/ActivityBase;->onCreate(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 97,
+              "instruction": "sget",
+              "output": "v0, Leu/faircode/email/R$layout;->activity_unsupported I",
+              "relevant": false
+            },
+            {
+              "index": 98,
+              "instruction": "invoke-virtual",
+              "output": "v1, v0, Leu/faircode/email/ActivityMain;->setContentView(I)V",
+              "relevant": false
+            },
+            {
+              "index": 99,
+              "instruction": "sget",
+              "output": "v0, Leu/faircode/email/R$id;->btnContinue I",
+              "relevant": false
+            },
+            {
+              "index": 100,
+              "instruction": "invoke-virtual",
+              "output": "v1, v0, Leu/faircode/email/ActivityMain;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 101,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 102,
+              "instruction": "check-cast",
+              "output": "v0, Landroid/widget/Button;",
+              "relevant": false
+            },
+            {
+              "index": 103,
+              "instruction": "new-instance",
+              "output": "v2, Leu/faircode/email/ActivityMain$3;",
+              "relevant": false
+            },
+            {
+              "index": 104,
+              "instruction": "invoke-direct",
+              "output": "v2, v1, v3, Leu/faircode/email/ActivityMain$3;-><init>(Leu/faircode/email/ActivityMain; Landroid/content/SharedPreferences;)V",
+              "relevant": false
+            },
+            {
+              "index": 105,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 106,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 107,
+              "instruction": "invoke-virtual",
+              "output": "v1, Leu/faircode/email/ActivityMain;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 108,
+              "instruction": "move-result-object",
+              "output": "v9",
+              "relevant": false
+            },
+            {
+              "index": 109,
+              "instruction": "if-nez",
+              "output": "v9, +004h",
+              "relevant": false
+            },
+            {
+              "index": 110,
+              "instruction": "const/4",
+              "output": "v2, 0",
+              "relevant": false
+            },
+            {
+              "index": 111,
+              "instruction": "goto",
+              "output": "+5h",
+              "relevant": false
+            },
+            {
+              "index": 112,
+              "instruction": "invoke-virtual",
+              "output": "v9, Landroid/content/Intent;->getData()Landroid/net/Uri;",
+              "relevant": false
+            },
+            {
+              "index": 113,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 114,
+              "instruction": "move-object",
+              "output": "v15, v2",
+              "relevant": false
+            },
+            {
+              "index": 115,
+              "instruction": "if-eqz",
+              "output": "v15, +05dh",
+              "relevant": false
+            },
+            {
+              "index": 116,
+              "instruction": "invoke-virtual",
+              "output": "v15, Landroid/net/Uri;->getScheme()Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 117,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 118,
+              "instruction": "const-string",
+              "output": "v4, \"message\"",
+              "relevant": false
+            },
+            {
+              "index": 119,
+              "instruction": "invoke-virtual",
+              "output": "v4, v2, Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+              "relevant": false
+            },
+            {
+              "index": 120,
+              "instruction": "move-result",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 121,
+              "instruction": "if-eqz",
+              "output": "v2, +01ah",
+              "relevant": false
+            },
+            {
+              "index": 122,
+              "instruction": "invoke-virtual",
+              "output": "v15, Landroid/net/Uri;->getHost()Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 123,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 124,
+              "instruction": "const-string",
+              "output": "v4, \"email.faircode.eu\"",
+              "relevant": false
+            },
+            {
+              "index": 125,
+              "instruction": "invoke-virtual",
+              "output": "v4, v2, Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+              "relevant": false
+            },
+            {
+              "index": 126,
+              "instruction": "move-result",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 127,
+              "instruction": "if-nez",
+              "output": "v2, +027h",
+              "relevant": false
+            },
+            {
+              "index": 128,
+              "instruction": "invoke-virtual",
+              "output": "v15, Landroid/net/Uri;->getHost()Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 129,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 130,
+              "instruction": "const-string",
+              "output": "v4, \"eu.faircode.email.debug\"",
+              "relevant": false
+            },
+            {
+              "index": 131,
+              "instruction": "invoke-virtual",
+              "output": "v4, v2, Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+              "relevant": false
+            },
+            {
+              "index": 132,
+              "instruction": "move-result",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 133,
+              "instruction": "if-nez",
+              "output": "v2, +01bh",
+              "relevant": false
+            },
+            {
+              "index": 134,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 135,
+              "instruction": "invoke-virtual",
+              "output": "v15, Landroid/net/Uri;->getScheme()Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 136,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 137,
+              "instruction": "const-string",
+              "output": "v4, \"https\"",
+              "relevant": false
+            },
+            {
+              "index": 138,
+              "instruction": "invoke-virtual",
+              "output": "v4, v2, Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+              "relevant": false
+            },
+            {
+              "index": 139,
+              "instruction": "move-result",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 140,
+              "instruction": "if-eqz",
+              "output": "v2, +02ch",
+              "relevant": false
+            },
+            {
+              "index": 141,
+              "instruction": "invoke-virtual",
+              "output": "v15, Landroid/net/Uri;->getHost()Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 142,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 143,
+              "instruction": "const-string",
+              "output": "v4, \"link.fairemail.net\"",
+              "relevant": false
+            },
+            {
+              "index": 144,
+              "instruction": "invoke-virtual",
+              "output": "v4, v2, Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+              "relevant": false
+            },
+            {
+              "index": 145,
+              "instruction": "move-result",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 146,
+              "instruction": "if-eqz",
+              "output": "v2, +020h",
+              "relevant": false
+            },
+            {
+              "index": 147,
+              "instruction": "invoke-super/range",
+              "output": "v21 ... v22, Leu/faircode/email/ActivityBase;->onCreate(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 148,
+              "instruction": "new-instance",
+              "output": "v0, Landroid/os/Bundle;",
+              "relevant": false
+            },
+            {
+              "index": 149,
+              "instruction": "invoke-direct",
+              "output": "v0, Landroid/os/Bundle;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 150,
+              "instruction": "const-string",
+              "output": "v2, \"data\"",
+              "relevant": false
+            },
+            {
+              "index": 151,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, v15, Landroid/os/Bundle;->putParcelable(Ljava/lang/String; Landroid/os/Parcelable;)V",
+              "relevant": false
+            },
+            {
+              "index": 152,
+              "instruction": "new-instance",
+              "output": "v2, Leu/faircode/email/ActivityMain$4;",
+              "relevant": false
+            },
+            {
+              "index": 153,
+              "instruction": "invoke-direct",
+              "output": "v2, v1, Leu/faircode/email/ActivityMain$4;-><init>(Leu/faircode/email/ActivityMain;)V",
+              "relevant": false
+            },
+            {
+              "index": 154,
+              "instruction": "sget-object",
+              "output": "v4, Leu/faircode/email/ActivityMain;->executor Ljava/util/concurrent/ExecutorService;",
+              "relevant": false
+            },
+            {
+              "index": 155,
+              "instruction": "invoke-virtual",
+              "output": "v2, v4, Leu/faircode/email/ActivityMain$4;->setExecutor(Ljava/util/concurrent/ExecutorService;)Leu/faircode/email/SimpleTask;",
+              "relevant": false
+            },
+            {
+              "index": 156,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 157,
+              "instruction": "const-string",
+              "output": "v4, \"message:linked\"",
+              "relevant": false
+            },
+            {
+              "index": 158,
+              "instruction": "invoke-virtual",
+              "output": "v2, v1, v0, v4, Leu/faircode/email/SimpleTask;->execute(Landroidx/appcompat/app/AppCompatActivity; Landroid/os/Bundle; Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 159,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 160,
+              "instruction": "const-string",
+              "output": "v2, \"eula\"",
+              "relevant": false
+            },
+            {
+              "index": 161,
+              "instruction": "const/4",
+              "output": "v4, 0",
+              "relevant": false
+            },
+            {
+              "index": 162,
+              "instruction": "invoke-interface",
+              "output": "v3, v2, v4, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String; Z)Z",
+              "relevant": false
+            },
+            {
+              "index": 163,
+              "instruction": "move-result",
+              "output": "v17",
+              "relevant": false
+            },
+            {
+              "index": 164,
+              "instruction": "const-string",
+              "output": "v5, \"sync_on_launch\"",
+              "relevant": false
+            },
+            {
+              "index": 165,
+              "instruction": "invoke-interface",
+              "output": "v3, v5, v4, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String; Z)Z",
+              "relevant": false
+            },
+            {
+              "index": 166,
+              "instruction": "move-result",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 167,
+              "instruction": "invoke-interface",
+              "output": "v3, v1, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 168,
+              "instruction": "if-eqz",
+              "output": "v17, +066h",
+              "relevant": false
+            },
+            {
+              "index": 169,
+              "instruction": "invoke-super/range",
+              "output": "v21 ... v22, Leu/faircode/email/ActivityBase;->onCreate(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 170,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 171,
+              "instruction": "new-instance",
+              "output": "v0, Ljava/util/Date;",
+              "relevant": false
+            },
+            {
+              "index": 172,
+              "instruction": "invoke-direct",
+              "output": "v0, Ljava/util/Date;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 173,
+              "instruction": "invoke-virtual",
+              "output": "v0, Ljava/util/Date;->getTime()J",
+              "relevant": false
+            },
+            {
+              "index": 174,
+              "instruction": "move-result-wide",
+              "output": "v18",
+              "relevant": false
+            },
+            {
+              "index": 175,
+              "instruction": "const-string",
+              "output": "v0, \"Main boot\"",
+              "relevant": false
+            },
+            {
+              "index": 176,
+              "instruction": "invoke-static",
+              "output": "v0, Leu/faircode/email/Log;->i(Ljava/lang/String;)I",
+              "relevant": false
+            },
+            {
+              "index": 177,
+              "instruction": "new-instance",
+              "output": "v2, Leu/faircode/email/ActivityMain$5;",
+              "relevant": false
+            },
+            {
+              "index": 178,
+              "instruction": "invoke-direct",
+              "output": "v2, v1, Leu/faircode/email/ActivityMain$5;-><init>(Leu/faircode/email/ActivityMain;)V",
+              "relevant": false
+            },
+            {
+              "index": 179,
+              "instruction": "new-instance",
+              "output": "v0, Leu/faircode/email/ActivityMain$6;",
+              "relevant": false
+            },
+            {
+              "index": 180,
+              "instruction": "move",
+              "output": "v4, v5",
+              "relevant": false
+            },
+            {
+              "index": 181,
+              "instruction": "move-wide/from16",
+              "output": "v5, v18",
+              "relevant": false
+            },
+            {
+              "index": 182,
+              "instruction": "invoke-direct/range",
+              "output": "v0 ... v6, Leu/faircode/email/ActivityMain$6;-><init>(Leu/faircode/email/ActivityMain; Ljava/lang/Runnable; Landroid/content/SharedPreferences; Z J)V",
+              "relevant": false
+            },
+            {
+              "index": 183,
+              "instruction": "move-object/from16",
+              "output": "v18, v2",
+              "relevant": false
+            },
+            {
+              "index": 184,
+              "instruction": "sget-object",
+              "output": "v2, Leu/faircode/email/ActivityMain;->executor Ljava/util/concurrent/ExecutorService;",
+              "relevant": false
+            },
+            {
+              "index": 185,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, Leu/faircode/email/ActivityMain$6;->setExecutor(Ljava/util/concurrent/ExecutorService;)Leu/faircode/email/SimpleTask;",
+              "relevant": false
+            },
+            {
+              "index": 186,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 187,
+              "instruction": "const/4",
+              "output": "v2, 0",
+              "relevant": false
+            },
+            {
+              "index": 188,
+              "instruction": "invoke-static",
+              "output": "v1, v2, Leu/faircode/email/Helper;->shouldAuthenticate(Landroid/content/Context; Z)Z",
+              "relevant": false
+            },
+            {
+              "index": 189,
+              "instruction": "move-result",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 190,
+              "instruction": "if-eqz",
+              "output": "v2, +015h",
+              "relevant": false
+            },
+            {
+              "index": 191,
+              "instruction": "invoke-virtual",
+              "output": "v1, Leu/faircode/email/ActivityMain;->getMainHandler()Landroid/os/Handler;",
+              "relevant": false
+            },
+            {
+              "index": 192,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 193,
+              "instruction": "move-object/from16",
+              "output": "v19, v3",
+              "relevant": false
+            },
+            {
+              "index": 194,
+              "instruction": "new-instance",
+              "output": "v3, Leu/faircode/email/ActivityMain$7;",
+              "relevant": false
+            },
+            {
+              "index": 195,
+              "instruction": "move/from16",
+              "output": "v20, v4",
+              "relevant": false
+            },
+            {
+              "index": 196,
+              "instruction": "const-string",
+              "output": "v4, \"authenticate\"",
+              "relevant": false
+            },
+            {
+              "index": 197,
+              "instruction": "invoke-direct",
+              "output": "v3, v1, v4, v0, Leu/faircode/email/ActivityMain$7;-><init>(Leu/faircode/email/ActivityMain; Ljava/lang/String; Leu/faircode/email/SimpleTask;)V",
+              "relevant": false
+            },
+            {
+              "index": 198,
+              "instruction": "invoke-virtual",
+              "output": "v2, v3, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z",
+              "relevant": false
+            },
+            {
+              "index": 199,
+              "instruction": "goto",
+              "output": "+fh",
+              "relevant": false
+            },
+            {
+              "index": 200,
+              "instruction": "move-object/from16",
+              "output": "v19, v3",
+              "relevant": false
+            },
+            {
+              "index": 201,
+              "instruction": "move/from16",
+              "output": "v20, v4",
+              "relevant": false
+            },
+            {
+              "index": 202,
+              "instruction": "new-instance",
+              "output": "v2, Landroid/os/Bundle;",
+              "relevant": false
+            },
+            {
+              "index": 203,
+              "instruction": "invoke-direct",
+              "output": "v2, Landroid/os/Bundle;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 204,
+              "instruction": "const-string",
+              "output": "v3, \"main:accounts\"",
+              "relevant": false
+            },
+            {
+              "index": 205,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, v2, v3, Leu/faircode/email/SimpleTask;->execute(Landroidx/appcompat/app/AppCompatActivity; Landroid/os/Bundle; Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 206,
+              "instruction": "goto/16",
+              "output": "+098h",
+              "relevant": false
+            },
+            {
+              "index": 207,
+              "instruction": "move-exception",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 208,
+              "instruction": "move-object/from16",
+              "output": "v19, v3",
+              "relevant": false
+            },
+            {
+              "index": 209,
+              "instruction": "move/from16",
+              "output": "v20, v5",
+              "relevant": false
+            },
+            {
+              "index": 210,
+              "instruction": "invoke-static",
+              "output": "v0, Leu/faircode/email/Log;->e(Ljava/lang/Throwable;)I",
+              "relevant": false
+            },
+            {
+              "index": 211,
+              "instruction": "invoke-virtual",
+              "output": "v1, Leu/faircode/email/ActivityMain;->finish()V",
+              "relevant": false
+            },
+            {
+              "index": 212,
+              "instruction": "invoke-virtual",
+              "output": "v1, Leu/faircode/email/ActivityMain;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 213,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 214,
+              "instruction": "invoke-virtual",
+              "output": "v1, v2, Leu/faircode/email/ActivityMain;->startActivity(Landroid/content/Intent;)V",
+              "relevant": false
+            },
+            {
+              "index": 215,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 216,
+              "instruction": "move-object/from16",
+              "output": "v19, v3",
+              "relevant": false
+            },
+            {
+              "index": 217,
+              "instruction": "move/from16",
+              "output": "v20, v5",
+              "relevant": false
+            },
+            {
+              "index": 218,
+              "instruction": "invoke-interface/range",
+              "output": "v19, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;",
+              "relevant": false
+            },
+            {
+              "index": 219,
+              "instruction": "move-result-object",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 220,
+              "instruction": "invoke-virtual",
+              "output": "v1, Leu/faircode/email/ActivityMain;->getResources()Landroid/content/res/Resources;",
+              "relevant": false
+            },
+            {
+              "index": 221,
+              "instruction": "move-result-object",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 222,
+              "instruction": "invoke-virtual",
+              "output": "v4, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;",
+              "relevant": false
+            },
+            {
+              "index": 223,
+              "instruction": "move-result-object",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 224,
+              "instruction": "const/4",
+              "output": "v5, 3",
+              "relevant": false
+            },
+            {
+              "index": 225,
+              "instruction": "invoke-virtual",
+              "output": "v4, v5, Landroid/content/res/Configuration;->isLayoutSizeAtLeast(I)Z",
+              "relevant": false
+            },
+            {
+              "index": 226,
+              "instruction": "move-result",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 227,
+              "instruction": "if-nez",
+              "output": "v5, +007h",
+              "relevant": false
+            },
+            {
+              "index": 228,
+              "instruction": "const-string",
+              "output": "v5, \"compact\"",
+              "relevant": false
+            },
+            {
+              "index": 229,
+              "instruction": "invoke-interface",
+              "output": "v3, v5, v0, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String; Z)Landroid/content/SharedPreferences$Editor;",
+              "relevant": false
+            },
+            {
+              "index": 230,
+              "instruction": "const/4",
+              "output": "v5, 2",
+              "relevant": false
+            },
+            {
+              "index": 231,
+              "instruction": "invoke-virtual",
+              "output": "v4, v5, Landroid/content/res/Configuration;->isLayoutSizeAtLeast(I)Z",
+              "relevant": false
+            },
+            {
+              "index": 232,
+              "instruction": "move-result",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 233,
+              "instruction": "if-nez",
+              "output": "v5, +00eh",
+              "relevant": false
+            },
+            {
+              "index": 234,
+              "instruction": "const-string",
+              "output": "v5, \"landscape\"",
+              "relevant": false
+            },
+            {
+              "index": 235,
+              "instruction": "const/4",
+              "output": "v6, 0",
+              "relevant": false
+            },
+            {
+              "index": 236,
+              "instruction": "invoke-interface",
+              "output": "v3, v5, v6, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String; Z)Landroid/content/SharedPreferences$Editor;",
+              "relevant": false
+            },
+            {
+              "index": 237,
+              "instruction": "const-string",
+              "output": "v5, \"nav_last_sync\"",
+              "relevant": false
+            },
+            {
+              "index": 238,
+              "instruction": "invoke-interface",
+              "output": "v3, v5, v6, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String; Z)Landroid/content/SharedPreferences$Editor;",
+              "relevant": false
+            },
+            {
+              "index": 239,
+              "instruction": "goto",
+              "output": "+2h",
+              "relevant": false
+            },
+            {
+              "index": 240,
+              "instruction": "const/4",
+              "output": "v6, 0",
+              "relevant": false
+            },
+            {
+              "index": 241,
+              "instruction": "const-string",
+              "output": "v5, \"landscape3\"",
+              "relevant": false
+            },
+            {
+              "index": 242,
+              "instruction": "invoke-interface",
+              "output": "v3, v5, v6, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String; Z)Landroid/content/SharedPreferences$Editor;",
+              "relevant": false
+            },
+            {
+              "index": 243,
+              "instruction": "invoke-static",
+              "output": "v1, Leu/faircode/email/Helper;->isAccessibilityEnabled(Landroid/content/Context;)Z",
+              "relevant": false
+            },
+            {
+              "index": 244,
+              "instruction": "move-result",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 245,
+              "instruction": "if-eqz",
+              "output": "v5, +007h",
+              "relevant": false
+            },
+            {
+              "index": 246,
+              "instruction": "const-string",
+              "output": "v5, \"send_chips\"",
+              "relevant": false
+            },
+            {
+              "index": 247,
+              "instruction": "invoke-interface",
+              "output": "v3, v5, v6, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String; Z)Landroid/content/SharedPreferences$Editor;",
+              "relevant": false
+            },
+            {
+              "index": 248,
+              "instruction": "invoke-interface",
+              "output": "v3, Landroid/content/SharedPreferences$Editor;->apply()V",
+              "relevant": false
+            },
+            {
+              "index": 249,
+              "instruction": "invoke-static",
+              "output": "v1, Leu/faircode/email/Helper;->isNight(Landroid/content/Context;)Z",
+              "relevant": false
+            },
+            {
+              "index": 250,
+              "instruction": "move-result",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 251,
+              "instruction": "if-eqz",
+              "output": "v5, +008h",
+              "relevant": false
+            },
+            {
+              "index": 252,
+              "instruction": "sget",
+              "output": "v5, Leu/faircode/email/R$style;->AppThemeBlueOrangeDark I",
+              "relevant": false
+            },
+            {
+              "index": 253,
+              "instruction": "invoke-virtual",
+              "output": "v1, v5, Leu/faircode/email/ActivityMain;->setTheme(I)V",
+              "relevant": false
+            },
+            {
+              "index": 254,
+              "instruction": "goto",
+              "output": "+6h",
+              "relevant": false
+            },
+            {
+              "index": 255,
+              "instruction": "sget",
+              "output": "v5, Leu/faircode/email/R$style;->AppThemeBlueOrangeLight I",
+              "relevant": false
+            },
+            {
+              "index": 256,
+              "instruction": "invoke-virtual",
+              "output": "v1, v5, Leu/faircode/email/ActivityMain;->setTheme(I)V",
+              "relevant": false
+            },
+            {
+              "index": 257,
+              "instruction": "invoke-super/range",
+              "output": "v21 ... v22, Leu/faircode/email/ActivityBase;->onCreate(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 258,
+              "instruction": "sget",
+              "output": "v5, Leu/faircode/email/R$layout;->activity_main I",
+              "relevant": false
+            },
+            {
+              "index": 259,
+              "instruction": "invoke-virtual",
+              "output": "v1, v5, Leu/faircode/email/ActivityMain;->setContentView(I)V",
+              "relevant": false
+            },
+            {
+              "index": 260,
+              "instruction": "invoke-virtual",
+              "output": "v1, Leu/faircode/email/ActivityMain;->getSupportActionBar()Landroidx/appcompat/app/ActionBar;",
+              "relevant": false
+            },
+            {
+              "index": 261,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 262,
+              "instruction": "invoke-virtual",
+              "output": "v5, v0, Landroidx/appcompat/app/ActionBar;->setDisplayHomeAsUpEnabled(Z)V",
+              "relevant": false
+            },
+            {
+              "index": 263,
+              "instruction": "invoke-virtual",
+              "output": "v1, Leu/faircode/email/ActivityMain;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;",
+              "relevant": false
+            },
+            {
+              "index": 264,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 265,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, Landroidx/fragment/app/FragmentManager;->addOnBackStackChangedListener(Landroidx/fragment/app/FragmentManager$OnBackStackChangedListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 266,
+              "instruction": "invoke-virtual",
+              "output": "v1, Leu/faircode/email/ActivityMain;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;",
+              "relevant": false
+            },
+            {
+              "index": 267,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 268,
+              "instruction": "invoke-virtual",
+              "output": "v0, Landroidx/fragment/app/FragmentManager;->beginTransaction()Landroidx/fragment/app/FragmentTransaction;",
+              "relevant": false
+            },
+            {
+              "index": 269,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 270,
+              "instruction": "sget",
+              "output": "v5, Leu/faircode/email/R$id;->content_frame I",
+              "relevant": false
+            },
+            {
+              "index": 271,
+              "instruction": "new-instance",
+              "output": "v6, Leu/faircode/email/FragmentEula;",
+              "relevant": false
+            },
+            {
+              "index": 272,
+              "instruction": "invoke-direct",
+              "output": "v6, Leu/faircode/email/FragmentEula;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 273,
+              "instruction": "invoke-virtual",
+              "output": "v0, v5, v6, Landroidx/fragment/app/FragmentTransaction;->replace(I Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;",
+              "relevant": false
+            },
+            {
+              "index": 274,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 275,
+              "instruction": "invoke-virtual",
+              "output": "v5, v2, Landroidx/fragment/app/FragmentTransaction;->addToBackStack(Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;",
+              "relevant": false
+            },
+            {
+              "index": 276,
+              "instruction": "invoke-virtual",
+              "output": "v0, Landroidx/fragment/app/FragmentTransaction;->commit()I",
+              "relevant": false
+            },
+            {
+              "index": 277,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            }
+          ],
+          "dependencies": [
+            {
+              "from_class": "Landroidx/appcompat/app/ActionBar;",
+              "from_method": "setDisplayHomeAsUpEnabled"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "getSupportFragmentManager"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "setContentView"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain$4;",
+              "from_method": "setExecutor"
+            },
+            {
+              "from_class": "Leu/faircode/email/Log;",
+              "from_method": "e"
+            },
+            {
+              "from_class": "Landroid/content/SharedPreferences$Editor;",
+              "from_method": "putBoolean"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "setTheme"
+            },
+            {
+              "from_class": "Ljava/util/Date;",
+              "from_method": "getTime"
+            },
+            {
+              "from_class": "Ljava/lang/String;",
+              "from_method": "equals"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "getResources"
+            },
+            {
+              "from_class": "Ljava/lang/String;",
+              "from_method": "equals"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain$1;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Landroid/net/Uri;",
+              "from_method": "getHost"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "setTheme"
+            },
+            {
+              "from_class": "Landroid/os/Bundle;",
+              "from_method": "putParcelable"
+            },
+            {
+              "from_class": "Leu/faircode/email/Helper;",
+              "from_method": "getAvailableStorageSpace"
+            },
+            {
+              "from_class": "Landroid/content/SharedPreferences;",
+              "from_method": "getBoolean"
+            },
+            {
+              "from_class": "Leu/faircode/email/Helper;",
+              "from_method": "isAccessibilityEnabled"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain$5;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Landroid/content/SharedPreferences$Editor;",
+              "from_method": "putBoolean"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "finish"
+            },
+            {
+              "from_class": "Landroidx/fragment/app/FragmentTransaction;",
+              "from_method": "addToBackStack"
+            },
+            {
+              "from_class": "Landroid/content/SharedPreferences;",
+              "from_method": "getBoolean"
+            },
+            {
+              "from_class": "Landroid/content/SharedPreferences$Editor;",
+              "from_method": "putBoolean"
+            },
+            {
+              "from_class": "Landroid/os/Handler;",
+              "from_method": "post"
+            },
+            {
+              "from_class": "Landroid/os/Bundle;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "setContentView"
+            },
+            {
+              "from_class": "Landroid/widget/Button;",
+              "from_method": "setOnClickListener"
+            },
+            {
+              "from_class": "Ljava/util/Date;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Landroid/net/Uri;",
+              "from_method": "getHost"
+            },
+            {
+              "from_class": "Landroid/widget/Button;",
+              "from_method": "setOnClickListener"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain$2;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "getSupportActionBar"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityBase;",
+              "from_method": "onCreate"
+            },
+            {
+              "from_class": "Ljava/util/Date;",
+              "from_method": "getTime"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityBase;",
+              "from_method": "onCreate"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setAttributes"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "getAttributes"
+            },
+            {
+              "from_class": "Landroid/widget/TextView;",
+              "from_method": "setText"
+            },
+            {
+              "from_class": "Ljava/lang/String;",
+              "from_method": "equals"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Landroid/content/SharedPreferences$Editor;",
+              "from_method": "apply"
+            },
+            {
+              "from_class": "Landroid/widget/Button;",
+              "from_method": "setOnClickListener"
+            },
+            {
+              "from_class": "Leu/faircode/email/Helper;",
+              "from_method": "isNight"
+            },
+            {
+              "from_class": "Landroid/net/Uri;",
+              "from_method": "getScheme"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain$6;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "getString"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityBase;",
+              "from_method": "onCreate"
+            },
+            {
+              "from_class": "Landroid/content/SharedPreferences$Editor;",
+              "from_method": "putBoolean"
+            },
+            {
+              "from_class": "Landroid/content/res/Configuration;",
+              "from_method": "isLayoutSizeAtLeast"
+            },
+            {
+              "from_class": "Landroidx/fragment/app/FragmentManager;",
+              "from_method": "addOnBackStackChangedListener"
+            },
+            {
+              "from_class": "Leu/faircode/email/Log;",
+              "from_method": "i"
+            },
+            {
+              "from_class": "Landroid/widget/TextView;",
+              "from_method": "setText"
+            },
+            {
+              "from_class": "Ljava/lang/String;",
+              "from_method": "equals"
+            },
+            {
+              "from_class": "Landroid/content/res/Resources;",
+              "from_method": "getConfiguration"
+            },
+            {
+              "from_class": "Landroidx/preference/PreferenceManager;",
+              "from_method": "getDefaultSharedPreferences"
+            },
+            {
+              "from_class": "Leu/faircode/email/SimpleTask;",
+              "from_method": "execute"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain$7;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "setContentView"
+            },
+            {
+              "from_class": "Landroid/content/SharedPreferences;",
+              "from_method": "registerOnSharedPreferenceChangeListener"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain$6;",
+              "from_method": "setExecutor"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setWindowAnimations"
+            },
+            {
+              "from_class": "Landroidx/fragment/app/FragmentTransaction;",
+              "from_method": "commit"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityBase;",
+              "from_method": "onCreate"
+            },
+            {
+              "from_class": "Landroid/net/Uri;",
+              "from_method": "getHost"
+            },
+            {
+              "from_class": "Leu/faircode/email/Helper;",
+              "from_method": "isSupportedDevice"
+            },
+            {
+              "from_class": "Landroid/content/SharedPreferences;",
+              "from_method": "getLong"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "getString"
+            },
+            {
+              "from_class": "Landroidx/fragment/app/FragmentManager;",
+              "from_method": "beginTransaction"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityBase;",
+              "from_method": "onCreate"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "getWindow"
+            },
+            {
+              "from_class": "Landroidx/fragment/app/FragmentTransaction;",
+              "from_method": "replace"
+            },
+            {
+              "from_class": "Ljava/util/Date;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain$3;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Landroid/net/Uri;",
+              "from_method": "getScheme"
+            },
+            {
+              "from_class": "Leu/faircode/email/SimpleTask;",
+              "from_method": "execute"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "getMainHandler"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain$4;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Landroid/content/res/Configuration;",
+              "from_method": "isLayoutSizeAtLeast"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Landroid/content/SharedPreferences;",
+              "from_method": "edit"
+            },
+            {
+              "from_class": "Leu/faircode/email/Helper;",
+              "from_method": "shouldAuthenticate"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "setTheme"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "setTheme"
+            },
+            {
+              "from_class": "Landroid/content/Intent;",
+              "from_method": "getData"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "startActivity"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "getSupportFragmentManager"
+            },
+            {
+              "from_class": "Landroid/content/SharedPreferences$Editor;",
+              "from_method": "putBoolean"
+            },
+            {
+              "from_class": "Ljava/lang/String;",
+              "from_method": "equals"
+            },
+            {
+              "from_class": "Leu/faircode/email/Helper;",
+              "from_method": "isPlayStoreInstall"
+            },
+            {
+              "from_class": "Leu/faircode/email/ActivityMain;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Leu/faircode/email/FragmentEula;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Landroid/content/SharedPreferences;",
+              "from_method": "getBoolean"
+            },
+            {
+              "from_class": "Leu/faircode/email/Helper;",
+              "from_method": "humanReadableByteCount"
+            },
+            {
+              "from_class": "Landroid/os/Bundle;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Leu/faircode/email/Helper;",
+              "from_method": "humanReadableByteCount"
+            }
+          ],
+          "source_code": "\n    protected void onCreate(android.os.Bundle p22)\n    {\n        try {\n            androidx.fragment.app.FragmentTransaction v0_12 = this.getWindow();\n            android.os.Bundle v2_22 = v0_12.getAttributes();\n        } catch (androidx.fragment.app.FragmentTransaction v0) {\n            long v7 = new java.util.Date().getTime();\n            String v3_6 = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this);\n            boolean v10 = v3_6.getBoolean(\"accept_unsupported\", 0);\n            long v11 = v3_6.getLong(\"accept_space\", 0);\n            long v13 = eu.faircode.email.Helper.getAvailableStorageSpace();\n            if ((v13 >= 100000000) || (v11 >= v7)) {\n                if ((v10) || ((eu.faircode.email.Helper.isSupportedDevice()) || (!eu.faircode.email.Helper.isPlayStoreInstall()))) {\n                    android.os.Bundle v2_25;\n                    android.content.Intent v9_3 = this.getIntent();\n                    if (v9_3 != null) {\n                        v2_25 = v9_3.getData();\n                    } else {\n                        v2_25 = 0;\n                    }\n                    eu.faircode.email.ActivityMain$3 v15_1 = v2_25;\n                    if (v15_1 != null) {\n                        if ((!\"message\".equals(v15_1.getScheme())) || ((!\"email.faircode.eu\".equals(v15_1.getHost())) && (!\"eu.faircode.email.debug\".equals(v15_1.getHost())))) {\n                            if ((!\"https\".equals(v15_1.getScheme())) || (!\"link.fairemail.net\".equals(v15_1.getHost()))) {\n                                boolean v17 = v3_6.getBoolean(\"eula\", 0);\n                                androidx.fragment.app.FragmentTransaction v5_21 = v3_6.getBoolean(\"sync_on_launch\", 0);\n                                v3_6.registerOnSharedPreferenceChangeListener(this);\n                                if (!v17) {\n                                    String v3_9 = v3_6.edit();\n                                    String v4_1 = this.getResources().getConfiguration();\n                                    if (!v4_1.isLayoutSizeAtLeast(3)) {\n                                        v3_9.putBoolean(\"compact\", 1);\n                                    }\n                                    eu.faircode.email.FragmentEula v6_0;\n                                    if (v4_1.isLayoutSizeAtLeast(2)) {\n                                        v6_0 = 0;\n                                    } else {\n                                        v6_0 = 0;\n                                        v3_9.putBoolean(\"landscape\", 0);\n                                        v3_9.putBoolean(\"nav_last_sync\", 0);\n                                    }\n                                    v3_9.putBoolean(\"landscape3\", v6_0);\n                                    if (eu.faircode.email.Helper.isAccessibilityEnabled(this)) {\n                                        v3_9.putBoolean(\"send_chips\", v6_0);\n                                    }\n                                    v3_9.apply();\n                                    if (!eu.faircode.email.Helper.isNight(this)) {\n                                        this.setTheme(eu.faircode.email.R$style.AppThemeBlueOrangeLight);\n                                    } else {\n                                        this.setTheme(eu.faircode.email.R$style.AppThemeBlueOrangeDark);\n                                    }\n                                    super.onCreate(p22);\n                                    this.setContentView(eu.faircode.email.R$layout.activity_main);\n                                    this.getSupportActionBar().setDisplayHomeAsUpEnabled(1);\n                                    this.getSupportFragmentManager().addOnBackStackChangedListener(this);\n                                    androidx.fragment.app.FragmentTransaction v0_2 = this.getSupportFragmentManager().beginTransaction();\n                                    v0_2.replace(eu.faircode.email.R$id.content_frame, new eu.faircode.email.FragmentEula()).addToBackStack(\"eula\");\n                                    v0_2.commit();\n                                } else {\n                                    try {\n                                        super.onCreate(p22);\n                                        eu.faircode.email.ActivityMain$5 v18 = new java.util.Date().getTime();\n                                        eu.faircode.email.Log.i(\"Main boot\");\n                                        String v4_2 = v5_21;\n                                        androidx.fragment.app.FragmentTransaction v5_17 = v18;\n                                        androidx.fragment.app.FragmentTransaction v0_8 = new eu.faircode.email.ActivityMain$6(this, new eu.faircode.email.ActivityMain$5(this), v3_6, v4_2, v5_17).setExecutor(eu.faircode.email.ActivityMain.executor);\n                                    } catch (androidx.fragment.app.FragmentTransaction v0_9) {\n                                        String v20 = v5_17;\n                                        eu.faircode.email.Log.e(v0_9);\n                                        this.finish();\n                                        this.startActivity(this.getIntent());\n                                        return;\n                                    }\n                                    if (!eu.faircode.email.Helper.shouldAuthenticate(this, 0)) {\n                                        v20 = v4_2;\n                                        v0_8.execute(this, new android.os.Bundle(), \"main:accounts\");\n                                    } else {\n                                        this.getMainHandler().post(new eu.faircode.email.ActivityMain$7(this, \"authenticate\", v0_8));\n                                    }\n                                }\n                                return;\n                            }\n                        }\n                        super.onCreate(p22);\n                        androidx.fragment.app.FragmentTransaction v0_14 = new android.os.Bundle();\n                        v0_14.putParcelable(\"data\", v15_1);\n                        new eu.faircode.email.ActivityMain$4(this).setExecutor(eu.faircode.email.ActivityMain.executor).execute(this, v0_14, \"message:linked\");\n                        return;\n                    }\n                } else {\n                    this.setTheme(eu.faircode.email.R$style.AppThemeBlueOrangeLight);\n                    super.onCreate(p22);\n                    this.setContentView(eu.faircode.email.R$layout.activity_unsupported);\n                    ((android.widget.Button) this.findViewById(eu.faircode.email.R$id.btnContinue)).setOnClickListener(new eu.faircode.email.ActivityMain$3(this, v3_6));\n                    return;\n                }\n            } else {\n                this.setTheme(eu.faircode.email.R$style.AppThemeBlueOrangeLight);\n                super.onCreate(p22);\n                this.setContentView(eu.faircode.email.R$layout.activity_space);\n                android.os.Bundle v2_19 = ((android.widget.TextView) this.findViewById(eu.faircode.email.R$id.tvRemaining));\n                android.content.Intent v9_0 = new Object[1];\n                v9_0[0] = eu.faircode.email.Helper.humanReadableByteCount(v13);\n                v2_19.setText(this.getString(eu.faircode.email.R$string.app_cake_remaining, v9_0));\n                eu.faircode.email.FragmentEula v6_7 = ((android.widget.TextView) this.findViewById(eu.faircode.email.R$id.tvRequired));\n                androidx.fragment.app.FragmentTransaction v0_21 = new Object[1];\n                v0_21[0] = eu.faircode.email.Helper.humanReadableByteCount(100000000, 1);\n                v6_7.setText(this.getString(eu.faircode.email.R$string.app_cake_required, v0_21));\n                ((android.widget.Button) this.findViewById(eu.faircode.email.R$id.btnFix)).setOnClickListener(new eu.faircode.email.ActivityMain$1(this));\n                ((android.widget.Button) this.findViewById(eu.faircode.email.R$id.btnContinue)).setOnClickListener(new eu.faircode.email.ActivityMain$2(this, v3_6, v7));\n                return;\n            }\n        }\n        if (android.os.Build$VERSION.SDK_INT >= 26) {\n            v2_22.type = 2038;\n        }\n        v2_22.flags = 24;\n        v2_22.alpha = 1065353216;\n        v0_12.setAttributes(v2_22);\n        v0_12.setWindowAnimations(eu.faircode.email.R$style.GhostAnimationStyle);\n    }\n"
+        }
+      ],
+      "duration": 31.18
+    },
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 40.75
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 41.04
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 41.46
+    }
+  }
+}

@@ -1,0 +1,876 @@
+{
+  "apk_path": "40apps/ReadYou_GhostARIS.apk",
+  "apk_name": "ReadYou_GhostARIS.apk",
+  "total_duration": 180.09,
+  "detectors": {
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 11.6
+    },
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class_name": "Lme/ash/reader/infrastructure/android/MainActivity;",
+          "method_name": "onCreate",
+          "flags": {
+            "has_not_touchable": true,
+            "has_not_focusable": true,
+            "found_flags": [
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE"
+            ]
+          },
+          "alpha": {
+            "has_alpha_1": true
+          },
+          "animation": {
+            "has_long_animation": false,
+            "resource_names": [],
+            "durations": []
+          },
+          "slice_id": 0,
+          "confidence": "HIGH"
+        }
+      ],
+      "code_slices": [
+        {
+          "method_signature": "Lme/ash/reader/infrastructure/android/MainActivity;.onCreate(Landroid/os/Bundle;)V",
+          "instructions": [
+            {
+              "index": 0,
+              "instruction": "invoke-super",
+              "output": "v8, v9, Lme/ash/reader/infrastructure/android/Hilt_MainActivity;->onCreate(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 1,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 2,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lme/ash/reader/infrastructure/android/MainActivity;->getWindow()Landroid/view/Window;",
+              "relevant": true
+            },
+            {
+              "index": 3,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 4,
+              "instruction": "invoke-virtual",
+              "output": "v0, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;",
+              "relevant": true
+            },
+            {
+              "index": 5,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 6,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 7,
+              "instruction": "const/16",
+              "output": "v2, 2038",
+              "relevant": false
+            },
+            {
+              "index": 8,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->type I",
+              "relevant": false
+            },
+            {
+              "index": 9,
+              "instruction": "const/16",
+              "output": "v2, 24",
+              "relevant": false
+            },
+            {
+              "index": 10,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->flags I",
+              "relevant": false
+            },
+            {
+              "index": 11,
+              "instruction": "const/high16",
+              "output": "v2, 1065353216",
+              "relevant": false
+            },
+            {
+              "index": 12,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->alpha F",
+              "relevant": false
+            },
+            {
+              "index": 13,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V",
+              "relevant": true
+            },
+            {
+              "index": 14,
+              "instruction": "sget",
+              "output": "v2, Lme/ash/reader/R$style;->GhostAnimationStyle I",
+              "relevant": false
+            },
+            {
+              "index": 15,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, Landroid/view/Window;->setWindowAnimations(I)V",
+              "relevant": true
+            },
+            {
+              "index": 16,
+              "instruction": "goto",
+              "output": "+2h",
+              "relevant": false
+            },
+            {
+              "index": 17,
+              "instruction": "move-exception",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 18,
+              "instruction": "new-instance",
+              "output": "v0, Landroidx/profileinstaller/ProfileInstallerInitializer;",
+              "relevant": false
+            },
+            {
+              "index": 19,
+              "instruction": "invoke-direct",
+              "output": "v0, Landroidx/profileinstaller/ProfileInstallerInitializer;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 20,
+              "instruction": "move-object",
+              "output": "v1, v8",
+              "relevant": false
+            },
+            {
+              "index": 21,
+              "instruction": "check-cast",
+              "output": "v1, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 22,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, Landroidx/profileinstaller/ProfileInstallerInitializer;->create(Landroid/content/Context;)Landroidx/profileinstaller/ProfileInstallerInitializer$Result;",
+              "relevant": false
+            },
+            {
+              "index": 23,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 24,
+              "instruction": "new-instance",
+              "output": "v1, Ljava/lang/StringBuilder;",
+              "relevant": false
+            },
+            {
+              "index": 25,
+              "instruction": "invoke-direct",
+              "output": "v1, Ljava/lang/StringBuilder;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 26,
+              "instruction": "const-string",
+              "output": "v2, \"onCreate: \"",
+              "relevant": false
+            },
+            {
+              "index": 27,
+              "instruction": "invoke-virtual",
+              "output": "v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "relevant": false
+            },
+            {
+              "index": 28,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 29,
+              "instruction": "invoke-virtual",
+              "output": "v1, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+              "relevant": false
+            },
+            {
+              "index": 30,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 31,
+              "instruction": "invoke-virtual",
+              "output": "v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 32,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 33,
+              "instruction": "const-string",
+              "output": "v1, \"RLog\"",
+              "relevant": false
+            },
+            {
+              "index": 34,
+              "instruction": "invoke-static",
+              "output": "v1, v0, Landroid/util/Log;->i(Ljava/lang/String; Ljava/lang/String;)I",
+              "relevant": false
+            },
+            {
+              "index": 35,
+              "instruction": "move-object",
+              "output": "v0, v8",
+              "relevant": false
+            },
+            {
+              "index": 36,
+              "instruction": "check-cast",
+              "output": "v0, Landroidx/activity/ComponentActivity;",
+              "relevant": false
+            },
+            {
+              "index": 37,
+              "instruction": "const/4",
+              "output": "v2, 3",
+              "relevant": false
+            },
+            {
+              "index": 38,
+              "instruction": "const/4",
+              "output": "v3, 0",
+              "relevant": false
+            },
+            {
+              "index": 39,
+              "instruction": "invoke-static",
+              "output": "v0, v3, v3, v2, v3, Landroidx/activity/EdgeToEdge;->enable$default(Landroidx/activity/ComponentActivity; Landroidx/activity/SystemBarStyle; Landroidx/activity/SystemBarStyle; I Ljava/lang/Object;)V",
+              "relevant": false
+            },
+            {
+              "index": 40,
+              "instruction": "sget",
+              "output": "v0, Landroid/os/Build$VERSION;->SDK_INT I",
+              "relevant": false
+            },
+            {
+              "index": 41,
+              "instruction": "const/16",
+              "output": "v2, 33",
+              "relevant": false
+            },
+            {
+              "index": 42,
+              "instruction": "if-ge",
+              "output": "v0, v2, +015h",
+              "relevant": false
+            },
+            {
+              "index": 43,
+              "instruction": "sget-object",
+              "output": "v0, Lme/ash/reader/infrastructure/preference/LanguagesPreference;->Companion Lme/ash/reader/infrastructure/preference/LanguagesPreference$Companion;",
+              "relevant": false
+            },
+            {
+              "index": 44,
+              "instruction": "move-object",
+              "output": "v4, v8",
+              "relevant": false
+            },
+            {
+              "index": 45,
+              "instruction": "check-cast",
+              "output": "v4, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 46,
+              "instruction": "invoke-static",
+              "output": "v4, Lme/ash/reader/ui/ext/DataStoreExtKt;->getLanguages(Landroid/content/Context;)I",
+              "relevant": false
+            },
+            {
+              "index": 47,
+              "instruction": "move-result",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 48,
+              "instruction": "invoke-virtual",
+              "output": "v0, v4, Lme/ash/reader/infrastructure/preference/LanguagesPreference$Companion;->fromValue(I)Lme/ash/reader/infrastructure/preference/LanguagesPreference;",
+              "relevant": false
+            },
+            {
+              "index": 49,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 50,
+              "instruction": "const/4",
+              "output": "v4, 0",
+              "relevant": false
+            },
+            {
+              "index": 51,
+              "instruction": "sget-object",
+              "output": "v5, Lme/ash/reader/infrastructure/preference/LanguagesPreference;->Companion Lme/ash/reader/infrastructure/preference/LanguagesPreference$Companion;",
+              "relevant": false
+            },
+            {
+              "index": 52,
+              "instruction": "invoke-virtual",
+              "output": "v5, v0, Lme/ash/reader/infrastructure/preference/LanguagesPreference$Companion;->setLocale(Lme/ash/reader/infrastructure/preference/LanguagesPreference;)V",
+              "relevant": false
+            },
+            {
+              "index": 53,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 54,
+              "instruction": "const/4",
+              "output": "v0, 1",
+              "relevant": false
+            },
+            {
+              "index": 55,
+              "instruction": "const-class",
+              "output": "v4, Landroid/database/CursorWindow;",
+              "relevant": false
+            },
+            {
+              "index": 56,
+              "instruction": "const-string",
+              "output": "v5, \"sCursorWindowSize\"",
+              "relevant": false
+            },
+            {
+              "index": 57,
+              "instruction": "invoke-virtual",
+              "output": "v4, v5, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;",
+              "relevant": false
+            },
+            {
+              "index": 58,
+              "instruction": "move-result-object",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 59,
+              "instruction": "const-string",
+              "output": "v5, \"getDeclaredField(...)\"",
+              "relevant": false
+            },
+            {
+              "index": 60,
+              "instruction": "invoke-static",
+              "output": "v4, v5, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 61,
+              "instruction": "invoke-virtual",
+              "output": "v4, v0, Ljava/lang/reflect/Field;->setAccessible(Z)V",
+              "relevant": false
+            },
+            {
+              "index": 62,
+              "instruction": "const/high16",
+              "output": "v5, 104857600",
+              "relevant": false
+            },
+            {
+              "index": 63,
+              "instruction": "invoke-static",
+              "output": "v5, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;",
+              "relevant": false
+            },
+            {
+              "index": 64,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 65,
+              "instruction": "invoke-virtual",
+              "output": "v4, v3, v5, Ljava/lang/reflect/Field;->set(Ljava/lang/Object; Ljava/lang/Object;)V",
+              "relevant": false
+            },
+            {
+              "index": 66,
+              "instruction": "goto",
+              "output": "+1dh",
+              "relevant": false
+            },
+            {
+              "index": 67,
+              "instruction": "move-exception",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 68,
+              "instruction": "invoke-virtual",
+              "output": "v4, Ljava/lang/Exception;->printStackTrace()V",
+              "relevant": false
+            },
+            {
+              "index": 69,
+              "instruction": "sget-object",
+              "output": "v5, Lkotlin/Unit;->INSTANCE Lkotlin/Unit;",
+              "relevant": false
+            },
+            {
+              "index": 70,
+              "instruction": "new-instance",
+              "output": "v6, Ljava/lang/StringBuilder;",
+              "relevant": false
+            },
+            {
+              "index": 71,
+              "instruction": "invoke-direct",
+              "output": "v6, Ljava/lang/StringBuilder;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 72,
+              "instruction": "const-string",
+              "output": "v7, \"Unable to increase cursor window size: \"",
+              "relevant": false
+            },
+            {
+              "index": 73,
+              "instruction": "invoke-virtual",
+              "output": "v6, v7, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "relevant": false
+            },
+            {
+              "index": 74,
+              "instruction": "move-result-object",
+              "output": "v6",
+              "relevant": false
+            },
+            {
+              "index": 75,
+              "instruction": "invoke-virtual",
+              "output": "v6, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+              "relevant": false
+            },
+            {
+              "index": 76,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 77,
+              "instruction": "invoke-virtual",
+              "output": "v5, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 78,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 79,
+              "instruction": "invoke-static",
+              "output": "v1, v5, Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+              "relevant": false
+            },
+            {
+              "index": 80,
+              "instruction": "new-instance",
+              "output": "v1, Landroidx/activity/result/contract/ActivityResultContracts$RequestPermission;",
+              "relevant": false
+            },
+            {
+              "index": 81,
+              "instruction": "invoke-direct",
+              "output": "v1, Landroidx/activity/result/contract/ActivityResultContracts$RequestPermission;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 82,
+              "instruction": "check-cast",
+              "output": "v1, Landroidx/activity/result/contract/ActivityResultContract;",
+              "relevant": false
+            },
+            {
+              "index": 83,
+              "instruction": "new-instance",
+              "output": "v4, Lme/ash/reader/infrastructure/android/MainActivity$$ExternalSyntheticLambda2;",
+              "relevant": false
+            },
+            {
+              "index": 84,
+              "instruction": "invoke-direct",
+              "output": "v4, Lme/ash/reader/infrastructure/android/MainActivity$$ExternalSyntheticLambda2;-><init>()V",
+              "relevant": false
+            },
+            {
+              "index": 85,
+              "instruction": "invoke-virtual",
+              "output": "v8, v1, v4, Lme/ash/reader/infrastructure/android/MainActivity;->registerForActivityResult(Landroidx/activity/result/contract/ActivityResultContract; Landroidx/activity/result/ActivityResultCallback;)Landroidx/activity/result/ActivityResultLauncher;",
+              "relevant": false
+            },
+            {
+              "index": 86,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 87,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 88,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 89,
+              "instruction": "sget",
+              "output": "v4, Landroid/os/Build$VERSION;->SDK_INT I",
+              "relevant": false
+            },
+            {
+              "index": 90,
+              "instruction": "if-lt",
+              "output": "v4, v2, +014h",
+              "relevant": false
+            },
+            {
+              "index": 91,
+              "instruction": "move-object",
+              "output": "v2, v8",
+              "relevant": false
+            },
+            {
+              "index": 92,
+              "instruction": "check-cast",
+              "output": "v2, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 93,
+              "instruction": "invoke-static",
+              "output": "v2, Landroidx/core/app/NotificationManagerCompat;->from(Landroid/content/Context;)Landroidx/core/app/NotificationManagerCompat;",
+              "relevant": false
+            },
+            {
+              "index": 94,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 95,
+              "instruction": "invoke-virtual",
+              "output": "v2, Landroidx/core/app/NotificationManagerCompat;->areNotificationsEnabled()Z",
+              "relevant": false
+            },
+            {
+              "index": 96,
+              "instruction": "move-result",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 97,
+              "instruction": "if-nez",
+              "output": "v2, +007h",
+              "relevant": false
+            },
+            {
+              "index": 98,
+              "instruction": "const-string",
+              "output": "v2, \"android.permission.POST_NOTIFICATIONS\"",
+              "relevant": false
+            },
+            {
+              "index": 99,
+              "instruction": "invoke-virtual",
+              "output": "v1, v2, Landroidx/activity/result/ActivityResultLauncher;->launch(Ljava/lang/Object;)V",
+              "relevant": false
+            },
+            {
+              "index": 100,
+              "instruction": "move-object",
+              "output": "v2, v8",
+              "relevant": false
+            },
+            {
+              "index": 101,
+              "instruction": "check-cast",
+              "output": "v2, Landroidx/activity/ComponentActivity;",
+              "relevant": false
+            },
+            {
+              "index": 102,
+              "instruction": "new-instance",
+              "output": "v4, Lme/ash/reader/infrastructure/android/MainActivity$$ExternalSyntheticLambda3;",
+              "relevant": false
+            },
+            {
+              "index": 103,
+              "instruction": "invoke-direct",
+              "output": "v4, v8, Lme/ash/reader/infrastructure/android/MainActivity$$ExternalSyntheticLambda3;-><init>(Lme/ash/reader/infrastructure/android/MainActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 104,
+              "instruction": "const",
+              "output": "v5, -899672415",
+              "relevant": false
+            },
+            {
+              "index": 105,
+              "instruction": "invoke-static",
+              "output": "v5, v0, v4, Landroidx/compose/runtime/internal/ComposableLambdaKt;->composableLambdaInstance(I Z Ljava/lang/Object;)Landroidx/compose/runtime/internal/ComposableLambda;",
+              "relevant": false
+            },
+            {
+              "index": 106,
+              "instruction": "move-result-object",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 107,
+              "instruction": "check-cast",
+              "output": "v4, Lkotlin/jvm/functions/Function2;",
+              "relevant": false
+            },
+            {
+              "index": 108,
+              "instruction": "invoke-static",
+              "output": "v2, v3, v4, v0, v3, Landroidx/activity/compose/ComponentActivityKt;->setContent$default(Landroidx/activity/ComponentActivity; Landroidx/compose/runtime/CompositionContext; Lkotlin/jvm/functions/Function2; I Ljava/lang/Object;)V",
+              "relevant": false
+            },
+            {
+              "index": 109,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            }
+          ],
+          "dependencies": [
+            {
+              "from_class": "Lme/ash/reader/infrastructure/android/MainActivity$$ExternalSyntheticLambda3;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lme/ash/reader/ui/ext/DataStoreExtKt;",
+              "from_method": "getLanguages"
+            },
+            {
+              "from_class": "Ljava/lang/StringBuilder;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Ljava/lang/StringBuilder;",
+              "from_method": "append"
+            },
+            {
+              "from_class": "Ljava/lang/StringBuilder;",
+              "from_method": "toString"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setAttributes"
+            },
+            {
+              "from_class": "Ljava/lang/StringBuilder;",
+              "from_method": "append"
+            },
+            {
+              "from_class": "Landroidx/activity/EdgeToEdge;",
+              "from_method": "enable$default"
+            },
+            {
+              "from_class": "Lkotlin/jvm/internal/Intrinsics;",
+              "from_method": "checkNotNullExpressionValue"
+            },
+            {
+              "from_class": "Ljava/lang/Class;",
+              "from_method": "getDeclaredField"
+            },
+            {
+              "from_class": "Ljava/lang/Exception;",
+              "from_method": "printStackTrace"
+            },
+            {
+              "from_class": "Lme/ash/reader/infrastructure/android/MainActivity;",
+              "from_method": "registerForActivityResult"
+            },
+            {
+              "from_class": "Landroidx/core/app/NotificationManagerCompat;",
+              "from_method": "from"
+            },
+            {
+              "from_class": "Lme/ash/reader/infrastructure/preference/LanguagesPreference$Companion;",
+              "from_method": "fromValue"
+            },
+            {
+              "from_class": "Ljava/lang/reflect/Field;",
+              "from_method": "set"
+            },
+            {
+              "from_class": "Lme/ash/reader/infrastructure/android/Hilt_MainActivity;",
+              "from_method": "onCreate"
+            },
+            {
+              "from_class": "Landroidx/activity/result/ActivityResultLauncher;",
+              "from_method": "launch"
+            },
+            {
+              "from_class": "Ljava/lang/Integer;",
+              "from_method": "valueOf"
+            },
+            {
+              "from_class": "Landroidx/profileinstaller/ProfileInstallerInitializer;",
+              "from_method": "create"
+            },
+            {
+              "from_class": "Lme/ash/reader/infrastructure/android/MainActivity;",
+              "from_method": "getWindow"
+            },
+            {
+              "from_class": "Lme/ash/reader/infrastructure/android/MainActivity$$ExternalSyntheticLambda2;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Ljava/lang/reflect/Field;",
+              "from_method": "setAccessible"
+            },
+            {
+              "from_class": "Landroidx/core/app/NotificationManagerCompat;",
+              "from_method": "areNotificationsEnabled"
+            },
+            {
+              "from_class": "Ljava/lang/StringBuilder;",
+              "from_method": "append"
+            },
+            {
+              "from_class": "Landroidx/compose/runtime/internal/ComposableLambdaKt;",
+              "from_method": "composableLambdaInstance"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "getAttributes"
+            },
+            {
+              "from_class": "Landroid/util/Log;",
+              "from_method": "i"
+            },
+            {
+              "from_class": "Lme/ash/reader/infrastructure/preference/LanguagesPreference$Companion;",
+              "from_method": "setLocale"
+            },
+            {
+              "from_class": "Landroidx/activity/compose/ComponentActivityKt;",
+              "from_method": "setContent$default"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setWindowAnimations"
+            },
+            {
+              "from_class": "Landroidx/profileinstaller/ProfileInstallerInitializer;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Ljava/lang/StringBuilder;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Ljava/lang/StringBuilder;",
+              "from_method": "append"
+            },
+            {
+              "from_class": "Landroidx/activity/result/contract/ActivityResultContracts$RequestPermission;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Ljava/lang/StringBuilder;",
+              "from_method": "toString"
+            },
+            {
+              "from_class": "Landroid/util/Log;",
+              "from_method": "e"
+            }
+          ],
+          "source_code": "\n    protected void onCreate(android.os.Bundle p9)\n    {\n        super.onCreate(p9);\n        try {\n            int v0_4 = this.getWindow();\n            androidx.activity.result.ActivityResultLauncher v1_6 = v0_4.getAttributes();\n            v1_6.type = 2038;\n            v1_6.flags = 24;\n            v1_6.alpha = 1065353216;\n            v0_4.setAttributes(v1_6);\n            v0_4.setWindowAnimations(me.ash.reader.R$style.GhostAnimationStyle);\n        } catch (int v0) {\n        }\n        android.util.Log.i(\"RLog\", new StringBuilder().append(\"onCreate: \").append(new androidx.profileinstaller.ProfileInstallerInitializer().create(((android.content.Context) this))).toString());\n        androidx.activity.EdgeToEdge.enable$default(((androidx.activity.ComponentActivity) this), 0, 0, 3, 0);\n        if (android.os.Build$VERSION.SDK_INT < 33) {\n            me.ash.reader.infrastructure.preference.LanguagesPreference.Companion.setLocale(me.ash.reader.infrastructure.preference.LanguagesPreference.Companion.fromValue(me.ash.reader.ui.ext.DataStoreExtKt.getLanguages(((android.content.Context) this))));\n        }\n        try {\n            kotlin.jvm.functions.Function2 v4_8 = android.database.CursorWindow.getDeclaredField(\"sCursorWindowSize\");\n            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v4_8, \"getDeclaredField(...)\");\n            v4_8.setAccessible(1);\n            v4_8.set(0, Integer.valueOf(104857600));\n        } catch (kotlin.jvm.functions.Function2 v4_9) {\n            v4_9.printStackTrace();\n            android.util.Log.e(\"RLog\", new StringBuilder().append(\"Unable to increase cursor window size: \").append(kotlin.Unit.INSTANCE).toString());\n        }\n        androidx.activity.result.ActivityResultLauncher v1_10 = this.registerForActivityResult(((androidx.activity.result.contract.ActivityResultContract) new androidx.activity.result.contract.ActivityResultContracts$RequestPermission()), new me.ash.reader.infrastructure.android.MainActivity$$ExternalSyntheticLambda2());\n        if ((android.os.Build$VERSION.SDK_INT >= 33) && (!androidx.core.app.NotificationManagerCompat.from(((android.content.Context) this)).areNotificationsEnabled())) {\n            v1_10.launch(\"android.permission.POST_NOTIFICATIONS\");\n        }\n        androidx.activity.compose.ComponentActivityKt.setContent$default(((androidx.activity.ComponentActivity) this), 0, ((kotlin.jvm.functions.Function2) androidx.compose.runtime.internal.ComposableLambdaKt.composableLambdaInstance(-899672415, 1, new me.ash.reader.infrastructure.android.MainActivity$$ExternalSyntheticLambda3(this))), 1, 0);\n        return;\n    }\n"
+        }
+      ],
+      "duration": 25.83
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 39.68
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 46.37
+    }
+  }
+}

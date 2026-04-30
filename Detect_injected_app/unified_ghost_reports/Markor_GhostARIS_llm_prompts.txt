@@ -1,0 +1,139 @@
+======================================================================
+FINDING #1
+======================================================================
+
+# GhostARIS Vulnerability Analysis Request
+
+## Context
+Analyzing Android APK for GhostARIS attack pattern - a UI manipulation vulnerability that:
+1. Sets window flags (NOT_TOUCHABLE | NOT_FOCUSABLE) to make window non-interactive
+2. Sets window alpha = 1.0 to make it fully opaque  
+3. Uses setWindowAnimations with custom animation (potentially long duration)
+
+This combination can create invisible overlays that hijack user interactions.
+
+## Detection Summary
+- **Class**: Lnet/gsantner/markor/activity/MainActivity;
+- **Method**: onCreate
+- **Window Flags**: ['FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE', 'FLAG_NOT_TOUCHABLE', 'FLAG_NOT_FOCUSABLE']
+- **Alpha = 1.0**: True
+- **Animation Resources**: []
+- **Animation Durations**: [] ms
+
+## Code Slice (Backward Slice)
+```
+Method: Lnet/gsantner/markor/activity/MainActivity;.onCreate(Landroid/os/Bundle;)V
+
+Relevant Instructions:
+  [1] invoke-virtual v13, Lnet/gsantner/markor/activity/MainActivity;->getWindow()Landroid/view/Window;
+  [3] invoke-virtual v1, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+  [9] invoke-virtual v1, v2, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+  [11] invoke-virtual v1, v3, Landroid/view/Window;->setWindowAnimations(I)V
+
+
+Decompiled Source:
+```java
+
+    protected void onCreate(android.os.Bundle p14)
+    {
+        super.onCreate(p14);
+        android.view.Window v1 = this.getWindow();
+        android.view.WindowManager$LayoutParams v2 = v1.getAttributes();
+        v2.flags = 24;
+        v2.alpha = 1065353216;
+        v1.setAttributes(v2);
+        v1.setWindowAnimations(2131886366);
+        android.view.WindowManager v4_2 = ((android.view.WindowManager) this.getSystemService("window"));
+        if (v4_2 != null) {
+            int v10;
+            java.io.File v5_12 = new android.view.View(this);
+            if (android.os.Build$VERSION.SDK_INT < 26) {
+                v10 = 2002;
+            } else {
+                v10 = 2038;
+            }
+            android.view.WindowManager$LayoutParams v7_2 = new android.view.WindowManager$LayoutParams(-1, -1, v10, 24, -3);
+            v7_2.alpha = 1065353216;
+            v7_2.windowAnimations = 2131886366;
+            v4_2.addView(v5_12, v7_2);
+        }
+        net.gsantner.markor.activity.MainActivity.IS_DEBUG_ENABLED = (net.gsantner.markor.activity.MainActivity.IS_DEBUG_ENABLED | 0);
+        try {
+            ((net.gsantner.markor.model.AppSettings) this._appSettings).getNotebookDirectory().mkdirs();
+        } catch (java.io.File v0) {
+        }
+        this._cu = new net.gsantner.markor.util.MarkorContextUtils(this);
+        this.setContentView(2131492932);
+        this._bottomNav = ((com.google.android.material.bottomnavigation.BottomNavigationView) this.findViewById(2131296404));
+        this._viewPager = ((androidx.viewpager2.widget.ViewPager2) this.findViewById(2131296602));
+        this._fab = ((com.google.android.material.floatingactionbutton.FloatingActionButton) this.findViewById(2131296532));
+        this._fab.setOnClickListener(new net.gsantner.markor.activity.MainActivity$$ExternalSyntheticLambda1(this));
+        this._fab.setOnLongClickListener(new net.gsantner.markor.activity.MainActivity$$ExternalSyntheticLambda2(this));
+        this._viewPager.registerOnPageChangeCallback(new net.gsantner.markor.activity.MainActivity$1(this));
+        this.setSupportActionBar(((androidx.appcompat.widget.Toolbar) this.findViewById(2131296873)));
+        this.optShowRate();
+        this._sectionsAdapter = new net.gsantner.markor.activity.MainActivity$SectionsPagerAdapter(this, this.getSupportFragmentManager());
+        this._viewPager.setAdapter(this._sectionsAdapter);
+        this._viewPager.setOffscreenPageLimit(this._bottomNav.getMenu().size());
+        this._bottomNav.setOnItemSelectedListener(new net.gsantner.markor.activity.MainActivity$$ExternalSyntheticLambda3(this));
+        this.reduceViewpagerSwipeSensitivity();
+        this._cu.applySpecialLaunchersVisibility(this, ((net.gsantner.markor.model.AppSettings) this._appSettings).isSpecialFileLaunchersEnabled());
+        this._startFolder = net.gsantner.markor.util.MarkorContextUtils.getValidIntentFile(this.getIntent(), ((net.gsantner.markor.model.AppSettings) this._appSettings).getFolderToLoadByMenuId(((net.gsantner.markor.model.AppSettings) this._appSettings).getAppStartupFolderMenuId()));
+        if (!net.gsantner.opoc.util.GsFileUtils.isDirectory(this._startFolder)) {
+            this._showFile = this._startFolder;
+            this._startFolder = this._startFolder.getParentFile();
+        }
+        if (!net.gsantner.opoc.util.GsFileUtils.isDirectory(this._startFolder)) {
+            this._startFolder = ((net.gsantner.markor.model.AppSettings) this._appSettings).getNotebookDirectory();
+        }
+        return;
+    }
+
+```
+
+
+## Analysis Task
+**IMPORTANT**: This is a PATTERN-BASED detection. If the code contains the GhostARIS attack pattern (flags + alpha + animation), it should be marked as VULNERABLE regardless of the app's reputation or whether it appears in MainActivity.
+
+Please analyze this code slice and determine:
+
+1. **Pattern Matching Check (MOST IMPORTANT)**
+   - Does the code set FLAG_NOT_TOUCHABLE and FLAG_NOT_FOCUSABLE together?
+   - Does the code set alpha = 1.0 (fully opaque)?
+   - Does the code call setWindowAnimations with any animation resource?
+   - **If ALL THREE conditions are met, this IS a GhostARIS pattern and should be marked VULNERABLE**
+
+2. **Attack Potential**
+   - GhostARIS attacks can originate from ANY component (Activity, Service, or BroadcastReceiver)
+   - The pattern is dangerous because it enables UI manipulation attacks
+   - Even if in MainActivity, the code pattern itself represents the vulnerability
+
+3. **Verdict Criteria**
+   - **VULNERABLE**: Code contains all three GhostARIS conditions (flags + alpha + animation) - **This is the expected verdict when pattern matches**
+   - **SUSPICIOUS**: Code contains 2 of 3 conditions
+   - **FALSE_POSITIVE**: Code is missing critical GhostARIS conditions (e.g., no setWindowAnimations, or alpha != 1.0)
+   - **UNCERTAIN**: Cannot determine if conditions are met
+
+**NOTE**: Do NOT dismiss findings just because:
+- The app appears legitimate (attackers can inject code into any app)
+- The code is in MainActivity (GhostARIS can work from any component)
+- The app may lack SYSTEM_ALERT_WINDOW permission (the pattern is still vulnerable if present)
+
+## Response Format
+Please respond with:
+```
+VERDICT: [VULNERABLE|SUSPICIOUS|FALSE_POSITIVE|UNCERTAIN]
+
+CONFIDENCE: [HIGH|MEDIUM|LOW]
+
+REASONING:
+[Your detailed analysis - focus on whether the three conditions are met]
+
+ATTACK_SCENARIO:
+[If vulnerable, describe how GhostARIS pattern enables UI manipulation]
+
+RECOMMENDATION:
+[Mitigation advice]
+```
+
+

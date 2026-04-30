@@ -1,0 +1,35 @@
+{
+  "GhostWindow": {
+    "detector_name": "GhostWindow",
+    "status": "success",
+    "findings": [
+      {
+        "finding_index": 1,
+        "class_name": "Lorg/proninyaroslav/libretorrent/MainActivity;",
+        "method_name": "onCreate",
+        "original_detection": {
+          "class": "Lorg/proninyaroslav/libretorrent/MainActivity;",
+          "method": "onCreate",
+          "confidence": "LOW",
+          "reason": "setTitle + required flags (8|16|32) detected, size needs LLM verification",
+          "pattern_info": {
+            "has_getWindow": true,
+            "has_getAttributes": true,
+            "has_setTitle": true,
+            "has_flags_setting": true,
+            "found_flags": [
+              32,
+              8,
+              16
+            ],
+            "string_construction_count": 5,
+            "estimated_string_size": 0
+          }
+        },
+        "llm_analysis": "## 分析结果\n\n1. **漏洞存在性**: **YES**\n2. **置信度**: **HIGH**\n3. **字符串大小估算**: **约 390KB - 400KB**\n4. **Flags 验证**: **FLAG_NOT_FOCUSABLE (8) | FLAG_NOT_TOUCHABLE (16) | FLAG_NOT_TOUCH_MODAL (32) = 56**\n5. **详细分析**:\n\n### 漏洞触发条件验证\n\n#### 条件 1: Window 调用链完整\n代码中明确存在以下调用序列：\n- `invoke-virtual v10, getWindow()` (地址 0037)\n- `invoke-virtual v5, getAttributes()` (地址 0041)\n- `invoke-virtual v6, v7, setTitle()` (地址 0047)\n\n这完全符合 GhostWindow 漏洞的第一步要求。\n\n#### 条件 2: 大字符串构造（254KB-508KB）\n通过分析字符串构造逻辑：\n1. **第一层循环**（地址 0013-0022）：\n   - 循环次数：`const/16 v5, 100` (100次)\n   - 每次追加字符串：`const-string v5, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"` (50个字符'a')\n   - 第一层总大小：100 × 50 = 5,000 字符\n\n2. **第二层循环**（地址 0027-0036）：\n   - 循环次数：`const/16 v6, 78` (78次)\n   - 每次追加：第一层构建的整个 StringBuilder 内容（5,000字符）\n   - 第二层总大小：78 × 5,000 = 390,000 字符\n\n**大小计算**：\n- 每个字符 'a' 在 UTF-8 中占 1 字节\n- 最终字符串大小：390,000 字节 ≈ 390KB\n- **这在漏洞要求的 254KB-508KB 范围内**\n\n#### 条件 3: Window Flags 设置\n- 地址 0048: `const/16 v7, 56` 将常量 56 加载到 v7\n- 地址 0049: `iput v7, v6, flags I` 将 56 设置为 Window flags\n\n**Flags 分解**：\n- 56 = 8 + 16 + 32\n- 8 = FLAG_NOT_FOCUSABLE\n- 16 = FLAG_NOT_TOUCHABLE  \n- 32 = FLAG_NOT_TOUCH_MODAL\n\n这完全符合 GhostWindow 漏洞所需的 flags 组合。\n\n### 关键发现\n1. **字符串构造是确定性的**：通过两层循环明确构建大字符串，没有外部依赖\n2. **大小在漏洞范围内**：390KB 在 254KB-508KB 的触发范围内\n3. **Flags 设置正确**：56 正好是三个必需 flags 的按位或\n4. **调用顺序正确**：先设置 title，再设置 flags，最后调用 setAttributes()\n\n### 排除不确定性因素\n- 相关方法（深度 #1）中的字符串构造与本漏洞无关，是 FragmentManager 的日志功能\n- 主方法中的 try-catch 块（地址 0056-0061）不影响漏洞执行路径\n- 字符串构造在 setTitle() 之前完成，确保参数已准备好\n\n### 结论\n这段代码**明确存在 GhostWindow 漏洞**。它通过两层循环构造了一个约 390KB 的大字符串，将其设置为 Window title，并设置了正确的 Window flags（NOT_FOCUSABLE | NOT_TOUCHABLE | NOT_TOUCH_MODAL），完全符合漏洞触发条件。置信度为 HIGH，因为所有条件都通过静态分析明确验证。",
+        "llm_verdict": "YES",
+        "llm_confidence": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "finding_index": 1,
+    "original_detection": {
+      "class": "Lde/danoeh/antennapod/activity/MainActivity;",
+      "method": "onCreate",
+      "confidence": "LOW",
+      "reason": "setTitle + required flags (8|16|32) detected, size needs LLM verification",
+      "pattern_info": {
+        "has_getWindow": true,
+        "has_getAttributes": true,
+        "has_setTitle": true,
+        "has_flags_setting": true,
+        "found_flags": [
+          32,
+          8,
+          16
+        ],
+        "string_construction_count": 6,
+        "estimated_string_size": 0
+      }
+    },
+    "llm_analysis": {
+      "success": true,
+      "analysis": "## 漏洞存在性: **YES**\n## 置信度: **HIGH**\n## 字符串大小估算: **~ 390 KB**\n## Flags 验证: **FLAG_NOT_FOCUSABLE (8) | FLAG_NOT_TOUCHABLE (16) | FLAG_NOT_TOUCH_MODAL (32) = 56**\n## 详细分析:\n\n根据提供的字节码切片和漏洞模式，可以确认存在 **GhostWindow 漏洞**。以下是详细的分析依据：\n\n### 1. 漏洞触发调用链完整\n代码中清晰地执行了以下步骤：\n- **步骤 1**: 调用 `getWindow().getAttributes().setTitle(...)`。\n    - 指令 `0011` 和 `0034`: `invoke-virtual v13, getWindow()`\n    - 指令 `0036`: `invoke-virtual v4, getAttributes()`\n    - 指令 `0040`: `invoke-virtual v5, v6, setTitle(...)`\n- **步骤 2**: `setTitle()` 的参数是一个通过循环构造的大字符串。\n- **步骤 3**: 设置了包含 `FLAG_NOT_FOCUSABLE | FLAG_NOT_TOUCHABLE | FLAG_NOT_TOUCH_MODAL` 的 Window flags。\n    - 指令 `0041`: `const/16 v6, 56`\n    - 指令 `0042`: `iput v6, v5, flags`\n    - 验证: `56 = 8 (FLAG_NOT_FOCUSABLE) + 16 (FLAG_NOT_TOUCHABLE) + 32 (FLAG_NOT_TOUCH_MODAL)`。\n\n### 2. 字符串大小估算（在 254KB - 508KB 范围内）\n字符串构造逻辑在主方法中清晰可见：\n1.  **第一层循环** (指令 `0017`-`0023`):\n    - 循环变量 `v2` 从 0 到 100 (`const/16 v3, 100`)。\n    - 每次循环追加一个常量字符串 `\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"`。\n    - 该常量字符串长度约为 50 个字符（'a'）。\n    - **第一层循环结果大小**: `50 字符/次 * 100 次 = 5000 字符`。\n2.  **第二层循环** (指令 `0028`-`0033`):\n    - 循环变量 `v4` 从 0 到 78 (`const/16 v5, 78`)。\n    - 每次循环追加 **第一层循环生成的整个字符串** (`v2`)。\n    - **最终字符串总字符数**: `5000 字符/次 * 78 次 = 390,000 字符`。\n3.  **大小转换**:\n    - 每个字符 `'a'` 在 UTF-8 编码下占用 **1 字节**。\n    - **最终字符串大小**: `390,000 字节 ≈ 381 KB`。\n    - **结论**: 该大小 (381 KB) 完全落在漏洞要求的 **254 KB 至 508 KB** 范围内。\n\n### 3. 综合判断\n- ✅ **调用链**: `getWindow().getAttributes().setTitle()` 存在。\n- ✅ **字符串大小**: 通过嵌套循环构造的字符串大小 (~381 KB) 符合漏洞要求。\n- ✅ **Window Flags**: 明确设置了值 `56`，即 `FLAG_NOT_FOCUSABLE | FLAG_NOT_TOUCHABLE | FLAG_NOT_TOUCH_MODAL` 的组合。\n- ✅ **上下文**: 该代码位于 `MainActivity.onCreate()` 中，是应用启动时的关键路径，确保了漏洞的可触发性。\n\n所有 GhostWindow 漏洞的必要条件均已满足，且证据确凿。因此，判定该代码切片中存在 **GhostWindow 漏洞**，置信度为 **HIGH**。",
+      "error": null,
+      "model": "deepseek-chat",
+      "tokens_used": {
+        "prompt_tokens": 17456,
+        "completion_tokens": 829,
+        "total_tokens": 18285,
+        "prompt_tokens_details": {
+          "cached_tokens": 17408
+        },
+        "prompt_cache_hit_tokens": 17408,
+        "prompt_cache_miss_tokens": 48
+      }
+    },
+    "llm_verdict": "YES",
+    "llm_confidence": null,
+    "llm_reasoning": "## 漏洞存在性: **YES** ## 置信度: **HIGH** ## 字符串大小估算: **~ 390 KB** ## Flags 验证: **FLAG_NOT_FOCUSABLE (8) | FLAG_NOT_TOUCHABLE (16) | FLAG_NOT_TOUCH_MODAL (32) = 56** ## 详细分析:  根据提供的字节码切片和漏洞模式，可以确认存在 **GhostW"
+  }
+]

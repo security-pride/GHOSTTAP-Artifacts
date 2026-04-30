@@ -1,0 +1,376 @@
+{
+  "apk_path": "40apps/Feeder_GhostARIS.apk",
+  "apk_name": "Feeder_GhostARIS.apk",
+  "total_duration": 217.58,
+  "detectors": {
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 20.92
+    },
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class_name": "Lcom/nononsenseapps/feeder/ui/MainActivity;",
+          "method_name": "onCreate",
+          "flags": {
+            "has_not_touchable": true,
+            "has_not_focusable": true,
+            "found_flags": [
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE"
+            ]
+          },
+          "alpha": {
+            "has_alpha_1": true
+          },
+          "animation": {
+            "has_long_animation": false,
+            "resource_names": [],
+            "durations": []
+          },
+          "slice_id": 0,
+          "confidence": "HIGH"
+        }
+      ],
+      "code_slices": [
+        {
+          "method_signature": "Lcom/nononsenseapps/feeder/ui/MainActivity;.onCreate(Landroid/os/Bundle;)V",
+          "instructions": [
+            {
+              "index": 0,
+              "instruction": "invoke-super",
+              "output": "v5, v6, Lcom/nononsenseapps/feeder/base/DIAwareComponentActivity;->onCreate(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 1,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 2,
+              "instruction": "invoke-virtual",
+              "output": "v5, Lcom/nononsenseapps/feeder/ui/MainActivity;->getWindow()Landroid/view/Window;",
+              "relevant": true
+            },
+            {
+              "index": 3,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 4,
+              "instruction": "invoke-virtual",
+              "output": "v0, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;",
+              "relevant": true
+            },
+            {
+              "index": 5,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 6,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 7,
+              "instruction": "const/16",
+              "output": "v2, 2038",
+              "relevant": false
+            },
+            {
+              "index": 8,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->type I",
+              "relevant": false
+            },
+            {
+              "index": 9,
+              "instruction": "const/16",
+              "output": "v2, 24",
+              "relevant": false
+            },
+            {
+              "index": 10,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->flags I",
+              "relevant": false
+            },
+            {
+              "index": 11,
+              "instruction": "const/high16",
+              "output": "v2, 1065353216",
+              "relevant": false
+            },
+            {
+              "index": 12,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->alpha F",
+              "relevant": false
+            },
+            {
+              "index": 13,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V",
+              "relevant": true
+            },
+            {
+              "index": 14,
+              "instruction": "sget",
+              "output": "v2, Lcom/nononsenseapps/feeder/R$style;->GhostAnimationStyle I",
+              "relevant": false
+            },
+            {
+              "index": 15,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, Landroid/view/Window;->setWindowAnimations(I)V",
+              "relevant": true
+            },
+            {
+              "index": 16,
+              "instruction": "goto",
+              "output": "+2h",
+              "relevant": false
+            },
+            {
+              "index": 17,
+              "instruction": "move-exception",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 18,
+              "instruction": "invoke-direct",
+              "output": "v5, Lcom/nononsenseapps/feeder/ui/MainActivity;->getMainActivityViewModel()Lcom/nononsenseapps/feeder/ui/MainActivityViewModel;",
+              "relevant": false
+            },
+            {
+              "index": 19,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 20,
+              "instruction": "invoke-virtual",
+              "output": "v0, Lcom/nononsenseapps/feeder/ui/MainActivityViewModel;->ensurePeriodicSyncConfigured()Lkotlinx/coroutines/Job;",
+              "relevant": false
+            },
+            {
+              "index": 21,
+              "instruction": "invoke-direct",
+              "output": "v5, Lcom/nononsenseapps/feeder/ui/MainActivity;->maybeRequestNotificationPermission()V",
+              "relevant": false
+            },
+            {
+              "index": 22,
+              "instruction": "invoke-virtual",
+              "output": "v5, Lcom/nononsenseapps/feeder/ui/MainActivity;->getDi()Lorg/kodein/di/DI;",
+              "relevant": false
+            },
+            {
+              "index": 23,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 24,
+              "instruction": "invoke-static",
+              "output": "v0, Lcom/nononsenseapps/feeder/background/CleanupOrphanedFilesJobKt;->schedulePeriodicOrphanedFilesCleanup(Lorg/kodein/di/DI;)V",
+              "relevant": false
+            },
+            {
+              "index": 25,
+              "instruction": "move-object",
+              "output": "v0, v5",
+              "relevant": false
+            },
+            {
+              "index": 26,
+              "instruction": "check-cast",
+              "output": "v0, Landroidx/activity/ComponentActivity;",
+              "relevant": false
+            },
+            {
+              "index": 27,
+              "instruction": "const/4",
+              "output": "v1, 3",
+              "relevant": false
+            },
+            {
+              "index": 28,
+              "instruction": "const/4",
+              "output": "v2, 0",
+              "relevant": false
+            },
+            {
+              "index": 29,
+              "instruction": "invoke-static",
+              "output": "v0, v2, v2, v1, v2, Landroidx/activity/EdgeToEdge;->enable$default(Landroidx/activity/ComponentActivity; Landroidx/activity/SystemBarStyle; Landroidx/activity/SystemBarStyle; I Ljava/lang/Object;)V",
+              "relevant": false
+            },
+            {
+              "index": 30,
+              "instruction": "move-object",
+              "output": "v0, v5",
+              "relevant": false
+            },
+            {
+              "index": 31,
+              "instruction": "check-cast",
+              "output": "v0, Landroidx/activity/ComponentActivity;",
+              "relevant": false
+            },
+            {
+              "index": 32,
+              "instruction": "new-instance",
+              "output": "v1, Lcom/nononsenseapps/feeder/ui/MainActivity$$ExternalSyntheticLambda0;",
+              "relevant": false
+            },
+            {
+              "index": 33,
+              "instruction": "invoke-direct",
+              "output": "v1, v5, Lcom/nononsenseapps/feeder/ui/MainActivity$$ExternalSyntheticLambda0;-><init>(Lcom/nononsenseapps/feeder/ui/MainActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 34,
+              "instruction": "const",
+              "output": "v3, -1488600200",
+              "relevant": false
+            },
+            {
+              "index": 35,
+              "instruction": "const/4",
+              "output": "v4, 1",
+              "relevant": false
+            },
+            {
+              "index": 36,
+              "instruction": "invoke-static",
+              "output": "v3, v4, v1, Landroidx/compose/runtime/internal/ComposableLambdaKt;->composableLambdaInstance(I Z Ljava/lang/Object;)Landroidx/compose/runtime/internal/ComposableLambda;",
+              "relevant": false
+            },
+            {
+              "index": 37,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 38,
+              "instruction": "check-cast",
+              "output": "v1, Lkotlin/jvm/functions/Function2;",
+              "relevant": false
+            },
+            {
+              "index": 39,
+              "instruction": "invoke-static",
+              "output": "v0, v2, v1, v4, v2, Landroidx/activity/compose/ComponentActivityKt;->setContent$default(Landroidx/activity/ComponentActivity; Landroidx/compose/runtime/CompositionContext; Lkotlin/jvm/functions/Function2; I Ljava/lang/Object;)V",
+              "relevant": false
+            },
+            {
+              "index": 40,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            }
+          ],
+          "dependencies": [
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "getAttributes"
+            },
+            {
+              "from_class": "Landroidx/activity/compose/ComponentActivityKt;",
+              "from_method": "setContent$default"
+            },
+            {
+              "from_class": "Lcom/nononsenseapps/feeder/background/CleanupOrphanedFilesJobKt;",
+              "from_method": "schedulePeriodicOrphanedFilesCleanup"
+            },
+            {
+              "from_class": "Lcom/nononsenseapps/feeder/ui/MainActivity;",
+              "from_method": "maybeRequestNotificationPermission"
+            },
+            {
+              "from_class": "Lcom/nononsenseapps/feeder/ui/MainActivity;",
+              "from_method": "getWindow"
+            },
+            {
+              "from_class": "Lcom/nononsenseapps/feeder/ui/MainActivity;",
+              "from_method": "getDi"
+            },
+            {
+              "from_class": "Lcom/nononsenseapps/feeder/base/DIAwareComponentActivity;",
+              "from_method": "onCreate"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setWindowAnimations"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setAttributes"
+            },
+            {
+              "from_class": "Lcom/nononsenseapps/feeder/ui/MainActivityViewModel;",
+              "from_method": "ensurePeriodicSyncConfigured"
+            },
+            {
+              "from_class": "Landroidx/activity/EdgeToEdge;",
+              "from_method": "enable$default"
+            },
+            {
+              "from_class": "Lcom/nononsenseapps/feeder/ui/MainActivity;",
+              "from_method": "getMainActivityViewModel"
+            },
+            {
+              "from_class": "Landroidx/compose/runtime/internal/ComposableLambdaKt;",
+              "from_method": "composableLambdaInstance"
+            },
+            {
+              "from_class": "Lcom/nononsenseapps/feeder/ui/MainActivity$$ExternalSyntheticLambda0;",
+              "from_method": "<init>"
+            }
+          ],
+          "source_code": "\n    protected void onCreate(android.os.Bundle p6)\n    {\n        super.onCreate(p6);\n        try {\n            androidx.activity.ComponentActivity v0_5 = this.getWindow();\n            kotlin.jvm.functions.Function2 v1_5 = v0_5.getAttributes();\n            v1_5.type = 2038;\n            v1_5.flags = 24;\n            v1_5.alpha = 1065353216;\n            v0_5.setAttributes(v1_5);\n            v0_5.setWindowAnimations(com.nononsenseapps.feeder.R$style.GhostAnimationStyle);\n        } catch (androidx.activity.ComponentActivity v0) {\n        }\n        this.getMainActivityViewModel().ensurePeriodicSyncConfigured();\n        this.maybeRequestNotificationPermission();\n        com.nononsenseapps.feeder.background.CleanupOrphanedFilesJobKt.schedulePeriodicOrphanedFilesCleanup(this.getDi());\n        androidx.activity.EdgeToEdge.enable$default(((androidx.activity.ComponentActivity) this), 0, 0, 3, 0);\n        androidx.activity.compose.ComponentActivityKt.setContent$default(((androidx.activity.ComponentActivity) this), 0, ((kotlin.jvm.functions.Function2) androidx.compose.runtime.internal.ComposableLambdaKt.composableLambdaInstance(-1488600200, 1, new com.nononsenseapps.feeder.ui.MainActivity$$ExternalSyntheticLambda0(this))), 1, 0);\n        return;\n    }\n"
+        }
+      ],
+      "duration": 33.8
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 43.47
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 44.05
+    }
+  }
+}

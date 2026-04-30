@@ -1,0 +1,1539 @@
+{
+  "apk_path": "40apps/LibreTorrent_GhostTrust.apk",
+  "apk_name": "LibreTorrent_GhostTrust.apk",
+  "total_duration": 113.09,
+  "detectors": {
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 17.11
+    },
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 27.16
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 30.03
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class": "Lorg/proninyaroslav/libretorrent/MainActivity;",
+          "method": "onCreate",
+          "confidence": "LOW",
+          "reason": "Complete GhostTrust call chain detected, size cannot be determined statically",
+          "pattern_info": {
+            "has_window_animation": true,
+            "animation_methods": [
+              "setWindowAnimations"
+            ],
+            "has_builder": true,
+            "has_setTitle": true,
+            "has_build": true,
+            "has_enterPiP": true,
+            "estimated_string_size": 0,
+            "string_construction_ops": 5
+          }
+        }
+      ],
+      "code_slices": [
+        {
+          "method_name": "Lorg/proninyaroslav/libretorrent/MainActivity; onCreate (Landroid/os/Bundle;)V",
+          "class_name": "Lorg/proninyaroslav/libretorrent/MainActivity;",
+          "pattern_info": {
+            "has_window_animation": true,
+            "animation_methods": [
+              {
+                "index": 13,
+                "instruction": "invoke-virtual v1, v6, Landroid/view/Window;->setWindowAnimations(I)V",
+                "type": "setWindowAnimations"
+              }
+            ],
+            "has_builder": true,
+            "has_setTitle": true,
+            "has_build": true,
+            "has_enterPiP": true,
+            "setTitle_instructions": [
+              {
+                "index": 57,
+                "instruction": "invoke-virtual v7, v8, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+                "type": "setTitle_call"
+              }
+            ],
+            "all_related_instructions": [
+              {
+                "index": 10,
+                "instruction": "invoke-virtual v10, Lorg/proninyaroslav/libretorrent/MainActivity;->getWindow()Landroid/view/Window;",
+                "type": "getWindow_call"
+              },
+              {
+                "index": 13,
+                "instruction": "invoke-virtual v1, v6, Landroid/view/Window;->setWindowAnimations(I)V",
+                "type": "animation_call"
+              },
+              {
+                "index": 51,
+                "instruction": "new-instance v7, Landroid/app/PictureInPictureParams$Builder;",
+                "type": "builder_create"
+              },
+              {
+                "index": 52,
+                "instruction": "invoke-direct v7, Landroid/app/PictureInPictureParams$Builder;-><init>()V",
+                "type": "build_call"
+              },
+              {
+                "index": 57,
+                "instruction": "invoke-virtual v7, v8, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+                "type": "setTitle_call"
+              },
+              {
+                "index": 57,
+                "instruction": "invoke-virtual v7, v8, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+                "type": "build_call"
+              },
+              {
+                "index": 60,
+                "instruction": "invoke-virtual v7, Landroid/app/PictureInPictureParams$Builder;->build()Landroid/app/PictureInPictureParams;",
+                "type": "build_call"
+              },
+              {
+                "index": 62,
+                "instruction": "invoke-virtual v10, v8, Lorg/proninyaroslav/libretorrent/MainActivity;->enterPictureInPictureMode(Landroid/app/PictureInPictureParams;)Z",
+                "type": "enterPiP_call"
+              }
+            ],
+            "string_construction": [
+              {
+                "index": 16,
+                "instruction": "new-instance v1, Ljava/lang/StringBuilder;",
+                "type": "stringbuilder_create"
+              },
+              {
+                "index": 26,
+                "instruction": "invoke-virtual v1, v7, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                "type": "append_call"
+              },
+              {
+                "index": 31,
+                "instruction": "new-instance v6, Ljava/lang/StringBuilder;",
+                "type": "stringbuilder_create"
+              },
+              {
+                "index": 39,
+                "instruction": "invoke-virtual v6, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;",
+                "type": "append_call"
+              },
+              {
+                "index": 55,
+                "instruction": "invoke-virtual v6, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+                "type": "toString_call"
+              }
+            ],
+            "estimated_string_size": 0
+          },
+          "bytecode": [
+            {
+              "index": 0,
+              "instruction": "invoke-static Lorg/proninyaroslav/libretorrent/MainActivity$$ExternalSynthetic$Condy0;->get()Ljava/lang/Object;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 1,
+              "instruction": "move-result-object v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 2,
+              "instruction": "check-cast v0, [Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 3,
+              "instruction": "invoke-super v10, v11, Lorg/proninyaroslav/libretorrent/ui/base/ThemeActivity;->onCreate(Landroid/os/Bundle;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 4,
+              "instruction": "const/4 v1, 6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 5,
+              "instruction": "const/16 v2, 40",
+              "is_key_instruction": false
+            },
+            {
+              "index": 6,
+              "instruction": "const/16 v3, 26",
+              "is_key_instruction": false
+            },
+            {
+              "index": 7,
+              "instruction": "const/4 v4, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 8,
+              "instruction": "const/4 v5, 1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 9,
+              "instruction": "aput-boolean v5, v0, v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 10,
+              "instruction": "invoke-virtual v10, Lorg/proninyaroslav/libretorrent/MainActivity;->getWindow()Landroid/view/Window;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 11,
+              "instruction": "move-result-object v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 12,
+              "instruction": "const/high16 v6, 16973824",
+              "is_key_instruction": false
+            },
+            {
+              "index": 13,
+              "instruction": "invoke-virtual v1, v6, Landroid/view/Window;->setWindowAnimations(I)V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 14,
+              "instruction": "const/4 v1, 7",
+              "is_key_instruction": false
+            },
+            {
+              "index": 15,
+              "instruction": "aput-boolean v5, v0, v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 16,
+              "instruction": "new-instance v1, Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 17,
+              "instruction": "invoke-direct v1, Ljava/lang/StringBuilder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 18,
+              "instruction": "const/16 v6, 8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 19,
+              "instruction": "aput-boolean v5, v0, v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 20,
+              "instruction": "move v6, v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 21,
+              "instruction": "const/16 v7, 250",
+              "is_key_instruction": false
+            },
+            {
+              "index": 22,
+              "instruction": "if-ge v6, v7, +012h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 23,
+              "instruction": "const/16 v7, 9",
+              "is_key_instruction": false
+            },
+            {
+              "index": 24,
+              "instruction": "aput-boolean v5, v0, v7",
+              "is_key_instruction": false
+            },
+            {
+              "index": 25,
+              "instruction": "const-string v7, \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 26,
+              "instruction": "invoke-virtual v1, v7, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 27,
+              "instruction": "add-int/lit8 v6, v6, 1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 28,
+              "instruction": "const/16 v7, 10",
+              "is_key_instruction": false
+            },
+            {
+              "index": 29,
+              "instruction": "aput-boolean v5, v0, v7",
+              "is_key_instruction": false
+            },
+            {
+              "index": 30,
+              "instruction": "goto -13h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 31,
+              "instruction": "new-instance v6, Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 32,
+              "instruction": "invoke-direct v6, Ljava/lang/StringBuilder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 33,
+              "instruction": "const/16 v7, 11",
+              "is_key_instruction": false
+            },
+            {
+              "index": 34,
+              "instruction": "aput-boolean v5, v0, v7",
+              "is_key_instruction": false
+            },
+            {
+              "index": 35,
+              "instruction": "move v7, v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 36,
+              "instruction": "if-ge v7, v2, +010h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 37,
+              "instruction": "const/16 v8, 12",
+              "is_key_instruction": false
+            },
+            {
+              "index": 38,
+              "instruction": "aput-boolean v5, v0, v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 39,
+              "instruction": "invoke-virtual v6, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 40,
+              "instruction": "add-int/lit8 v7, v7, 1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 41,
+              "instruction": "const/16 v8, 13",
+              "is_key_instruction": false
+            },
+            {
+              "index": 42,
+              "instruction": "aput-boolean v5, v0, v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 43,
+              "instruction": "goto -fh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 44,
+              "instruction": "sget v7, Landroid/os/Build$VERSION;->SDK_INT I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 45,
+              "instruction": "if-ge v7, v3, +007h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 46,
+              "instruction": "const/16 v7, 14",
+              "is_key_instruction": false
+            },
+            {
+              "index": 47,
+              "instruction": "aput-boolean v5, v0, v7",
+              "is_key_instruction": false
+            },
+            {
+              "index": 48,
+              "instruction": "goto +24h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 49,
+              "instruction": "const/16 v7, 15",
+              "is_key_instruction": false
+            },
+            {
+              "index": 50,
+              "instruction": "aput-boolean v5, v0, v7",
+              "is_key_instruction": false
+            },
+            {
+              "index": 51,
+              "instruction": "new-instance v7, Landroid/app/PictureInPictureParams$Builder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 52,
+              "instruction": "invoke-direct v7, Landroid/app/PictureInPictureParams$Builder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 53,
+              "instruction": "const/16 v8, 16",
+              "is_key_instruction": false
+            },
+            {
+              "index": 54,
+              "instruction": "aput-boolean v5, v0, v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 55,
+              "instruction": "invoke-virtual v6, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 56,
+              "instruction": "move-result-object v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 57,
+              "instruction": "invoke-virtual v7, v8, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 58,
+              "instruction": "const/16 v8, 17",
+              "is_key_instruction": false
+            },
+            {
+              "index": 59,
+              "instruction": "aput-boolean v5, v0, v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 60,
+              "instruction": "invoke-virtual v7, Landroid/app/PictureInPictureParams$Builder;->build()Landroid/app/PictureInPictureParams;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 61,
+              "instruction": "move-result-object v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 62,
+              "instruction": "invoke-virtual v10, v8, Lorg/proninyaroslav/libretorrent/MainActivity;->enterPictureInPictureMode(Landroid/app/PictureInPictureParams;)Z",
+              "is_key_instruction": true
+            },
+            {
+              "index": 63,
+              "instruction": "const/16 v8, 18",
+              "is_key_instruction": false
+            },
+            {
+              "index": 64,
+              "instruction": "aput-boolean v5, v0, v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 65,
+              "instruction": "const/16 v1, 19",
+              "is_key_instruction": false
+            },
+            {
+              "index": 66,
+              "instruction": "aput-boolean v5, v0, v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 67,
+              "instruction": "goto +dh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 68,
+              "instruction": "move-exception v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 69,
+              "instruction": "const/16 v6, 20",
+              "is_key_instruction": false
+            },
+            {
+              "index": 70,
+              "instruction": "aput-boolean v5, v0, v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 71,
+              "instruction": "invoke-virtual v1, Ljava/lang/Exception;->printStackTrace()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 72,
+              "instruction": "const/16 v6, 21",
+              "is_key_instruction": false
+            },
+            {
+              "index": 73,
+              "instruction": "aput-boolean v5, v0, v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 74,
+              "instruction": "invoke-static v10, Lorg/proninyaroslav/libretorrent/core/utils/Utils;->enableEdgeToEdge(Landroid/app/Activity;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 75,
+              "instruction": "const/16 v1, 22",
+              "is_key_instruction": false
+            },
+            {
+              "index": 76,
+              "instruction": "aput-boolean v5, v0, v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 77,
+              "instruction": "invoke-virtual v10, Lorg/proninyaroslav/libretorrent/MainActivity;->getIntent()Landroid/content/Intent;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 78,
+              "instruction": "move-result-object v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 79,
+              "instruction": "invoke-virtual v1, Landroid/content/Intent;->getAction()Ljava/lang/String;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 80,
+              "instruction": "move-result-object v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 81,
+              "instruction": "const/16 v6, 23",
+              "is_key_instruction": false
+            },
+            {
+              "index": 82,
+              "instruction": "aput-boolean v5, v0, v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 83,
+              "instruction": "if-nez v1, +007h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 84,
+              "instruction": "const/16 v3, 24",
+              "is_key_instruction": false
+            },
+            {
+              "index": 85,
+              "instruction": "aput-boolean v5, v0, v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 86,
+              "instruction": "goto +dh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 87,
+              "instruction": "const-string v6, \"org.proninyaroslav.libretorrent.receivers.NotificationReceiver.NOTIFY_ACTION_SHUTDOWN_APP\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 88,
+              "instruction": "invoke-virtual v1, v6, Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 89,
+              "instruction": "move-result v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 90,
+              "instruction": "if-nez v6, +0e0h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 91,
+              "instruction": "const/16 v3, 25",
+              "is_key_instruction": false
+            },
+            {
+              "index": 92,
+              "instruction": "aput-boolean v5, v0, v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 93,
+              "instruction": "invoke-virtual v10, Lorg/proninyaroslav/libretorrent/MainActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 94,
+              "instruction": "move-result-object v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 95,
+              "instruction": "sget-object v6, Lorg/proninyaroslav/libretorrent/MainActivity;->KEY_PERMISSION_DENIED_DIALOG_REQUEST Ljava/lang/String;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 96,
+              "instruction": "new-instance v7, Lorg/proninyaroslav/libretorrent/MainActivity$$ExternalSyntheticLambda2;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 97,
+              "instruction": "invoke-direct v7, v10, Lorg/proninyaroslav/libretorrent/MainActivity$$ExternalSyntheticLambda2;-><init>(Lorg/proninyaroslav/libretorrent/MainActivity;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 98,
+              "instruction": "invoke-virtual v3, v6, v10, v7, Landroidx/fragment/app/FragmentManager;->setFragmentResultListener(Ljava/lang/String; Landroidx/lifecycle/LifecycleOwner; Landroidx/fragment/app/FragmentResultListener;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 99,
+              "instruction": "const/16 v3, 28",
+              "is_key_instruction": false
+            },
+            {
+              "index": 100,
+              "instruction": "aput-boolean v5, v0, v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 101,
+              "instruction": "new-instance v3, Landroidx/lifecycle/ViewModelProvider;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 102,
+              "instruction": "invoke-direct v3, v10, Landroidx/lifecycle/ViewModelProvider;-><init>(Landroidx/lifecycle/ViewModelStoreOwner;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 103,
+              "instruction": "const/16 v6, 29",
+              "is_key_instruction": false
+            },
+            {
+              "index": 104,
+              "instruction": "aput-boolean v5, v0, v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 105,
+              "instruction": "const-class v6, Lorg/proninyaroslav/libretorrent/ui/home/HomeViewModel;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 106,
+              "instruction": "invoke-virtual v3, v6, Landroidx/lifecycle/ViewModelProvider;->get(Ljava/lang/Class;)Landroidx/lifecycle/ViewModel;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 107,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 108,
+              "instruction": "check-cast v6, Lorg/proninyaroslav/libretorrent/ui/home/HomeViewModel;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 109,
+              "instruction": "iput-object v6, v10, Lorg/proninyaroslav/libretorrent/MainActivity;->viewModel Lorg/proninyaroslav/libretorrent/ui/home/HomeViewModel;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 110,
+              "instruction": "const/16 v6, 30",
+              "is_key_instruction": false
+            },
+            {
+              "index": 111,
+              "instruction": "aput-boolean v5, v0, v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 112,
+              "instruction": "new-instance v6, Lorg/proninyaroslav/libretorrent/ui/PermissionManager;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 113,
+              "instruction": "new-instance v7, Lorg/proninyaroslav/libretorrent/MainActivity$1;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 114,
+              "instruction": "invoke-direct v7, v10, Lorg/proninyaroslav/libretorrent/MainActivity$1;-><init>(Lorg/proninyaroslav/libretorrent/MainActivity;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 115,
+              "instruction": "invoke-direct v6, v10, v7, Lorg/proninyaroslav/libretorrent/ui/PermissionManager;-><init>(Landroidx/activity/ComponentActivity; Lorg/proninyaroslav/libretorrent/ui/PermissionManager$Callback;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 116,
+              "instruction": "iput-object v6, v10, Lorg/proninyaroslav/libretorrent/MainActivity;->permissionManager Lorg/proninyaroslav/libretorrent/ui/PermissionManager;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 117,
+              "instruction": "const/16 v6, 31",
+              "is_key_instruction": false
+            },
+            {
+              "index": 118,
+              "instruction": "aput-boolean v5, v0, v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 119,
+              "instruction": "invoke-virtual v10, Lorg/proninyaroslav/libretorrent/MainActivity;->getApplicationContext()Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 120,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 121,
+              "instruction": "invoke-static v6, Lorg/proninyaroslav/libretorrent/core/RepositoryHelper;->getSettingsRepository(Landroid/content/Context;)Lorg/proninyaroslav/libretorrent/core/settings/SettingsRepository;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 122,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 123,
+              "instruction": "iput-object v6, v10, Lorg/proninyaroslav/libretorrent/MainActivity;->pref Lorg/proninyaroslav/libretorrent/core/settings/SettingsRepository;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 124,
+              "instruction": "const/16 v6, 32",
+              "is_key_instruction": false
+            },
+            {
+              "index": 125,
+              "instruction": "aput-boolean v5, v0, v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 126,
+              "instruction": "const v6, 2131492892",
+              "is_key_instruction": false
+            },
+            {
+              "index": 127,
+              "instruction": "invoke-virtual v10, v6, Lorg/proninyaroslav/libretorrent/MainActivity;->setContentView(I)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 128,
+              "instruction": "const/16 v6, 33",
+              "is_key_instruction": false
+            },
+            {
+              "index": 129,
+              "instruction": "aput-boolean v5, v0, v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 130,
+              "instruction": "invoke-virtual v10, Lorg/proninyaroslav/libretorrent/MainActivity;->showManageAllFilesWarningDialog()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 131,
+              "instruction": "const/16 v6, 34",
+              "is_key_instruction": false
+            },
+            {
+              "index": 132,
+              "instruction": "aput-boolean v5, v0, v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 133,
+              "instruction": "invoke-virtual v10, Lorg/proninyaroslav/libretorrent/MainActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 134,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 135,
+              "instruction": "const/16 v7, 35",
+              "is_key_instruction": false
+            },
+            {
+              "index": 136,
+              "instruction": "aput-boolean v5, v0, v7",
+              "is_key_instruction": false
+            },
+            {
+              "index": 137,
+              "instruction": "const v7, 2131296821",
+              "is_key_instruction": false
+            },
+            {
+              "index": 138,
+              "instruction": "invoke-virtual v6, v7, Landroidx/fragment/app/FragmentManager;->findFragmentById(I)Landroidx/fragment/app/Fragment;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 139,
+              "instruction": "move-result-object v7",
+              "is_key_instruction": false
+            },
+            {
+              "index": 140,
+              "instruction": "check-cast v7, Landroidx/navigation/fragment/NavHostFragment;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 141,
+              "instruction": "if-nez v7, +007h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 142,
+              "instruction": "const/16 v8, 36",
+              "is_key_instruction": false
+            },
+            {
+              "index": 143,
+              "instruction": "aput-boolean v5, v0, v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 144,
+              "instruction": "goto +fh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 145,
+              "instruction": "const/16 v8, 37",
+              "is_key_instruction": false
+            },
+            {
+              "index": 146,
+              "instruction": "aput-boolean v5, v0, v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 147,
+              "instruction": "invoke-virtual v7, Landroidx/navigation/fragment/NavHostFragment;->getNavController()Landroidx/navigation/NavController;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 148,
+              "instruction": "move-result-object v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 149,
+              "instruction": "iput-object v8, v10, Lorg/proninyaroslav/libretorrent/MainActivity;->navController Landroidx/navigation/NavController;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 150,
+              "instruction": "const/16 v8, 38",
+              "is_key_instruction": false
+            },
+            {
+              "index": 151,
+              "instruction": "aput-boolean v5, v0, v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 152,
+              "instruction": "iget-object v8, v10, Lorg/proninyaroslav/libretorrent/MainActivity;->navController Landroidx/navigation/NavController;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 153,
+              "instruction": "invoke-virtual v8, Landroidx/navigation/NavController;->getCurrentDestination()Landroidx/navigation/NavDestination;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 154,
+              "instruction": "move-result-object v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 155,
+              "instruction": "const/16 v9, 39",
+              "is_key_instruction": false
+            },
+            {
+              "index": 156,
+              "instruction": "aput-boolean v5, v0, v9",
+              "is_key_instruction": false
+            },
+            {
+              "index": 157,
+              "instruction": "if-nez v8, +005h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 158,
+              "instruction": "aput-boolean v5, v0, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 159,
+              "instruction": "goto +eh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 160,
+              "instruction": "invoke-virtual v8, Landroidx/navigation/NavDestination;->getId()I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 161,
+              "instruction": "move-result v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 162,
+              "instruction": "const v9, 2131296897",
+              "is_key_instruction": false
+            },
+            {
+              "index": 163,
+              "instruction": "if-eq v2, v9, +00bh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 164,
+              "instruction": "const/16 v2, 41",
+              "is_key_instruction": false
+            },
+            {
+              "index": 165,
+              "instruction": "aput-boolean v5, v0, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 166,
+              "instruction": "const/16 v2, 43",
+              "is_key_instruction": false
+            },
+            {
+              "index": 167,
+              "instruction": "aput-boolean v5, v0, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 168,
+              "instruction": "goto +6h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 169,
+              "instruction": "const/16 v2, 42",
+              "is_key_instruction": false
+            },
+            {
+              "index": 170,
+              "instruction": "aput-boolean v5, v0, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 171,
+              "instruction": "move v4, v5",
+              "is_key_instruction": false
+            },
+            {
+              "index": 172,
+              "instruction": "const/16 v2, 44",
+              "is_key_instruction": false
+            },
+            {
+              "index": 173,
+              "instruction": "aput-boolean v5, v0, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 174,
+              "instruction": "iget-object v2, v10, Lorg/proninyaroslav/libretorrent/MainActivity;->permissionManager Lorg/proninyaroslav/libretorrent/ui/PermissionManager;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 175,
+              "instruction": "invoke-virtual v2, Lorg/proninyaroslav/libretorrent/ui/PermissionManager;->checkPermissions()Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 176,
+              "instruction": "move-result v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 177,
+              "instruction": "if-eqz v2, +007h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 178,
+              "instruction": "const/16 v2, 45",
+              "is_key_instruction": false
+            },
+            {
+              "index": 179,
+              "instruction": "aput-boolean v5, v0, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 180,
+              "instruction": "goto +15h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 181,
+              "instruction": "if-eqz v4, +007h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 182,
+              "instruction": "const/16 v2, 46",
+              "is_key_instruction": false
+            },
+            {
+              "index": 183,
+              "instruction": "aput-boolean v5, v0, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 184,
+              "instruction": "goto +eh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 185,
+              "instruction": "const/16 v2, 47",
+              "is_key_instruction": false
+            },
+            {
+              "index": 186,
+              "instruction": "aput-boolean v5, v0, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 187,
+              "instruction": "iget-object v2, v10, Lorg/proninyaroslav/libretorrent/MainActivity;->permissionManager Lorg/proninyaroslav/libretorrent/ui/PermissionManager;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 188,
+              "instruction": "invoke-virtual v2, Lorg/proninyaroslav/libretorrent/ui/PermissionManager;->requestPermissions()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 189,
+              "instruction": "const/16 v2, 48",
+              "is_key_instruction": false
+            },
+            {
+              "index": 190,
+              "instruction": "aput-boolean v5, v0, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 191,
+              "instruction": "invoke-virtual v10, Lorg/proninyaroslav/libretorrent/MainActivity;->getOnBackPressedDispatcher()Landroidx/activity/OnBackPressedDispatcher;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 192,
+              "instruction": "move-result-object v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 193,
+              "instruction": "new-instance v9, Lorg/proninyaroslav/libretorrent/MainActivity$2;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 194,
+              "instruction": "invoke-direct v9, v10, v5, Lorg/proninyaroslav/libretorrent/MainActivity$2;-><init>(Lorg/proninyaroslav/libretorrent/MainActivity; Z)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 195,
+              "instruction": "invoke-virtual v2, v9, Landroidx/activity/OnBackPressedDispatcher;->addCallback(Landroidx/activity/OnBackPressedCallback;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 196,
+              "instruction": "const/16 v2, 49",
+              "is_key_instruction": false
+            },
+            {
+              "index": 197,
+              "instruction": "aput-boolean v5, v0, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 198,
+              "instruction": "return-void ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 199,
+              "instruction": "aput-boolean v5, v0, v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 200,
+              "instruction": "invoke-virtual v10, Lorg/proninyaroslav/libretorrent/MainActivity;->finish()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 201,
+              "instruction": "const/16 v2, 27",
+              "is_key_instruction": false
+            },
+            {
+              "index": 202,
+              "instruction": "aput-boolean v5, v0, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 203,
+              "instruction": "return-void ",
+              "is_key_instruction": false
+            }
+          ],
+          "related_methods": [
+            {
+              "class": "Landroidx/fragment/app/FragmentManager;",
+              "method": "setFragmentResultListener",
+              "descriptor": "(Ljava/lang/String; Landroidx/lifecycle/LifecycleOwner; Landroidx/fragment/app/FragmentResultListener;)V",
+              "call_site_index": 98,
+              "parent_method": "Lorg/proninyaroslav/libretorrent/MainActivity;->onCreate",
+              "depth": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "invoke-static Landroidx/fragment/app/FragmentManager;->$jacocoInit()[Z",
+                  "is_key": false
+                },
+                {
+                  "index": 1,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 2,
+                  "instruction": "invoke-interface v9, Landroidx/lifecycle/LifecycleOwner;->getLifecycle()Landroidx/lifecycle/Lifecycle;",
+                  "is_key": false
+                },
+                {
+                  "index": 3,
+                  "instruction": "move-result-object v1",
+                  "is_key": false
+                },
+                {
+                  "index": 4,
+                  "instruction": "const/16 v2, 193",
+                  "is_key": false
+                },
+                {
+                  "index": 5,
+                  "instruction": "const/4 v3, 1",
+                  "is_key": false
+                },
+                {
+                  "index": 6,
+                  "instruction": "aput-boolean v3, v0, v2",
+                  "is_key": false
+                },
+                {
+                  "index": 7,
+                  "instruction": "invoke-virtual v1, Landroidx/lifecycle/Lifecycle;->getCurrentState()Landroidx/lifecycle/Lifecycle$State;",
+                  "is_key": false
+                },
+                {
+                  "index": 8,
+                  "instruction": "move-result-object v2",
+                  "is_key": false
+                },
+                {
+                  "index": 9,
+                  "instruction": "sget-object v4, Landroidx/lifecycle/Lifecycle$State;->DESTROYED Landroidx/lifecycle/Lifecycle$State;",
+                  "is_key": false
+                },
+                {
+                  "index": 10,
+                  "instruction": "if-ne v2, v4, +007h",
+                  "is_key": false
+                },
+                {
+                  "index": 11,
+                  "instruction": "const/16 v2, 194",
+                  "is_key": false
+                },
+                {
+                  "index": 12,
+                  "instruction": "aput-boolean v3, v0, v2",
+                  "is_key": false
+                },
+                {
+                  "index": 13,
+                  "instruction": "return-void ",
+                  "is_key": false
+                },
+                {
+                  "index": 14,
+                  "instruction": "new-instance v2, Landroidx/fragment/app/FragmentManager$6;",
+                  "is_key": false
+                },
+                {
+                  "index": 15,
+                  "instruction": "invoke-direct v2, v7, v8, v10, v1, Landroidx/fragment/app/FragmentManager$6;-><init>(Landroidx/fragment/app/FragmentManager; Ljava/lang/String; Landroidx/fragment/app/FragmentResultListener; Landroidx/lifecycle/Lifecycle;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 16,
+                  "instruction": "const/16 v4, 195",
+                  "is_key": false
+                },
+                {
+                  "index": 17,
+                  "instruction": "aput-boolean v3, v0, v4",
+                  "is_key": false
+                },
+                {
+                  "index": 18,
+                  "instruction": "iget-object v4, v7, Landroidx/fragment/app/FragmentManager;->mResultListeners Ljava/util/Map;",
+                  "is_key": false
+                },
+                {
+                  "index": 19,
+                  "instruction": "new-instance v5, Landroidx/fragment/app/FragmentManager$LifecycleAwareResultListener;",
+                  "is_key": false
+                },
+                {
+                  "index": 20,
+                  "instruction": "invoke-direct v5, v1, v10, v2, Landroidx/fragment/app/FragmentManager$LifecycleAwareResultListener;-><init>(Landroidx/lifecycle/Lifecycle; Landroidx/fragment/app/FragmentResultListener; Landroidx/lifecycle/LifecycleEventObserver;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 21,
+                  "instruction": "invoke-interface v4, v8, v5, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;",
+                  "is_key": false
+                },
+                {
+                  "index": 22,
+                  "instruction": "move-result-object v4",
+                  "is_key": false
+                },
+                {
+                  "index": 23,
+                  "instruction": "check-cast v4, Landroidx/fragment/app/FragmentManager$LifecycleAwareResultListener;",
+                  "is_key": false
+                },
+                {
+                  "index": 24,
+                  "instruction": "if-nez v4, +007h",
+                  "is_key": false
+                },
+                {
+                  "index": 25,
+                  "instruction": "const/16 v5, 196",
+                  "is_key": false
+                },
+                {
+                  "index": 26,
+                  "instruction": "aput-boolean v3, v0, v5",
+                  "is_key": false
+                },
+                {
+                  "index": 27,
+                  "instruction": "goto +ch",
+                  "is_key": false
+                },
+                {
+                  "index": 28,
+                  "instruction": "const/16 v5, 197",
+                  "is_key": false
+                },
+                {
+                  "index": 29,
+                  "instruction": "aput-boolean v3, v0, v5",
+                  "is_key": false
+                },
+                {
+                  "index": 30,
+                  "instruction": "invoke-virtual v4, Landroidx/fragment/app/FragmentManager$LifecycleAwareResultListener;->removeObserver()V",
+                  "is_key": false
+                },
+                {
+                  "index": 31,
+                  "instruction": "const/16 v5, 198",
+                  "is_key": false
+                },
+                {
+                  "index": 32,
+                  "instruction": "aput-boolean v3, v0, v5",
+                  "is_key": false
+                },
+                {
+                  "index": 33,
+                  "instruction": "const/4 v5, 2",
+                  "is_key": false
+                },
+                {
+                  "index": 34,
+                  "instruction": "invoke-static v5, Landroidx/fragment/app/FragmentManager;->isLoggingEnabled(I)Z",
+                  "is_key": false
+                },
+                {
+                  "index": 35,
+                  "instruction": "move-result v5",
+                  "is_key": false
+                },
+                {
+                  "index": 36,
+                  "instruction": "if-nez v5, +007h",
+                  "is_key": false
+                },
+                {
+                  "index": 37,
+                  "instruction": "const/16 v5, 199",
+                  "is_key": false
+                },
+                {
+                  "index": 38,
+                  "instruction": "aput-boolean v3, v0, v5",
+                  "is_key": false
+                },
+                {
+                  "index": 39,
+                  "instruction": "goto +35h",
+                  "is_key": false
+                },
+                {
+                  "index": 40,
+                  "instruction": "const/16 v5, 200",
+                  "is_key": false
+                },
+                {
+                  "index": 41,
+                  "instruction": "aput-boolean v3, v0, v5",
+                  "is_key": false
+                },
+                {
+                  "index": 42,
+                  "instruction": "new-instance v5, Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 43,
+                  "instruction": "invoke-direct v5, Ljava/lang/StringBuilder;-><init>()V",
+                  "is_key": true
+                },
+                {
+                  "index": 44,
+                  "instruction": "const-string v6, \"Setting FragmentResultListener with key \"",
+                  "is_key": true
+                },
+                {
+                  "index": 45,
+                  "instruction": "invoke-virtual v5, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 46,
+                  "instruction": "move-result-object v5",
+                  "is_key": false
+                },
+                {
+                  "index": 47,
+                  "instruction": "invoke-virtual v5, v8, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 48,
+                  "instruction": "move-result-object v5",
+                  "is_key": false
+                },
+                {
+                  "index": 49,
+                  "instruction": "const-string v6, \" lifecycleOwner \"",
+                  "is_key": true
+                },
+                {
+                  "index": 50,
+                  "instruction": "invoke-virtual v5, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 51,
+                  "instruction": "move-result-object v5",
+                  "is_key": false
+                },
+                {
+                  "index": 52,
+                  "instruction": "invoke-virtual v5, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 53,
+                  "instruction": "move-result-object v5",
+                  "is_key": false
+                },
+                {
+                  "index": 54,
+                  "instruction": "const-string v6, \" and listener \"",
+                  "is_key": true
+                },
+                {
+                  "index": 55,
+                  "instruction": "invoke-virtual v5, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 56,
+                  "instruction": "move-result-object v5",
+                  "is_key": false
+                },
+                {
+                  "index": 57,
+                  "instruction": "invoke-virtual v5, v10, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 58,
+                  "instruction": "move-result-object v5",
+                  "is_key": false
+                },
+                {
+                  "index": 59,
+                  "instruction": "invoke-virtual v5, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+                  "is_key": true
+                },
+                {
+                  "index": 60,
+                  "instruction": "move-result-object v5",
+                  "is_key": false
+                },
+                {
+                  "index": 61,
+                  "instruction": "const-string v6, \"FragmentManager\"",
+                  "is_key": true
+                },
+                {
+                  "index": 62,
+                  "instruction": "invoke-static v6, v5, Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+                  "is_key": false
+                },
+                {
+                  "index": 63,
+                  "instruction": "const/16 v5, 201",
+                  "is_key": false
+                },
+                {
+                  "index": 64,
+                  "instruction": "aput-boolean v3, v0, v5",
+                  "is_key": false
+                },
+                {
+                  "index": 65,
+                  "instruction": "invoke-virtual v1, v2, Landroidx/lifecycle/Lifecycle;->addObserver(Landroidx/lifecycle/LifecycleObserver;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 66,
+                  "instruction": "const/16 v5, 202",
+                  "is_key": false
+                },
+                {
+                  "index": 67,
+                  "instruction": "aput-boolean v3, v0, v5",
+                  "is_key": false
+                },
+                {
+                  "index": 68,
+                  "instruction": "return-void ",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                true,
+                3
+              ]
+            }
+          ],
+          "summary": "Window animations: setWindowAnimations; Creates PictureInPictureParams.Builder; Calls setTitle(); Calls build(); Calls enterPictureInPictureMode(); String construction detected (5 operations); Cross-method tracing: 1 related methods"
+        }
+      ],
+      "duration": 30.4
+    }
+  }
+}

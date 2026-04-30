@@ -1,0 +1,1019 @@
+{
+  "apk_path": "40apps/MaterialFiles_GhostTrust.apk",
+  "apk_name": "MaterialFiles_GhostTrust.apk",
+  "total_duration": 166.14,
+  "detectors": {
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 27.47
+    },
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 32.16
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class": "Lme/zhanghai/android/files/filelist/FileListActivity;",
+          "method": "onCreate",
+          "confidence": "LOW",
+          "reason": "Complete GhostTrust call chain detected, size cannot be determined statically",
+          "pattern_info": {
+            "has_window_animation": true,
+            "animation_methods": [
+              "setWindowAnimations"
+            ],
+            "has_builder": true,
+            "has_setTitle": true,
+            "has_build": true,
+            "has_enterPiP": true,
+            "estimated_string_size": 0,
+            "string_construction_ops": 5
+          }
+        }
+      ],
+      "code_slices": [
+        {
+          "method_name": "Lme/zhanghai/android/files/filelist/FileListActivity; onCreate (Landroid/os/Bundle;)V",
+          "class_name": "Lme/zhanghai/android/files/filelist/FileListActivity;",
+          "pattern_info": {
+            "has_window_animation": true,
+            "animation_methods": [
+              {
+                "index": 5,
+                "instruction": "invoke-virtual v0, v1, Landroid/view/Window;->setWindowAnimations(I)V",
+                "type": "setWindowAnimations"
+              }
+            ],
+            "has_builder": true,
+            "has_setTitle": true,
+            "has_build": true,
+            "has_enterPiP": true,
+            "setTitle_instructions": [
+              {
+                "index": 40,
+                "instruction": "invoke-virtual v1, v3, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+                "type": "setTitle_call"
+              }
+            ],
+            "all_related_instructions": [
+              {
+                "index": 2,
+                "instruction": "invoke-virtual v8, Lme/zhanghai/android/files/filelist/FileListActivity;->getWindow()Landroid/view/Window;",
+                "type": "getWindow_call"
+              },
+              {
+                "index": 5,
+                "instruction": "invoke-virtual v0, v1, Landroid/view/Window;->setWindowAnimations(I)V",
+                "type": "animation_call"
+              },
+              {
+                "index": 35,
+                "instruction": "new-instance v1, Landroid/app/PictureInPictureParams$Builder;",
+                "type": "builder_create"
+              },
+              {
+                "index": 36,
+                "instruction": "invoke-direct v1, Landroid/app/PictureInPictureParams$Builder;-><init>()V",
+                "type": "build_call"
+              },
+              {
+                "index": 40,
+                "instruction": "invoke-virtual v1, v3, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+                "type": "setTitle_call"
+              },
+              {
+                "index": 40,
+                "instruction": "invoke-virtual v1, v3, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+                "type": "build_call"
+              },
+              {
+                "index": 41,
+                "instruction": "invoke-virtual v1, Landroid/app/PictureInPictureParams$Builder;->build()Landroid/app/PictureInPictureParams;",
+                "type": "build_call"
+              },
+              {
+                "index": 43,
+                "instruction": "invoke-virtual v8, v3, Lme/zhanghai/android/files/filelist/FileListActivity;->enterPictureInPictureMode(Landroid/app/PictureInPictureParams;)Z",
+                "type": "enterPiP_call"
+              }
+            ],
+            "string_construction": [
+              {
+                "index": 6,
+                "instruction": "new-instance v0, Ljava/lang/StringBuilder;",
+                "type": "stringbuilder_create"
+              },
+              {
+                "index": 15,
+                "instruction": "invoke-virtual v0, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                "type": "append_call"
+              },
+              {
+                "index": 19,
+                "instruction": "new-instance v2, Ljava/lang/StringBuilder;",
+                "type": "stringbuilder_create"
+              },
+              {
+                "index": 28,
+                "instruction": "invoke-virtual v2, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;",
+                "type": "append_call"
+              },
+              {
+                "index": 37,
+                "instruction": "invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+                "type": "toString_call"
+              }
+            ],
+            "estimated_string_size": 0
+          },
+          "bytecode": [
+            {
+              "index": 0,
+              "instruction": "invoke-super v8, v9, Lme/zhanghai/android/files/app/AppActivity;->onCreate(Landroid/os/Bundle;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 1,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 2,
+              "instruction": "invoke-virtual v8, Lme/zhanghai/android/files/filelist/FileListActivity;->getWindow()Landroid/view/Window;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 3,
+              "instruction": "move-result-object v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 4,
+              "instruction": "const/high16 v1, 16973824",
+              "is_key_instruction": false
+            },
+            {
+              "index": 5,
+              "instruction": "invoke-virtual v0, v1, Landroid/view/Window;->setWindowAnimations(I)V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 6,
+              "instruction": "new-instance v0, Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 7,
+              "instruction": "invoke-direct v0, Ljava/lang/StringBuilder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 8,
+              "instruction": "const/4 v1, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 9,
+              "instruction": "const/4 v2, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 10,
+              "instruction": "const/16 v3, 250",
+              "is_key_instruction": false
+            },
+            {
+              "index": 11,
+              "instruction": "if-ge v2, v3, +00dh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 12,
+              "instruction": "move v3, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 13,
+              "instruction": "const/4 v4, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 14,
+              "instruction": "const-string v5, \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 15,
+              "instruction": "invoke-virtual v0, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 16,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 17,
+              "instruction": "add-int/lit8 v2, v2, 1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 18,
+              "instruction": "goto -eh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 19,
+              "instruction": "new-instance v2, Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 20,
+              "instruction": "invoke-direct v2, Ljava/lang/StringBuilder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 21,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 22,
+              "instruction": "const/16 v3, 40",
+              "is_key_instruction": false
+            },
+            {
+              "index": 23,
+              "instruction": "if-ge v1, v3, +00eh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 24,
+              "instruction": "move v3, v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 25,
+              "instruction": "const/4 v4, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 26,
+              "instruction": "move-object v5, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 27,
+              "instruction": "check-cast v5, Ljava/lang/CharSequence;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 28,
+              "instruction": "invoke-virtual v2, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 29,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 30,
+              "instruction": "add-int/lit8 v1, v1, 1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 31,
+              "instruction": "goto -fh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 32,
+              "instruction": "sget v1, Landroid/os/Build$VERSION;->SDK_INT I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 33,
+              "instruction": "const/16 v3, 26",
+              "is_key_instruction": false
+            },
+            {
+              "index": 34,
+              "instruction": "if-lt v1, v3, +01ch",
+              "is_key_instruction": false
+            },
+            {
+              "index": 35,
+              "instruction": "new-instance v1, Landroid/app/PictureInPictureParams$Builder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 36,
+              "instruction": "invoke-direct v1, Landroid/app/PictureInPictureParams$Builder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 37,
+              "instruction": "invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 38,
+              "instruction": "move-result-object v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 39,
+              "instruction": "check-cast v3, Ljava/lang/CharSequence;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 40,
+              "instruction": "invoke-virtual v1, v3, Landroid/app/PictureInPictureParams$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 41,
+              "instruction": "invoke-virtual v1, Landroid/app/PictureInPictureParams$Builder;->build()Landroid/app/PictureInPictureParams;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 42,
+              "instruction": "move-result-object v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 43,
+              "instruction": "invoke-virtual v8, v3, Lme/zhanghai/android/files/filelist/FileListActivity;->enterPictureInPictureMode(Landroid/app/PictureInPictureParams;)Z",
+              "is_key_instruction": true
+            },
+            {
+              "index": 44,
+              "instruction": "goto +5h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 45,
+              "instruction": "move-exception v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 46,
+              "instruction": "invoke-virtual v0, Ljava/lang/Exception;->printStackTrace()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 47,
+              "instruction": "const v0, 16908290",
+              "is_key_instruction": false
+            },
+            {
+              "index": 48,
+              "instruction": "invoke-virtual v8, v0, Lme/zhanghai/android/files/filelist/FileListActivity;->findViewById(I)Landroid/view/View;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 49,
+              "instruction": "if-nez v9, +050h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 50,
+              "instruction": "new-instance v1, Lme/zhanghai/android/files/filelist/FileListFragment;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 51,
+              "instruction": "invoke-direct v1, Lme/zhanghai/android/files/filelist/FileListFragment;-><init>()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 52,
+              "instruction": "check-cast v1, Landroidx/fragment/app/Fragment;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 53,
+              "instruction": "new-instance v2, Lme/zhanghai/android/files/filelist/FileListFragment$Args;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 54,
+              "instruction": "invoke-virtual v8, Lme/zhanghai/android/files/filelist/FileListActivity;->getIntent()Landroid/content/Intent;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 55,
+              "instruction": "move-result-object v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 56,
+              "instruction": "const-string v4, \"getIntent(...)\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 57,
+              "instruction": "invoke-static v3, v4, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 58,
+              "instruction": "invoke-direct v2, v3, Lme/zhanghai/android/files/filelist/FileListFragment$Args;-><init>(Landroid/content/Intent;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 59,
+              "instruction": "check-cast v2, Lme/zhanghai/android/files/util/ParcelableArgs;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 60,
+              "instruction": "const/4 v3, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 61,
+              "instruction": "const-class v4, Lme/zhanghai/android/files/filelist/FileListFragment$Args;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 62,
+              "instruction": "invoke-static v4, Lkotlin/jvm/internal/Reflection;->getOrCreateKotlinClass(Ljava/lang/Class;)Lkotlin/reflect/KClass;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 63,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 64,
+              "instruction": "invoke-static v1, v2, v4, Lme/zhanghai/android/files/util/ParcelableArgsKt;->putArgs(Landroidx/fragment/app/Fragment; Lme/zhanghai/android/files/util/ParcelableArgs; Lkotlin/reflect/KClass;)Landroidx/fragment/app/Fragment;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 65,
+              "instruction": "move-result-object v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 66,
+              "instruction": "check-cast v1, Lme/zhanghai/android/files/filelist/FileListFragment;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 67,
+              "instruction": "iput-object v1, v8, Lme/zhanghai/android/files/filelist/FileListActivity;->fragment Lme/zhanghai/android/files/filelist/FileListFragment;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 68,
+              "instruction": "invoke-virtual v8, Lme/zhanghai/android/files/filelist/FileListActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 69,
+              "instruction": "move-result-object v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 70,
+              "instruction": "const-string v2, \"getSupportFragmentManager(...)\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 71,
+              "instruction": "invoke-static v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 72,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 73,
+              "instruction": "const/4 v2, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 74,
+              "instruction": "const/4 v3, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 75,
+              "instruction": "invoke-virtual v1, Landroidx/fragment/app/FragmentManager;->beginTransaction()Landroidx/fragment/app/FragmentTransaction;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 76,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 77,
+              "instruction": "move-object v5, v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 78,
+              "instruction": "const/4 v6, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 79,
+              "instruction": "iget-object v7, v8, Lme/zhanghai/android/files/filelist/FileListActivity;->fragment Lme/zhanghai/android/files/filelist/FileListFragment;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 80,
+              "instruction": "if-nez v7, +008h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 81,
+              "instruction": "const-string v7, \"fragment\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 82,
+              "instruction": "invoke-static v7, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 83,
+              "instruction": "const/4 v7, 0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 84,
+              "instruction": "check-cast v7, Landroidx/fragment/app/Fragment;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 85,
+              "instruction": "invoke-virtual v5, v0, v7, Landroidx/fragment/app/FragmentTransaction;->add(I Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 86,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 87,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 88,
+              "instruction": "invoke-virtual v4, Landroidx/fragment/app/FragmentTransaction;->commit()I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 89,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 90,
+              "instruction": "goto +12h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 91,
+              "instruction": "invoke-virtual v8, Lme/zhanghai/android/files/filelist/FileListActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 92,
+              "instruction": "move-result-object v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 93,
+              "instruction": "invoke-virtual v1, v0, Landroidx/fragment/app/FragmentManager;->findFragmentById(I)Landroidx/fragment/app/Fragment;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 94,
+              "instruction": "move-result-object v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 95,
+              "instruction": "const-string v1, \"null cannot be cast to non-null type me.zhanghai.android.files.filelist.FileListFragment\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 96,
+              "instruction": "invoke-static v0, v1, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object; Ljava/lang/String;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 97,
+              "instruction": "check-cast v0, Lme/zhanghai/android/files/filelist/FileListFragment;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 98,
+              "instruction": "iput-object v0, v8, Lme/zhanghai/android/files/filelist/FileListActivity;->fragment Lme/zhanghai/android/files/filelist/FileListFragment;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 99,
+              "instruction": "return-void ",
+              "is_key_instruction": false
+            }
+          ],
+          "related_methods": [
+            {
+              "class": "Lkotlin/jvm/internal/Intrinsics;",
+              "method": "checkNotNullExpressionValue",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "call_site_index": 57,
+              "parent_method": "Lme/zhanghai/android/files/filelist/FileListActivity;->onCreate",
+              "depth": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-eqz v3, +003h",
+                  "is_key": false
+                },
+                {
+                  "index": 1,
+                  "instruction": "return-void ",
+                  "is_key": false
+                },
+                {
+                  "index": 2,
+                  "instruction": "new-instance v0, Ljava/lang/NullPointerException;",
+                  "is_key": false
+                },
+                {
+                  "index": 3,
+                  "instruction": "new-instance v1, Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-direct v1, Ljava/lang/StringBuilder;-><init>()V",
+                  "is_key": true
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-virtual v1, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 6,
+                  "instruction": "move-result-object v1",
+                  "is_key": false
+                },
+                {
+                  "index": 7,
+                  "instruction": "const-string v2, \" must not be null\"",
+                  "is_key": true
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 9,
+                  "instruction": "move-result-object v1",
+                  "is_key": false
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+                  "is_key": true
+                },
+                {
+                  "index": 11,
+                  "instruction": "move-result-object v1",
+                  "is_key": false
+                },
+                {
+                  "index": 12,
+                  "instruction": "invoke-direct v0, v1, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 13,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->sanitizeStackTrace(Ljava/lang/Throwable;)Ljava/lang/Throwable;",
+                  "is_key": false
+                },
+                {
+                  "index": 14,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 15,
+                  "instruction": "check-cast v0, Ljava/lang/NullPointerException;",
+                  "is_key": false
+                },
+                {
+                  "index": 16,
+                  "instruction": "throw v0",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                true,
+                1
+              ]
+            },
+            {
+              "class": "Lkotlin/jvm/internal/Intrinsics;",
+              "method": "checkNotNullExpressionValue",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "call_site_index": 71,
+              "parent_method": "Lme/zhanghai/android/files/filelist/FileListActivity;->onCreate",
+              "depth": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-eqz v3, +003h",
+                  "is_key": false
+                },
+                {
+                  "index": 1,
+                  "instruction": "return-void ",
+                  "is_key": false
+                },
+                {
+                  "index": 2,
+                  "instruction": "new-instance v0, Ljava/lang/NullPointerException;",
+                  "is_key": false
+                },
+                {
+                  "index": 3,
+                  "instruction": "new-instance v1, Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-direct v1, Ljava/lang/StringBuilder;-><init>()V",
+                  "is_key": true
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-virtual v1, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 6,
+                  "instruction": "move-result-object v1",
+                  "is_key": false
+                },
+                {
+                  "index": 7,
+                  "instruction": "const-string v2, \" must not be null\"",
+                  "is_key": true
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 9,
+                  "instruction": "move-result-object v1",
+                  "is_key": false
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+                  "is_key": true
+                },
+                {
+                  "index": 11,
+                  "instruction": "move-result-object v1",
+                  "is_key": false
+                },
+                {
+                  "index": 12,
+                  "instruction": "invoke-direct v0, v1, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 13,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->sanitizeStackTrace(Ljava/lang/Throwable;)Ljava/lang/Throwable;",
+                  "is_key": false
+                },
+                {
+                  "index": 14,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 15,
+                  "instruction": "check-cast v0, Ljava/lang/NullPointerException;",
+                  "is_key": false
+                },
+                {
+                  "index": 16,
+                  "instruction": "throw v0",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                true,
+                1
+              ]
+            },
+            {
+              "class": "Lkotlin/jvm/internal/Intrinsics;",
+              "method": "throwUninitializedPropertyAccessException",
+              "descriptor": "(Ljava/lang/String;)V",
+              "call_site_index": 82,
+              "parent_method": "Lme/zhanghai/android/files/filelist/FileListActivity;->onCreate",
+              "depth": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "new-instance v0, Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-direct v0, Ljava/lang/StringBuilder;-><init>()V",
+                  "is_key": true
+                },
+                {
+                  "index": 2,
+                  "instruction": "const-string v1, \"lateinit property \"",
+                  "is_key": true
+                },
+                {
+                  "index": 3,
+                  "instruction": "invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 4,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 6,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 7,
+                  "instruction": "const-string v1, \" has not been initialized\"",
+                  "is_key": true
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                  "is_key": true
+                },
+                {
+                  "index": 9,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+                  "is_key": true
+                },
+                {
+                  "index": 11,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 12,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedProperty(Ljava/lang/String;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 13,
+                  "instruction": "return-void ",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                false,
+                0
+              ]
+            },
+            {
+              "class": "Lkotlin/jvm/internal/Intrinsics;",
+              "method": "checkNotNull",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "call_site_index": 96,
+              "parent_method": "Lme/zhanghai/android/files/filelist/FileListActivity;->onCreate",
+              "depth": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-nez v0, +005h",
+                  "is_key": false
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static Lkotlin/jvm/internal/Intrinsics;->throwJavaNpe()V",
+                  "is_key": false
+                },
+                {
+                  "index": 2,
+                  "instruction": "return-void ",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                true,
+                1
+              ]
+            },
+            {
+              "class": "Lkotlin/jvm/internal/Intrinsics;",
+              "method": "throwUninitializedProperty",
+              "descriptor": "(Ljava/lang/String;)V",
+              "call_site_index": 12,
+              "parent_method": "Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException",
+              "depth": 2,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "new-instance v0, Lkotlin/UninitializedPropertyAccessException;",
+                  "is_key": false
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-direct v0, v1, Lkotlin/UninitializedPropertyAccessException;-><init>(Ljava/lang/String;)V",
+                  "is_key": false
+                },
+                {
+                  "index": 2,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->sanitizeStackTrace(Ljava/lang/Throwable;)Ljava/lang/Throwable;",
+                  "is_key": false
+                },
+                {
+                  "index": 3,
+                  "instruction": "move-result-object v0",
+                  "is_key": false
+                },
+                {
+                  "index": 4,
+                  "instruction": "check-cast v0, Lkotlin/UninitializedPropertyAccessException;",
+                  "is_key": false
+                },
+                {
+                  "index": 5,
+                  "instruction": "throw v0",
+                  "is_key": false
+                }
+              ],
+              "purpose": "String construction",
+              "has_loop": [
+                false,
+                0
+              ]
+            }
+          ],
+          "summary": "Window animations: setWindowAnimations; Creates PictureInPictureParams.Builder; Calls setTitle(); Calls build(); Calls enterPictureInPictureMode(); String construction detected (5 operations); Cross-method tracing: 5 related methods"
+        }
+      ],
+      "duration": 35.52
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 36.7
+    }
+  }
+}

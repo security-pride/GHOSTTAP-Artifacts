@@ -1,0 +1,17 @@
+{
+  "GhostARIS": {
+    "detector_name": "GhostARIS",
+    "status": "success",
+    "findings": [
+      {
+        "finding_index": 1,
+        "class_name": "Lorg/proninyaroslav/libretorrent/MainActivity;",
+        "method_name": "onCreate",
+        "original_detection": null,
+        "llm_analysis": "VERDICT: VULNERABLE\n\nCONFIDENCE: HIGH\n\nREASONING:\nThe code slice clearly demonstrates all three conditions of the GhostARIS attack pattern:\n\n1. **FLAG_NOT_TOUCHABLE and FLAG_NOT_FOCUSABLE together**: The code sets `v4_1.flags = 24` (decimal). Converting 24 to binary reveals it contains both flags:\n   - `FLAG_NOT_TOUCHABLE` = 0x00000010 (16 decimal)\n   - `FLAG_NOT_FOCUSABLE` = 0x00000008 (8 decimal)\n   - 16 + 8 = 24, confirming both flags are set simultaneously.\n\n2. **Alpha = 1.0 (fully opaque)**: The code sets `v4_1.alpha = 1065353216`. This is the IEEE 754 floating-point representation of 1.0f (0x3F800000 in hex, 1065353216 in decimal), making the window fully opaque.\n\n3. **setWindowAnimations with animation resource**: The code calls `v2_1.setWindowAnimations(2131951926)` where 2131951926 is a resource ID pointing to a custom animation resource. Additionally, the code creates a WindowManager.LayoutParams (`v13_3`) that also sets `windowAnimations = 2131951926` and adds a view with these parameters to the window manager.\n\nAll three GhostARIS conditions are unequivocally met in this code. The pattern appears in MainActivity.onCreate(), which is executed when the activity launches, making it particularly dangerous as it activates immediately upon app startup.\n\nATTACK_SCENARIO:\nThis implementation creates an invisible, non-interactive overlay that can hijack user interactions. The combination of flags prevents the window from receiving touch or focus events, while the full opacity makes it visually undetectable. The custom animation (resource ID 2131951926) could potentially have a long duration, maintaining the overlay state. An attacker could:\n1. Display fake UI elements (login screens, payment forms) over legitimate apps\n2. Capture sensitive input (passwords, PINs) without user awareness\n3. Perform clickjacking attacks by overlaying invisible buttons over legitimate UI elements\n4. Bypass security dialogs or permission prompts by intercepting touches\n\nEven though this appears in an open-source torrent client's MainActivity, the pattern itself is dangerous. Malicious actors could repackage this app or inject similar code into other apps to create persistent overlay attacks.\n\nRECOMMENDATION:\n1. **Remove the overlay pattern**: Eliminate the combination of NOT_TOUCHABLE, NOT_FOCUSABLE flags with alpha=1.0 and custom animations for overlay windows.\n2. **Use standard window management**: If overlay functionality is necessary, use SYSTEM_ALERT_WINDOW permission with proper user consent and follow Android's overlay guidelines.\n3. **Security review**: Conduct a thorough security audit of the app to identify why this pattern was implemented and whether it serves any legitimate purpose.\n4. **Animation validation**: If animations are necessary, ensure they have reasonable durations and don't create persistent invisible states.\n5. **User transparency**: Any overlay functionality should be clearly indicated to users with visual cues and explicit permission requests.",
+        "llm_verdict": "YES",
+        "llm_confidence": null
+      }
+    ]
+  }
+}

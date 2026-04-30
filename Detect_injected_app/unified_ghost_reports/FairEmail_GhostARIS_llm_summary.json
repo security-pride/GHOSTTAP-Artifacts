@@ -1,0 +1,17 @@
+{
+  "GhostARIS": {
+    "detector_name": "GhostARIS",
+    "status": "success",
+    "findings": [
+      {
+        "finding_index": 1,
+        "class_name": "Leu/faircode/email/ActivityMain;",
+        "method_name": "onCreate",
+        "original_detection": null,
+        "llm_analysis": "VERDICT: VULNERABLE\n\nCONFIDENCE: HIGH\n\nREASONING:\nThe code slice clearly demonstrates all three conditions of the GhostARIS attack pattern:\n\n1. **Window Flags**: The code sets `v2_22.flags = 24`. In decimal, 24 corresponds to the bitwise OR of:\n   - `FLAG_NOT_TOUCHABLE` (0x00000010 = 16)\n   - `FLAG_NOT_FOCUSABLE` (0x00000008 = 8)\n   - 16 + 8 = 24, confirming both flags are set together.\n\n2. **Alpha Value**: The code sets `v2_22.alpha = 1065353216`. This is the IEEE 754 floating-point representation of 1.0f (fully opaque). The integer 1065353216 corresponds to 0x3F800000 in hex, which is the binary representation of 1.0 in single-precision floating point.\n\n3. **Window Animations**: The code calls `v0_12.setWindowAnimations(eu.faircode.email.R$style.GhostAnimationStyle)`. This sets a custom animation style named \"GhostAnimationStyle\", which could potentially have a long duration to maintain the overlay state.\n\nAll three GhostARIS conditions are definitively met in this code. The pattern appears in the `onCreate` method of `ActivityMain`, which is the main entry point of the application. The presence of this pattern in any component constitutes the vulnerability, regardless of the app's legitimate functionality.\n\nATTACK_SCENARIO:\nAn attacker could exploit this GhostARIS pattern to create an invisible, non-interactive overlay that hijacks user interactions. The combination of flags makes the window ignore all touch and focus events, while the alpha=1.0 makes it fully opaque (though potentially invisible if no content is drawn). The custom animation could be configured with a long duration to maintain this state. This could be used to:\n1. Capture sensitive input (passwords, PINs) by overlaying legitimate UI elements\n2. Perform clickjacking attacks by intercepting taps intended for underlying apps\n3. Create persistent overlays that block access to critical system functions\n4. Bypass security dialogs or permission prompts by rendering them non-interactive\n\nEven though this appears in the MainActivity, the pattern itself is dangerous as it could be triggered during specific app states or combined with other malicious code to enable UI redressing attacks.\n\nRECOMMENDATION:\n1. **Immediate Fix**: Remove the combination of `FLAG_NOT_TOUCHABLE | FLAG_NOT_FOCUSABLE` with `alpha=1.0` and custom animations. If non-interactive windows are necessary, use transparent alpha values or ensure they don't block user interaction.\n2. **Security Review**: Audit all window management code in the application for similar patterns in other activities, services, or broadcast receivers.\n3. **Animation Validation**: If custom animations are required, ensure they have reasonable durations and don't create persistent overlay states.\n4. **Permission Review**: Verify that the app doesn't request unnecessary permissions like `SYSTEM_ALERT_WINDOW` that could amplify this vulnerability.\n5. **Testing**: Implement UI security testing to detect overlay attacks, including automated tests that check for window flag combinations and opacity settings.",
+        "llm_verdict": "YES",
+        "llm_confidence": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,1213 @@
+{
+  "apk_path": "40apps/K9Mail_GhostARIS.apk",
+  "apk_name": "K9Mail_GhostARIS.apk",
+  "total_duration": 278.49,
+  "detectors": {
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 36.84
+    },
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class_name": "Lcom/fsck/k9/activity/MainActivity;",
+          "method_name": "onCreate",
+          "flags": {
+            "has_not_touchable": true,
+            "has_not_focusable": true,
+            "found_flags": [
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE"
+            ]
+          },
+          "alpha": {
+            "has_alpha_1": true
+          },
+          "animation": {
+            "has_long_animation": false,
+            "resource_names": [],
+            "durations": []
+          },
+          "slice_id": 0,
+          "confidence": "HIGH"
+        }
+      ],
+      "code_slices": [
+        {
+          "method_signature": "Lcom/fsck/k9/activity/MainActivity;.onCreate(Landroid/os/Bundle;)V",
+          "instructions": [
+            {
+              "index": 0,
+              "instruction": "invoke-super",
+              "output": "v8, v9, Lcom/fsck/k9/ui/base/BaseActivity;->onCreate(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 1,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 2,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->getWindow()Landroid/view/Window;",
+              "relevant": true
+            },
+            {
+              "index": 3,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 4,
+              "instruction": "invoke-virtual",
+              "output": "v0, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;",
+              "relevant": true
+            },
+            {
+              "index": 5,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 6,
+              "instruction": "const/16",
+              "output": "v2, 24",
+              "relevant": false
+            },
+            {
+              "index": 7,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->flags I",
+              "relevant": false
+            },
+            {
+              "index": 8,
+              "instruction": "const/high16",
+              "output": "v2, 1065353216",
+              "relevant": false
+            },
+            {
+              "index": 9,
+              "instruction": "iput",
+              "output": "v2, v1, Landroid/view/WindowManager$LayoutParams;->alpha F",
+              "relevant": false
+            },
+            {
+              "index": 10,
+              "instruction": "invoke-virtual",
+              "output": "v0, v1, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V",
+              "relevant": true
+            },
+            {
+              "index": 11,
+              "instruction": "const/high16",
+              "output": "v2, 16973824",
+              "relevant": false
+            },
+            {
+              "index": 12,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, Landroid/view/Window;->setWindowAnimations(I)V",
+              "relevant": true
+            },
+            {
+              "index": 13,
+              "instruction": "goto",
+              "output": "+5h",
+              "relevant": false
+            },
+            {
+              "index": 14,
+              "instruction": "move-exception",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 15,
+              "instruction": "invoke-virtual",
+              "output": "v0, Ljava/lang/Exception;->printStackTrace()V",
+              "relevant": false
+            },
+            {
+              "index": 16,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 17,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 18,
+              "instruction": "invoke-virtual",
+              "output": "v0, Landroid/content/Intent;->getAction()Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 19,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 20,
+              "instruction": "const-string",
+              "output": "v1, \"android.intent.action.MAIN\"",
+              "relevant": false
+            },
+            {
+              "index": 21,
+              "instruction": "invoke-static",
+              "output": "v0, v1, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object; Ljava/lang/Object;)Z",
+              "relevant": false
+            },
+            {
+              "index": 22,
+              "instruction": "move-result",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 23,
+              "instruction": "const/4",
+              "output": "v1, 0",
+              "relevant": false
+            },
+            {
+              "index": 24,
+              "instruction": "if-eqz",
+              "output": "v0, +01fh",
+              "relevant": false
+            },
+            {
+              "index": 25,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 26,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 27,
+              "instruction": "const-string",
+              "output": "v2, \"android.intent.category.LAUNCHER\"",
+              "relevant": false
+            },
+            {
+              "index": 28,
+              "instruction": "invoke-virtual",
+              "output": "v0, v2, Landroid/content/Intent;->hasCategory(Ljava/lang/String;)Z",
+              "relevant": false
+            },
+            {
+              "index": 29,
+              "instruction": "move-result",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 30,
+              "instruction": "if-eqz",
+              "output": "v0, +013h",
+              "relevant": false
+            },
+            {
+              "index": 31,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->isTaskRoot()Z",
+              "relevant": false
+            },
+            {
+              "index": 32,
+              "instruction": "move-result",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 33,
+              "instruction": "if-nez",
+              "output": "v0, +00dh",
+              "relevant": false
+            },
+            {
+              "index": 34,
+              "instruction": "const-string",
+              "output": "v0, \"Not displaying MessageList. Only bringing the app task to the foreground.\"",
+              "relevant": false
+            },
+            {
+              "index": 35,
+              "instruction": "new-array",
+              "output": "v1, v1, [Ljava/lang/Object;",
+              "relevant": false
+            },
+            {
+              "index": 36,
+              "instruction": "invoke-static",
+              "output": "v0, v1, Lnet/thunderbird/core/logging/legacy/Log;->v(Ljava/lang/String; [Ljava/lang/Object;)V",
+              "relevant": false
+            },
+            {
+              "index": 37,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->finish()V",
+              "relevant": false
+            },
+            {
+              "index": 38,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 39,
+              "instruction": "invoke-direct",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->getAccountManager()Lnet/thunderbird/core/android/account/LegacyAccountDtoManager;",
+              "relevant": false
+            },
+            {
+              "index": 40,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 41,
+              "instruction": "invoke-interface",
+              "output": "v0, Lnet/thunderbird/core/android/account/LegacyAccountDtoManager;->getAccounts()Ljava/util/List;",
+              "relevant": false
+            },
+            {
+              "index": 42,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 43,
+              "instruction": "invoke-direct",
+              "output": "v8, v0, Lcom/fsck/k9/activity/MainActivity;->deleteIncompleteAccounts(Ljava/util/List;)V",
+              "relevant": false
+            },
+            {
+              "index": 44,
+              "instruction": "move-object",
+              "output": "v2, v0",
+              "relevant": false
+            },
+            {
+              "index": 45,
+              "instruction": "check-cast",
+              "output": "v2, Ljava/lang/Iterable;",
+              "relevant": false
+            },
+            {
+              "index": 46,
+              "instruction": "const/4",
+              "output": "v3, 0",
+              "relevant": false
+            },
+            {
+              "index": 47,
+              "instruction": "instance-of",
+              "output": "v4, v2, Ljava/util/Collection;",
+              "relevant": false
+            },
+            {
+              "index": 48,
+              "instruction": "if-eqz",
+              "output": "v4, +00ch",
+              "relevant": false
+            },
+            {
+              "index": 49,
+              "instruction": "move-object",
+              "output": "v4, v2",
+              "relevant": false
+            },
+            {
+              "index": 50,
+              "instruction": "check-cast",
+              "output": "v4, Ljava/util/Collection;",
+              "relevant": false
+            },
+            {
+              "index": 51,
+              "instruction": "invoke-interface",
+              "output": "v4, Ljava/util/Collection;->isEmpty()Z",
+              "relevant": false
+            },
+            {
+              "index": 52,
+              "instruction": "move-result",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 53,
+              "instruction": "if-eqz",
+              "output": "v4, +003h",
+              "relevant": false
+            },
+            {
+              "index": 54,
+              "instruction": "goto",
+              "output": "+1ch",
+              "relevant": false
+            },
+            {
+              "index": 55,
+              "instruction": "invoke-interface",
+              "output": "v2, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;",
+              "relevant": false
+            },
+            {
+              "index": 56,
+              "instruction": "move-result-object",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 57,
+              "instruction": "invoke-interface",
+              "output": "v4, Ljava/util/Iterator;->hasNext()Z",
+              "relevant": false
+            },
+            {
+              "index": 58,
+              "instruction": "move-result",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 59,
+              "instruction": "if-eqz",
+              "output": "v5, +012h",
+              "relevant": false
+            },
+            {
+              "index": 60,
+              "instruction": "invoke-interface",
+              "output": "v4, Ljava/util/Iterator;->next()Ljava/lang/Object;",
+              "relevant": false
+            },
+            {
+              "index": 61,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 62,
+              "instruction": "move-object",
+              "output": "v6, v5",
+              "relevant": false
+            },
+            {
+              "index": 63,
+              "instruction": "check-cast",
+              "output": "v6, Lnet/thunderbird/core/android/account/LegacyAccountDto;",
+              "relevant": false
+            },
+            {
+              "index": 64,
+              "instruction": "const/4",
+              "output": "v7, 0",
+              "relevant": false
+            },
+            {
+              "index": 65,
+              "instruction": "invoke-virtual",
+              "output": "v6, Lnet/thunderbird/core/android/account/LegacyAccountDto;->isFinishedSetup()Z",
+              "relevant": false
+            },
+            {
+              "index": 66,
+              "instruction": "move-result",
+              "output": "v6",
+              "relevant": false
+            },
+            {
+              "index": 67,
+              "instruction": "if-eqz",
+              "output": "v6, -012h",
+              "relevant": false
+            },
+            {
+              "index": 68,
+              "instruction": "const/4",
+              "output": "v1, 1",
+              "relevant": false
+            },
+            {
+              "index": 69,
+              "instruction": "goto",
+              "output": "+2h",
+              "relevant": false
+            },
+            {
+              "index": 70,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 71,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 72,
+              "instruction": "if-nez",
+              "output": "v1, +012h",
+              "relevant": false
+            },
+            {
+              "index": 73,
+              "instruction": "sget-object",
+              "output": "v2, Lapp/k9mail/feature/launcher/FeatureLauncherActivity;->Companion Lapp/k9mail/feature/launcher/FeatureLauncherActivity$Companion;",
+              "relevant": false
+            },
+            {
+              "index": 74,
+              "instruction": "move-object",
+              "output": "v3, v8",
+              "relevant": false
+            },
+            {
+              "index": 75,
+              "instruction": "check-cast",
+              "output": "v3, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 76,
+              "instruction": "sget-object",
+              "output": "v4, Lapp/k9mail/feature/launcher/FeatureLauncherTarget$Onboarding;->INSTANCE Lapp/k9mail/feature/launcher/FeatureLauncherTarget$Onboarding;",
+              "relevant": false
+            },
+            {
+              "index": 77,
+              "instruction": "check-cast",
+              "output": "v4, Lapp/k9mail/feature/launcher/FeatureLauncherTarget;",
+              "relevant": false
+            },
+            {
+              "index": 78,
+              "instruction": "invoke-virtual",
+              "output": "v2, v3, v4, Lapp/k9mail/feature/launcher/FeatureLauncherActivity$Companion;->launch(Landroid/content/Context; Lapp/k9mail/feature/launcher/FeatureLauncherTarget;)V",
+              "relevant": false
+            },
+            {
+              "index": 79,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->finish()V",
+              "relevant": false
+            },
+            {
+              "index": 80,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 81,
+              "instruction": "move-object",
+              "output": "v2, v8",
+              "relevant": false
+            },
+            {
+              "index": 82,
+              "instruction": "check-cast",
+              "output": "v2, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 83,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 84,
+              "instruction": "move-result-object",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 85,
+              "instruction": "invoke-static",
+              "output": "v2, v3, Lcom/fsck/k9/activity/UpgradeDatabases;->actionUpgradeDatabases(Landroid/content/Context; Landroid/content/Intent;)Z",
+              "relevant": false
+            },
+            {
+              "index": 86,
+              "instruction": "move-result",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 87,
+              "instruction": "if-eqz",
+              "output": "v2, +006h",
+              "relevant": false
+            },
+            {
+              "index": 88,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->finish()V",
+              "relevant": false
+            },
+            {
+              "index": 89,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 90,
+              "instruction": "invoke-direct",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->useSplitView()Z",
+              "relevant": false
+            },
+            {
+              "index": 91,
+              "instruction": "move-result",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 92,
+              "instruction": "if-eqz",
+              "output": "v2, +008h",
+              "relevant": false
+            },
+            {
+              "index": 93,
+              "instruction": "sget",
+              "output": "v2, Lcom/fsck/k9/ui/R$layout;->split_message_list I",
+              "relevant": false
+            },
+            {
+              "index": 94,
+              "instruction": "invoke-virtual",
+              "output": "v8, v2, Lcom/fsck/k9/activity/MainActivity;->setLayout(I)V",
+              "relevant": false
+            },
+            {
+              "index": 95,
+              "instruction": "goto",
+              "output": "+4bh",
+              "relevant": false
+            },
+            {
+              "index": 96,
+              "instruction": "sget",
+              "output": "v2, Lcom/fsck/k9/ui/R$layout;->message_list I",
+              "relevant": false
+            },
+            {
+              "index": 97,
+              "instruction": "invoke-virtual",
+              "output": "v8, v2, Lcom/fsck/k9/activity/MainActivity;->setLayout(I)V",
+              "relevant": false
+            },
+            {
+              "index": 98,
+              "instruction": "sget",
+              "output": "v2, Lcom/fsck/k9/ui/R$id;->container I",
+              "relevant": false
+            },
+            {
+              "index": 99,
+              "instruction": "invoke-virtual",
+              "output": "v8, v2, Lcom/fsck/k9/activity/MainActivity;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 100,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 101,
+              "instruction": "move-object",
+              "output": "v3, v2",
+              "relevant": false
+            },
+            {
+              "index": 102,
+              "instruction": "check-cast",
+              "output": "v3, Lcom/fsck/k9/view/ViewSwitcher;",
+              "relevant": false
+            },
+            {
+              "index": 103,
+              "instruction": "const/4",
+              "output": "v4, 0",
+              "relevant": false
+            },
+            {
+              "index": 104,
+              "instruction": "move-object",
+              "output": "v5, v8",
+              "relevant": false
+            },
+            {
+              "index": 105,
+              "instruction": "check-cast",
+              "output": "v5, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 106,
+              "instruction": "sget",
+              "output": "v6, Lcom/fsck/k9/ui/R$anim;->slide_in_left I",
+              "relevant": false
+            },
+            {
+              "index": 107,
+              "instruction": "invoke-static",
+              "output": "v5, v6, Landroid/view/animation/AnimationUtils;->loadAnimation(Landroid/content/Context; I)Landroid/view/animation/Animation;",
+              "relevant": false
+            },
+            {
+              "index": 108,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 109,
+              "instruction": "invoke-virtual",
+              "output": "v3, v5, Lcom/fsck/k9/view/ViewSwitcher;->setFirstInAnimation(Landroid/view/animation/Animation;)V",
+              "relevant": false
+            },
+            {
+              "index": 110,
+              "instruction": "move-object",
+              "output": "v5, v8",
+              "relevant": false
+            },
+            {
+              "index": 111,
+              "instruction": "check-cast",
+              "output": "v5, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 112,
+              "instruction": "sget",
+              "output": "v6, Lcom/fsck/k9/ui/R$anim;->slide_out_right I",
+              "relevant": false
+            },
+            {
+              "index": 113,
+              "instruction": "invoke-static",
+              "output": "v5, v6, Landroid/view/animation/AnimationUtils;->loadAnimation(Landroid/content/Context; I)Landroid/view/animation/Animation;",
+              "relevant": false
+            },
+            {
+              "index": 114,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 115,
+              "instruction": "invoke-virtual",
+              "output": "v3, v5, Lcom/fsck/k9/view/ViewSwitcher;->setFirstOutAnimation(Landroid/view/animation/Animation;)V",
+              "relevant": false
+            },
+            {
+              "index": 116,
+              "instruction": "move-object",
+              "output": "v5, v8",
+              "relevant": false
+            },
+            {
+              "index": 117,
+              "instruction": "check-cast",
+              "output": "v5, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 118,
+              "instruction": "sget",
+              "output": "v6, Lcom/fsck/k9/ui/R$anim;->slide_in_right I",
+              "relevant": false
+            },
+            {
+              "index": 119,
+              "instruction": "invoke-static",
+              "output": "v5, v6, Landroid/view/animation/AnimationUtils;->loadAnimation(Landroid/content/Context; I)Landroid/view/animation/Animation;",
+              "relevant": false
+            },
+            {
+              "index": 120,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 121,
+              "instruction": "invoke-virtual",
+              "output": "v3, v5, Lcom/fsck/k9/view/ViewSwitcher;->setSecondInAnimation(Landroid/view/animation/Animation;)V",
+              "relevant": false
+            },
+            {
+              "index": 122,
+              "instruction": "move-object",
+              "output": "v5, v8",
+              "relevant": false
+            },
+            {
+              "index": 123,
+              "instruction": "check-cast",
+              "output": "v5, Landroid/content/Context;",
+              "relevant": false
+            },
+            {
+              "index": 124,
+              "instruction": "sget",
+              "output": "v6, Lcom/fsck/k9/ui/R$anim;->slide_out_left I",
+              "relevant": false
+            },
+            {
+              "index": 125,
+              "instruction": "invoke-static",
+              "output": "v5, v6, Landroid/view/animation/AnimationUtils;->loadAnimation(Landroid/content/Context; I)Landroid/view/animation/Animation;",
+              "relevant": false
+            },
+            {
+              "index": 126,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 127,
+              "instruction": "invoke-virtual",
+              "output": "v3, v5, Lcom/fsck/k9/view/ViewSwitcher;->setSecondOutAnimation(Landroid/view/animation/Animation;)V",
+              "relevant": false
+            },
+            {
+              "index": 128,
+              "instruction": "move-object",
+              "output": "v5, v8",
+              "relevant": false
+            },
+            {
+              "index": 129,
+              "instruction": "check-cast",
+              "output": "v5, Lcom/fsck/k9/view/ViewSwitcher$OnSwitchCompleteListener;",
+              "relevant": false
+            },
+            {
+              "index": 130,
+              "instruction": "invoke-virtual",
+              "output": "v3, v5, Lcom/fsck/k9/view/ViewSwitcher;->setOnSwitchCompleteListener(Lcom/fsck/k9/view/ViewSwitcher$OnSwitchCompleteListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 131,
+              "instruction": "nop",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 132,
+              "instruction": "check-cast",
+              "output": "v2, Lcom/fsck/k9/view/ViewSwitcher;",
+              "relevant": false
+            },
+            {
+              "index": 133,
+              "instruction": "iput-object",
+              "output": "v2, v8, Lcom/fsck/k9/activity/MainActivity;->viewSwitcher Lcom/fsck/k9/view/ViewSwitcher;",
+              "relevant": false
+            },
+            {
+              "index": 134,
+              "instruction": "invoke-direct",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->initializeActionBar()V",
+              "relevant": false
+            },
+            {
+              "index": 135,
+              "instruction": "invoke-direct",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->initializeDrawer()V",
+              "relevant": false
+            },
+            {
+              "index": 136,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 137,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 138,
+              "instruction": "const-string",
+              "output": "v3, \"getIntent(...)\"",
+              "relevant": false
+            },
+            {
+              "index": 139,
+              "instruction": "invoke-static",
+              "output": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "relevant": false
+            },
+            {
+              "index": 140,
+              "instruction": "invoke-direct",
+              "output": "v8, v2, Lcom/fsck/k9/activity/MainActivity;->decodeExtras(Landroid/content/Intent;)Z",
+              "relevant": false
+            },
+            {
+              "index": 141,
+              "instruction": "move-result",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 142,
+              "instruction": "if-nez",
+              "output": "v2, +003h",
+              "relevant": false
+            },
+            {
+              "index": 143,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            },
+            {
+              "index": 144,
+              "instruction": "invoke-virtual",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->isDrawerEnabled()Z",
+              "relevant": false
+            },
+            {
+              "index": 145,
+              "instruction": "move-result",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 146,
+              "instruction": "if-eqz",
+              "output": "v2, +005h",
+              "relevant": false
+            },
+            {
+              "index": 147,
+              "instruction": "invoke-direct",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->configureDrawer()V",
+              "relevant": false
+            },
+            {
+              "index": 148,
+              "instruction": "invoke-direct",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->findFragments()V",
+              "relevant": false
+            },
+            {
+              "index": 149,
+              "instruction": "invoke-direct",
+              "output": "v8, v9, Lcom/fsck/k9/activity/MainActivity;->initializeDisplayMode(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 150,
+              "instruction": "invoke-direct",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->initializeLayout()V",
+              "relevant": false
+            },
+            {
+              "index": 151,
+              "instruction": "invoke-direct",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->initializeFragments()V",
+              "relevant": false
+            },
+            {
+              "index": 152,
+              "instruction": "invoke-direct",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->displayViews()V",
+              "relevant": false
+            },
+            {
+              "index": 153,
+              "instruction": "invoke-direct",
+              "output": "v8, Lcom/fsck/k9/activity/MainActivity;->initializeFunding()V",
+              "relevant": false
+            },
+            {
+              "index": 154,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            }
+          ],
+          "dependencies": [
+            {
+              "from_class": "Lcom/fsck/k9/view/ViewSwitcher;",
+              "from_method": "setFirstOutAnimation"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "initializeLayout"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "initializeFragments"
+            },
+            {
+              "from_class": "Lnet/thunderbird/core/logging/legacy/Log;",
+              "from_method": "v"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/view/ViewSwitcher;",
+              "from_method": "setOnSwitchCompleteListener"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Lnet/thunderbird/core/android/account/LegacyAccountDtoManager;",
+              "from_method": "getAccounts"
+            },
+            {
+              "from_class": "Ljava/lang/Iterable;",
+              "from_method": "iterator"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/ui/base/BaseActivity;",
+              "from_method": "onCreate"
+            },
+            {
+              "from_class": "Ljava/util/Iterator;",
+              "from_method": "next"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/view/ViewSwitcher;",
+              "from_method": "setSecondInAnimation"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "initializeDrawer"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "initializeDisplayMode"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setWindowAnimations"
+            },
+            {
+              "from_class": "Landroid/content/Intent;",
+              "from_method": "getAction"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "useSplitView"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Landroid/content/Intent;",
+              "from_method": "hasCategory"
+            },
+            {
+              "from_class": "Ljava/util/Iterator;",
+              "from_method": "hasNext"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "initializeFunding"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "deleteIncompleteAccounts"
+            },
+            {
+              "from_class": "Lkotlin/jvm/internal/Intrinsics;",
+              "from_method": "areEqual"
+            },
+            {
+              "from_class": "Landroid/view/animation/AnimationUtils;",
+              "from_method": "loadAnimation"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "displayViews"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "initializeActionBar"
+            },
+            {
+              "from_class": "Ljava/lang/Exception;",
+              "from_method": "printStackTrace"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "finish"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "getAccountManager"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Landroid/view/animation/AnimationUtils;",
+              "from_method": "loadAnimation"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/view/ViewSwitcher;",
+              "from_method": "setSecondOutAnimation"
+            },
+            {
+              "from_class": "Lnet/thunderbird/core/android/account/LegacyAccountDto;",
+              "from_method": "isFinishedSetup"
+            },
+            {
+              "from_class": "Ljava/util/Collection;",
+              "from_method": "isEmpty"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "finish"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "isTaskRoot"
+            },
+            {
+              "from_class": "Landroid/view/animation/AnimationUtils;",
+              "from_method": "loadAnimation"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "setLayout"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setAttributes"
+            },
+            {
+              "from_class": "Lkotlin/jvm/internal/Intrinsics;",
+              "from_method": "checkNotNullExpressionValue"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/view/ViewSwitcher;",
+              "from_method": "setFirstInAnimation"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "isDrawerEnabled"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "getAttributes"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "setLayout"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/UpgradeDatabases;",
+              "from_method": "actionUpgradeDatabases"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "decodeExtras"
+            },
+            {
+              "from_class": "Lapp/k9mail/feature/launcher/FeatureLauncherActivity$Companion;",
+              "from_method": "launch"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "findFragments"
+            },
+            {
+              "from_class": "Landroid/view/animation/AnimationUtils;",
+              "from_method": "loadAnimation"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "finish"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "getWindow"
+            },
+            {
+              "from_class": "Lcom/fsck/k9/activity/MainActivity;",
+              "from_method": "configureDrawer"
+            }
+          ],
+          "source_code": "\n    public void onCreate(android.os.Bundle p9)\n    {\n        super.onCreate(p9);\n        try {\n            String v0_7 = this.getWindow();\n            int v1_3 = v0_7.getAttributes();\n            v1_3.flags = 24;\n            v1_3.alpha = 1065353216;\n            v0_7.setAttributes(v1_3);\n            v0_7.setWindowAnimations(16973824);\n        } catch (String v0_0) {\n            v0_0.printStackTrace();\n        }\n        int v1_2 = 0;\n        if ((!kotlin.jvm.internal.Intrinsics.areEqual(this.getIntent().getAction(), \"android.intent.action.MAIN\")) || ((!this.getIntent().hasCategory(\"android.intent.category.LAUNCHER\")) || (this.isTaskRoot()))) {\n            String v0_10 = this.getAccountManager().getAccounts();\n            this.deleteIncompleteAccounts(v0_10);\n            boolean v2_9 = ((Iterable) v0_10);\n            if ((!(v2_9 instanceof java.util.Collection)) || (!((java.util.Collection) v2_9).isEmpty())) {\n                int v4_6 = v2_9.iterator();\n                while (v4_6.hasNext()) {\n                    if (((net.thunderbird.core.android.account.LegacyAccountDto) v4_6.next()).isFinishedSetup()) {\n                        v1_2 = 1;\n                    }\n                }\n            }\n            if (v1_2 != 0) {\n                if (!com.fsck.k9.activity.UpgradeDatabases.actionUpgradeDatabases(((android.content.Context) this), this.getIntent())) {\n                    if (!this.useSplitView()) {\n                        this.setLayout(com.fsck.k9.ui.R$layout.message_list);\n                        boolean v2_17 = this.findViewById(com.fsck.k9.ui.R$id.container);\n                        String v3_5 = ((com.fsck.k9.view.ViewSwitcher) v2_17);\n                        v3_5.setFirstInAnimation(android.view.animation.AnimationUtils.loadAnimation(((android.content.Context) this), com.fsck.k9.ui.R$anim.slide_in_left));\n                        v3_5.setFirstOutAnimation(android.view.animation.AnimationUtils.loadAnimation(((android.content.Context) this), com.fsck.k9.ui.R$anim.slide_out_right));\n                        v3_5.setSecondInAnimation(android.view.animation.AnimationUtils.loadAnimation(((android.content.Context) this), com.fsck.k9.ui.R$anim.slide_in_right));\n                        v3_5.setSecondOutAnimation(android.view.animation.AnimationUtils.loadAnimation(((android.content.Context) this), com.fsck.k9.ui.R$anim.slide_out_left));\n                        v3_5.setOnSwitchCompleteListener(((com.fsck.k9.view.ViewSwitcher$OnSwitchCompleteListener) this));\n                        this.viewSwitcher = ((com.fsck.k9.view.ViewSwitcher) v2_17);\n                    } else {\n                        this.setLayout(com.fsck.k9.ui.R$layout.split_message_list);\n                    }\n                    this.initializeActionBar();\n                    this.initializeDrawer();\n                    boolean v2_3 = this.getIntent();\n                    kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v2_3, \"getIntent(...)\");\n                    if (this.decodeExtras(v2_3)) {\n                        if (this.isDrawerEnabled()) {\n                            this.configureDrawer();\n                        }\n                        this.findFragments();\n                        this.initializeDisplayMode(p9);\n                        this.initializeLayout();\n                        this.initializeFragments();\n                        this.displayViews();\n                        this.initializeFunding();\n                        return;\n                    } else {\n                        return;\n                    }\n                } else {\n                    this.finish();\n                    return;\n                }\n            } else {\n                app.k9mail.feature.launcher.FeatureLauncherActivity.Companion.launch(((android.content.Context) this), ((app.k9mail.feature.launcher.FeatureLauncherTarget) app.k9mail.feature.launcher.FeatureLauncherTarget$Onboarding.INSTANCE));\n                this.finish();\n                return;\n            }\n        } else {\n            int v1_0 = new Object[0];\n            net.thunderbird.core.logging.legacy.Log.v(\"Not displaying MessageList. Only bringing the app task to the foreground.\", v1_0);\n            this.finish();\n            return;\n        }\n    }\n"
+        }
+      ],
+      "duration": 54.24
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 70.55
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 72.28
+    }
+  }
+}

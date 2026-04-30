@@ -1,0 +1,1124 @@
+{
+  "apk_path": "40apps/Markor_GhostARIS.apk",
+  "apk_name": "Markor_GhostARIS.apk",
+  "total_duration": 50.38,
+  "detectors": {
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 7.78
+    },
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class_name": "Lnet/gsantner/markor/activity/MainActivity;",
+          "method_name": "onCreate",
+          "flags": {
+            "has_not_touchable": true,
+            "has_not_focusable": true,
+            "found_flags": [
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE",
+              "FLAG_NOT_TOUCHABLE",
+              "FLAG_NOT_FOCUSABLE"
+            ]
+          },
+          "alpha": {
+            "has_alpha_1": true
+          },
+          "animation": {
+            "has_long_animation": false,
+            "resource_names": [],
+            "durations": []
+          },
+          "slice_id": 0,
+          "confidence": "HIGH"
+        }
+      ],
+      "code_slices": [
+        {
+          "method_signature": "Lnet/gsantner/markor/activity/MainActivity;.onCreate(Landroid/os/Bundle;)V",
+          "instructions": [
+            {
+              "index": 0,
+              "instruction": "invoke-super",
+              "output": "v13, v14, Lnet/gsantner/markor/activity/MarkorBaseActivity;->onCreate(Landroid/os/Bundle;)V",
+              "relevant": false
+            },
+            {
+              "index": 1,
+              "instruction": "invoke-virtual",
+              "output": "v13, Lnet/gsantner/markor/activity/MainActivity;->getWindow()Landroid/view/Window;",
+              "relevant": true
+            },
+            {
+              "index": 2,
+              "instruction": "move-result-object",
+              "output": "v1",
+              "relevant": false
+            },
+            {
+              "index": 3,
+              "instruction": "invoke-virtual",
+              "output": "v1, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;",
+              "relevant": true
+            },
+            {
+              "index": 4,
+              "instruction": "move-result-object",
+              "output": "v2",
+              "relevant": false
+            },
+            {
+              "index": 5,
+              "instruction": "const/16",
+              "output": "v0, 24",
+              "relevant": false
+            },
+            {
+              "index": 6,
+              "instruction": "iput",
+              "output": "v0, v2, Landroid/view/WindowManager$LayoutParams;->flags I",
+              "relevant": false
+            },
+            {
+              "index": 7,
+              "instruction": "const/high16",
+              "output": "v0, 1065353216",
+              "relevant": false
+            },
+            {
+              "index": 8,
+              "instruction": "iput",
+              "output": "v0, v2, Landroid/view/WindowManager$LayoutParams;->alpha F",
+              "relevant": false
+            },
+            {
+              "index": 9,
+              "instruction": "invoke-virtual",
+              "output": "v1, v2, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V",
+              "relevant": true
+            },
+            {
+              "index": 10,
+              "instruction": "const",
+              "output": "v3, 2131886366",
+              "relevant": false
+            },
+            {
+              "index": 11,
+              "instruction": "invoke-virtual",
+              "output": "v1, v3, Landroid/view/Window;->setWindowAnimations(I)V",
+              "relevant": true
+            },
+            {
+              "index": 12,
+              "instruction": "const-string",
+              "output": "v4, \"window\"",
+              "relevant": false
+            },
+            {
+              "index": 13,
+              "instruction": "invoke-virtual",
+              "output": "v13, v4, Lnet/gsantner/markor/activity/MainActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;",
+              "relevant": false
+            },
+            {
+              "index": 14,
+              "instruction": "move-result-object",
+              "output": "v4",
+              "relevant": false
+            },
+            {
+              "index": 15,
+              "instruction": "check-cast",
+              "output": "v4, Landroid/view/WindowManager;",
+              "relevant": false
+            },
+            {
+              "index": 16,
+              "instruction": "if-eqz",
+              "output": "v4, +025h",
+              "relevant": false
+            },
+            {
+              "index": 17,
+              "instruction": "new-instance",
+              "output": "v5, Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 18,
+              "instruction": "invoke-direct",
+              "output": "v5, v13, Landroid/view/View;-><init>(Landroid/content/Context;)V",
+              "relevant": false
+            },
+            {
+              "index": 19,
+              "instruction": "sget",
+              "output": "v6, Landroid/os/Build$VERSION;->SDK_INT I",
+              "relevant": false
+            },
+            {
+              "index": 20,
+              "instruction": "const/16",
+              "output": "v7, 26",
+              "relevant": false
+            },
+            {
+              "index": 21,
+              "instruction": "if-lt",
+              "output": "v6, v7, +006h",
+              "relevant": false
+            },
+            {
+              "index": 22,
+              "instruction": "const/16",
+              "output": "v6, 2038",
+              "relevant": false
+            },
+            {
+              "index": 23,
+              "instruction": "move",
+              "output": "v10, v6",
+              "relevant": false
+            },
+            {
+              "index": 24,
+              "instruction": "goto",
+              "output": "+4h",
+              "relevant": false
+            },
+            {
+              "index": 25,
+              "instruction": "const/16",
+              "output": "v6, 2002",
+              "relevant": false
+            },
+            {
+              "index": 26,
+              "instruction": "move",
+              "output": "v10, v6",
+              "relevant": false
+            },
+            {
+              "index": 27,
+              "instruction": "new-instance",
+              "output": "v7, Landroid/view/WindowManager$LayoutParams;",
+              "relevant": false
+            },
+            {
+              "index": 28,
+              "instruction": "const/16",
+              "output": "v11, 24",
+              "relevant": false
+            },
+            {
+              "index": 29,
+              "instruction": "const/4",
+              "output": "v12, -3",
+              "relevant": false
+            },
+            {
+              "index": 30,
+              "instruction": "const/4",
+              "output": "v8, -1",
+              "relevant": false
+            },
+            {
+              "index": 31,
+              "instruction": "const/4",
+              "output": "v9, -1",
+              "relevant": false
+            },
+            {
+              "index": 32,
+              "instruction": "invoke-direct/range",
+              "output": "v7 ... v12, Landroid/view/WindowManager$LayoutParams;-><init>(I I I I I)V",
+              "relevant": false
+            },
+            {
+              "index": 33,
+              "instruction": "iput",
+              "output": "v0, v7, Landroid/view/WindowManager$LayoutParams;->alpha F",
+              "relevant": false
+            },
+            {
+              "index": 34,
+              "instruction": "iput",
+              "output": "v3, v7, Landroid/view/WindowManager$LayoutParams;->windowAnimations I",
+              "relevant": false
+            },
+            {
+              "index": 35,
+              "instruction": "invoke-interface",
+              "output": "v4, v5, v7, Landroid/view/WindowManager;->addView(Landroid/view/View; Landroid/view/ViewGroup$LayoutParams;)V",
+              "relevant": false
+            },
+            {
+              "index": 36,
+              "instruction": "sget-boolean",
+              "output": "v0, Lnet/gsantner/markor/activity/MainActivity;->IS_DEBUG_ENABLED Z",
+              "relevant": false
+            },
+            {
+              "index": 37,
+              "instruction": "or-int/lit8",
+              "output": "v0, v0, 0",
+              "relevant": false
+            },
+            {
+              "index": 38,
+              "instruction": "sput-boolean",
+              "output": "v0, Lnet/gsantner/markor/activity/MainActivity;->IS_DEBUG_ENABLED Z",
+              "relevant": false
+            },
+            {
+              "index": 39,
+              "instruction": "iget-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_appSettings Lnet/gsantner/opoc/model/GsSharedPreferencesPropertyBackend;",
+              "relevant": false
+            },
+            {
+              "index": 40,
+              "instruction": "check-cast",
+              "output": "v0, Lnet/gsantner/markor/model/AppSettings;",
+              "relevant": false
+            },
+            {
+              "index": 41,
+              "instruction": "invoke-virtual",
+              "output": "v0, Lnet/gsantner/markor/model/AppSettings;->getNotebookDirectory()Ljava/io/File;",
+              "relevant": false
+            },
+            {
+              "index": 42,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 43,
+              "instruction": "invoke-virtual",
+              "output": "v0, Ljava/io/File;->mkdirs()Z",
+              "relevant": false
+            },
+            {
+              "index": 44,
+              "instruction": "goto",
+              "output": "+2h",
+              "relevant": false
+            },
+            {
+              "index": 45,
+              "instruction": "move-exception",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 46,
+              "instruction": "new-instance",
+              "output": "v0, Lnet/gsantner/markor/util/MarkorContextUtils;",
+              "relevant": false
+            },
+            {
+              "index": 47,
+              "instruction": "invoke-direct",
+              "output": "v0, v13, Lnet/gsantner/markor/util/MarkorContextUtils;-><init>(Landroid/content/Context;)V",
+              "relevant": false
+            },
+            {
+              "index": 48,
+              "instruction": "iput-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_cu Lnet/gsantner/markor/util/MarkorContextUtils;",
+              "relevant": false
+            },
+            {
+              "index": 49,
+              "instruction": "const",
+              "output": "v0, 2131492932",
+              "relevant": false
+            },
+            {
+              "index": 50,
+              "instruction": "invoke-virtual",
+              "output": "v13, v0, Lnet/gsantner/markor/activity/MainActivity;->setContentView(I)V",
+              "relevant": false
+            },
+            {
+              "index": 51,
+              "instruction": "const",
+              "output": "v0, 2131296404",
+              "relevant": false
+            },
+            {
+              "index": 52,
+              "instruction": "invoke-virtual",
+              "output": "v13, v0, Lnet/gsantner/markor/activity/MainActivity;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 53,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 54,
+              "instruction": "check-cast",
+              "output": "v0, Lcom/google/android/material/bottomnavigation/BottomNavigationView;",
+              "relevant": false
+            },
+            {
+              "index": 55,
+              "instruction": "iput-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_bottomNav Lcom/google/android/material/bottomnavigation/BottomNavigationView;",
+              "relevant": false
+            },
+            {
+              "index": 56,
+              "instruction": "const",
+              "output": "v0, 2131296602",
+              "relevant": false
+            },
+            {
+              "index": 57,
+              "instruction": "invoke-virtual",
+              "output": "v13, v0, Lnet/gsantner/markor/activity/MainActivity;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 58,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 59,
+              "instruction": "check-cast",
+              "output": "v0, Landroidx/viewpager2/widget/ViewPager2;",
+              "relevant": false
+            },
+            {
+              "index": 60,
+              "instruction": "iput-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_viewPager Landroidx/viewpager2/widget/ViewPager2;",
+              "relevant": false
+            },
+            {
+              "index": 61,
+              "instruction": "const",
+              "output": "v0, 2131296532",
+              "relevant": false
+            },
+            {
+              "index": 62,
+              "instruction": "invoke-virtual",
+              "output": "v13, v0, Lnet/gsantner/markor/activity/MainActivity;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 63,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 64,
+              "instruction": "check-cast",
+              "output": "v0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;",
+              "relevant": false
+            },
+            {
+              "index": 65,
+              "instruction": "iput-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_fab Lcom/google/android/material/floatingactionbutton/FloatingActionButton;",
+              "relevant": false
+            },
+            {
+              "index": 66,
+              "instruction": "iget-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_fab Lcom/google/android/material/floatingactionbutton/FloatingActionButton;",
+              "relevant": false
+            },
+            {
+              "index": 67,
+              "instruction": "new-instance",
+              "output": "v3, Lnet/gsantner/markor/activity/MainActivity$$ExternalSyntheticLambda1;",
+              "relevant": false
+            },
+            {
+              "index": 68,
+              "instruction": "invoke-direct",
+              "output": "v3, v13, Lnet/gsantner/markor/activity/MainActivity$$ExternalSyntheticLambda1;-><init>(Lnet/gsantner/markor/activity/MainActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 69,
+              "instruction": "invoke-virtual",
+              "output": "v0, v3, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 70,
+              "instruction": "iget-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_fab Lcom/google/android/material/floatingactionbutton/FloatingActionButton;",
+              "relevant": false
+            },
+            {
+              "index": 71,
+              "instruction": "new-instance",
+              "output": "v3, Lnet/gsantner/markor/activity/MainActivity$$ExternalSyntheticLambda2;",
+              "relevant": false
+            },
+            {
+              "index": 72,
+              "instruction": "invoke-direct",
+              "output": "v3, v13, Lnet/gsantner/markor/activity/MainActivity$$ExternalSyntheticLambda2;-><init>(Lnet/gsantner/markor/activity/MainActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 73,
+              "instruction": "invoke-virtual",
+              "output": "v0, v3, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 74,
+              "instruction": "iget-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_viewPager Landroidx/viewpager2/widget/ViewPager2;",
+              "relevant": false
+            },
+            {
+              "index": 75,
+              "instruction": "new-instance",
+              "output": "v3, Lnet/gsantner/markor/activity/MainActivity$1;",
+              "relevant": false
+            },
+            {
+              "index": 76,
+              "instruction": "invoke-direct",
+              "output": "v3, v13, Lnet/gsantner/markor/activity/MainActivity$1;-><init>(Lnet/gsantner/markor/activity/MainActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 77,
+              "instruction": "invoke-virtual",
+              "output": "v0, v3, Landroidx/viewpager2/widget/ViewPager2;->registerOnPageChangeCallback(Landroidx/viewpager2/widget/ViewPager2$OnPageChangeCallback;)V",
+              "relevant": false
+            },
+            {
+              "index": 78,
+              "instruction": "const",
+              "output": "v0, 2131296873",
+              "relevant": false
+            },
+            {
+              "index": 79,
+              "instruction": "invoke-virtual",
+              "output": "v13, v0, Lnet/gsantner/markor/activity/MainActivity;->findViewById(I)Landroid/view/View;",
+              "relevant": false
+            },
+            {
+              "index": 80,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 81,
+              "instruction": "check-cast",
+              "output": "v0, Landroidx/appcompat/widget/Toolbar;",
+              "relevant": false
+            },
+            {
+              "index": 82,
+              "instruction": "invoke-virtual",
+              "output": "v13, v0, Lnet/gsantner/markor/activity/MainActivity;->setSupportActionBar(Landroidx/appcompat/widget/Toolbar;)V",
+              "relevant": false
+            },
+            {
+              "index": 83,
+              "instruction": "invoke-direct",
+              "output": "v13, Lnet/gsantner/markor/activity/MainActivity;->optShowRate()V",
+              "relevant": false
+            },
+            {
+              "index": 84,
+              "instruction": "new-instance",
+              "output": "v0, Lnet/gsantner/markor/activity/MainActivity$SectionsPagerAdapter;",
+              "relevant": false
+            },
+            {
+              "index": 85,
+              "instruction": "invoke-virtual",
+              "output": "v13, Lnet/gsantner/markor/activity/MainActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;",
+              "relevant": false
+            },
+            {
+              "index": 86,
+              "instruction": "move-result-object",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 87,
+              "instruction": "invoke-direct",
+              "output": "v0, v13, v3, Lnet/gsantner/markor/activity/MainActivity$SectionsPagerAdapter;-><init>(Lnet/gsantner/markor/activity/MainActivity; Landroidx/fragment/app/FragmentManager;)V",
+              "relevant": false
+            },
+            {
+              "index": 88,
+              "instruction": "iput-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_sectionsAdapter Lnet/gsantner/markor/activity/MainActivity$SectionsPagerAdapter;",
+              "relevant": false
+            },
+            {
+              "index": 89,
+              "instruction": "iget-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_viewPager Landroidx/viewpager2/widget/ViewPager2;",
+              "relevant": false
+            },
+            {
+              "index": 90,
+              "instruction": "iget-object",
+              "output": "v3, v13, Lnet/gsantner/markor/activity/MainActivity;->_sectionsAdapter Lnet/gsantner/markor/activity/MainActivity$SectionsPagerAdapter;",
+              "relevant": false
+            },
+            {
+              "index": 91,
+              "instruction": "invoke-virtual",
+              "output": "v0, v3, Landroidx/viewpager2/widget/ViewPager2;->setAdapter(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V",
+              "relevant": false
+            },
+            {
+              "index": 92,
+              "instruction": "iget-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_viewPager Landroidx/viewpager2/widget/ViewPager2;",
+              "relevant": false
+            },
+            {
+              "index": 93,
+              "instruction": "iget-object",
+              "output": "v3, v13, Lnet/gsantner/markor/activity/MainActivity;->_bottomNav Lcom/google/android/material/bottomnavigation/BottomNavigationView;",
+              "relevant": false
+            },
+            {
+              "index": 94,
+              "instruction": "invoke-virtual",
+              "output": "v3, Lcom/google/android/material/bottomnavigation/BottomNavigationView;->getMenu()Landroid/view/Menu;",
+              "relevant": false
+            },
+            {
+              "index": 95,
+              "instruction": "move-result-object",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 96,
+              "instruction": "invoke-interface",
+              "output": "v3, Landroid/view/Menu;->size()I",
+              "relevant": false
+            },
+            {
+              "index": 97,
+              "instruction": "move-result",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 98,
+              "instruction": "invoke-virtual",
+              "output": "v0, v3, Landroidx/viewpager2/widget/ViewPager2;->setOffscreenPageLimit(I)V",
+              "relevant": false
+            },
+            {
+              "index": 99,
+              "instruction": "iget-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_bottomNav Lcom/google/android/material/bottomnavigation/BottomNavigationView;",
+              "relevant": false
+            },
+            {
+              "index": 100,
+              "instruction": "new-instance",
+              "output": "v3, Lnet/gsantner/markor/activity/MainActivity$$ExternalSyntheticLambda3;",
+              "relevant": false
+            },
+            {
+              "index": 101,
+              "instruction": "invoke-direct",
+              "output": "v3, v13, Lnet/gsantner/markor/activity/MainActivity$$ExternalSyntheticLambda3;-><init>(Lnet/gsantner/markor/activity/MainActivity;)V",
+              "relevant": false
+            },
+            {
+              "index": 102,
+              "instruction": "invoke-virtual",
+              "output": "v0, v3, Lcom/google/android/material/bottomnavigation/BottomNavigationView;->setOnItemSelectedListener(Lcom/google/android/material/navigation/NavigationBarView$OnItemSelectedListener;)V",
+              "relevant": false
+            },
+            {
+              "index": 103,
+              "instruction": "invoke-direct",
+              "output": "v13, Lnet/gsantner/markor/activity/MainActivity;->reduceViewpagerSwipeSensitivity()V",
+              "relevant": false
+            },
+            {
+              "index": 104,
+              "instruction": "iget-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_cu Lnet/gsantner/markor/util/MarkorContextUtils;",
+              "relevant": false
+            },
+            {
+              "index": 105,
+              "instruction": "iget-object",
+              "output": "v3, v13, Lnet/gsantner/markor/activity/MainActivity;->_appSettings Lnet/gsantner/opoc/model/GsSharedPreferencesPropertyBackend;",
+              "relevant": false
+            },
+            {
+              "index": 106,
+              "instruction": "check-cast",
+              "output": "v3, Lnet/gsantner/markor/model/AppSettings;",
+              "relevant": false
+            },
+            {
+              "index": 107,
+              "instruction": "invoke-virtual",
+              "output": "v3, Lnet/gsantner/markor/model/AppSettings;->isSpecialFileLaunchersEnabled()Z",
+              "relevant": false
+            },
+            {
+              "index": 108,
+              "instruction": "move-result",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 109,
+              "instruction": "invoke-virtual",
+              "output": "v0, v13, v3, Lnet/gsantner/markor/util/MarkorContextUtils;->applySpecialLaunchersVisibility(Landroid/content/Context; Z)Lnet/gsantner/opoc/util/GsContextUtils;",
+              "relevant": false
+            },
+            {
+              "index": 110,
+              "instruction": "iget-object",
+              "output": "v0, v13, Lnet/gsantner/markor/activity/MainActivity;->_appSettings Lnet/gsantner/opoc/model/GsSharedPreferencesPropertyBackend;",
+              "relevant": false
+            },
+            {
+              "index": 111,
+              "instruction": "check-cast",
+              "output": "v0, Lnet/gsantner/markor/model/AppSettings;",
+              "relevant": false
+            },
+            {
+              "index": 112,
+              "instruction": "iget-object",
+              "output": "v3, v13, Lnet/gsantner/markor/activity/MainActivity;->_appSettings Lnet/gsantner/opoc/model/GsSharedPreferencesPropertyBackend;",
+              "relevant": false
+            },
+            {
+              "index": 113,
+              "instruction": "check-cast",
+              "output": "v3, Lnet/gsantner/markor/model/AppSettings;",
+              "relevant": false
+            },
+            {
+              "index": 114,
+              "instruction": "invoke-virtual",
+              "output": "v3, Lnet/gsantner/markor/model/AppSettings;->getAppStartupFolderMenuId()Ljava/lang/String;",
+              "relevant": false
+            },
+            {
+              "index": 115,
+              "instruction": "move-result-object",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 116,
+              "instruction": "invoke-virtual",
+              "output": "v0, v3, Lnet/gsantner/markor/model/AppSettings;->getFolderToLoadByMenuId(Ljava/lang/String;)Ljava/io/File;",
+              "relevant": false
+            },
+            {
+              "index": 117,
+              "instruction": "move-result-object",
+              "output": "v0",
+              "relevant": false
+            },
+            {
+              "index": 118,
+              "instruction": "invoke-virtual",
+              "output": "v13, Lnet/gsantner/markor/activity/MainActivity;->getIntent()Landroid/content/Intent;",
+              "relevant": false
+            },
+            {
+              "index": 119,
+              "instruction": "move-result-object",
+              "output": "v3",
+              "relevant": false
+            },
+            {
+              "index": 120,
+              "instruction": "invoke-static",
+              "output": "v3, v0, Lnet/gsantner/markor/util/MarkorContextUtils;->getValidIntentFile(Landroid/content/Intent; Ljava/io/File;)Ljava/io/File;",
+              "relevant": false
+            },
+            {
+              "index": 121,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 122,
+              "instruction": "iput-object",
+              "output": "v5, v13, Lnet/gsantner/markor/activity/MainActivity;->_startFolder Ljava/io/File;",
+              "relevant": false
+            },
+            {
+              "index": 123,
+              "instruction": "iget-object",
+              "output": "v5, v13, Lnet/gsantner/markor/activity/MainActivity;->_startFolder Ljava/io/File;",
+              "relevant": false
+            },
+            {
+              "index": 124,
+              "instruction": "invoke-static",
+              "output": "v5, Lnet/gsantner/opoc/util/GsFileUtils;->isDirectory(Ljava/io/File;)Z",
+              "relevant": false
+            },
+            {
+              "index": 125,
+              "instruction": "move-result",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 126,
+              "instruction": "if-nez",
+              "output": "v5, +00eh",
+              "relevant": false
+            },
+            {
+              "index": 127,
+              "instruction": "iget-object",
+              "output": "v5, v13, Lnet/gsantner/markor/activity/MainActivity;->_startFolder Ljava/io/File;",
+              "relevant": false
+            },
+            {
+              "index": 128,
+              "instruction": "iput-object",
+              "output": "v5, v13, Lnet/gsantner/markor/activity/MainActivity;->_showFile Ljava/io/File;",
+              "relevant": false
+            },
+            {
+              "index": 129,
+              "instruction": "iget-object",
+              "output": "v5, v13, Lnet/gsantner/markor/activity/MainActivity;->_startFolder Ljava/io/File;",
+              "relevant": false
+            },
+            {
+              "index": 130,
+              "instruction": "invoke-virtual",
+              "output": "v5, Ljava/io/File;->getParentFile()Ljava/io/File;",
+              "relevant": false
+            },
+            {
+              "index": 131,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 132,
+              "instruction": "iput-object",
+              "output": "v5, v13, Lnet/gsantner/markor/activity/MainActivity;->_startFolder Ljava/io/File;",
+              "relevant": false
+            },
+            {
+              "index": 133,
+              "instruction": "iget-object",
+              "output": "v5, v13, Lnet/gsantner/markor/activity/MainActivity;->_startFolder Ljava/io/File;",
+              "relevant": false
+            },
+            {
+              "index": 134,
+              "instruction": "invoke-static",
+              "output": "v5, Lnet/gsantner/opoc/util/GsFileUtils;->isDirectory(Ljava/io/File;)Z",
+              "relevant": false
+            },
+            {
+              "index": 135,
+              "instruction": "move-result",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 136,
+              "instruction": "if-nez",
+              "output": "v5, +00ch",
+              "relevant": false
+            },
+            {
+              "index": 137,
+              "instruction": "iget-object",
+              "output": "v5, v13, Lnet/gsantner/markor/activity/MainActivity;->_appSettings Lnet/gsantner/opoc/model/GsSharedPreferencesPropertyBackend;",
+              "relevant": false
+            },
+            {
+              "index": 138,
+              "instruction": "check-cast",
+              "output": "v5, Lnet/gsantner/markor/model/AppSettings;",
+              "relevant": false
+            },
+            {
+              "index": 139,
+              "instruction": "invoke-virtual",
+              "output": "v5, Lnet/gsantner/markor/model/AppSettings;->getNotebookDirectory()Ljava/io/File;",
+              "relevant": false
+            },
+            {
+              "index": 140,
+              "instruction": "move-result-object",
+              "output": "v5",
+              "relevant": false
+            },
+            {
+              "index": 141,
+              "instruction": "iput-object",
+              "output": "v5, v13, Lnet/gsantner/markor/activity/MainActivity;->_startFolder Ljava/io/File;",
+              "relevant": false
+            },
+            {
+              "index": 142,
+              "instruction": "return-void",
+              "output": "",
+              "relevant": false
+            }
+          ],
+          "dependencies": [
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setAttributes"
+            },
+            {
+              "from_class": "Lnet/gsantner/opoc/util/GsFileUtils;",
+              "from_method": "isDirectory"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity;",
+              "from_method": "setContentView"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity$$ExternalSyntheticLambda1;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity$1;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity;",
+              "from_method": "reduceViewpagerSwipeSensitivity"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/model/AppSettings;",
+              "from_method": "isSpecialFileLaunchersEnabled"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/util/MarkorContextUtils;",
+              "from_method": "applySpecialLaunchersVisibility"
+            },
+            {
+              "from_class": "Landroidx/viewpager2/widget/ViewPager2;",
+              "from_method": "setOffscreenPageLimit"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity;",
+              "from_method": "getSystemService"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MarkorBaseActivity;",
+              "from_method": "onCreate"
+            },
+            {
+              "from_class": "Landroid/view/WindowManager$LayoutParams;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Ljava/io/File;",
+              "from_method": "mkdirs"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Landroidx/viewpager2/widget/ViewPager2;",
+              "from_method": "setAdapter"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/model/AppSettings;",
+              "from_method": "getNotebookDirectory"
+            },
+            {
+              "from_class": "Lcom/google/android/material/bottomnavigation/BottomNavigationView;",
+              "from_method": "getMenu"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "getAttributes"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity;",
+              "from_method": "getIntent"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity$$ExternalSyntheticLambda3;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lcom/google/android/material/bottomnavigation/BottomNavigationView;",
+              "from_method": "setOnItemSelectedListener"
+            },
+            {
+              "from_class": "Landroid/view/View;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity$$ExternalSyntheticLambda2;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Landroid/view/Window;",
+              "from_method": "setWindowAnimations"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity;",
+              "from_method": "findViewById"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity;",
+              "from_method": "getSupportFragmentManager"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity;",
+              "from_method": "setSupportActionBar"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/model/AppSettings;",
+              "from_method": "getFolderToLoadByMenuId"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity;",
+              "from_method": "optShowRate"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/model/AppSettings;",
+              "from_method": "getNotebookDirectory"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity;",
+              "from_method": "getWindow"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/activity/MainActivity$SectionsPagerAdapter;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Ljava/io/File;",
+              "from_method": "getParentFile"
+            },
+            {
+              "from_class": "Landroid/view/WindowManager;",
+              "from_method": "addView"
+            },
+            {
+              "from_class": "Landroid/view/Menu;",
+              "from_method": "size"
+            },
+            {
+              "from_class": "Landroidx/viewpager2/widget/ViewPager2;",
+              "from_method": "registerOnPageChangeCallback"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/util/MarkorContextUtils;",
+              "from_method": "getValidIntentFile"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/model/AppSettings;",
+              "from_method": "getAppStartupFolderMenuId"
+            },
+            {
+              "from_class": "Lcom/google/android/material/floatingactionbutton/FloatingActionButton;",
+              "from_method": "setOnLongClickListener"
+            },
+            {
+              "from_class": "Lnet/gsantner/markor/util/MarkorContextUtils;",
+              "from_method": "<init>"
+            },
+            {
+              "from_class": "Lcom/google/android/material/floatingactionbutton/FloatingActionButton;",
+              "from_method": "setOnClickListener"
+            },
+            {
+              "from_class": "Lnet/gsantner/opoc/util/GsFileUtils;",
+              "from_method": "isDirectory"
+            }
+          ],
+          "source_code": "\n    protected void onCreate(android.os.Bundle p14)\n    {\n        super.onCreate(p14);\n        android.view.Window v1 = this.getWindow();\n        android.view.WindowManager$LayoutParams v2 = v1.getAttributes();\n        v2.flags = 24;\n        v2.alpha = 1065353216;\n        v1.setAttributes(v2);\n        v1.setWindowAnimations(2131886366);\n        android.view.WindowManager v4_2 = ((android.view.WindowManager) this.getSystemService(\"window\"));\n        if (v4_2 != null) {\n            int v10;\n            java.io.File v5_12 = new android.view.View(this);\n            if (android.os.Build$VERSION.SDK_INT < 26) {\n                v10 = 2002;\n            } else {\n                v10 = 2038;\n            }\n            android.view.WindowManager$LayoutParams v7_2 = new android.view.WindowManager$LayoutParams(-1, -1, v10, 24, -3);\n            v7_2.alpha = 1065353216;\n            v7_2.windowAnimations = 2131886366;\n            v4_2.addView(v5_12, v7_2);\n        }\n        net.gsantner.markor.activity.MainActivity.IS_DEBUG_ENABLED = (net.gsantner.markor.activity.MainActivity.IS_DEBUG_ENABLED | 0);\n        try {\n            ((net.gsantner.markor.model.AppSettings) this._appSettings).getNotebookDirectory().mkdirs();\n        } catch (java.io.File v0) {\n        }\n        this._cu = new net.gsantner.markor.util.MarkorContextUtils(this);\n        this.setContentView(2131492932);\n        this._bottomNav = ((com.google.android.material.bottomnavigation.BottomNavigationView) this.findViewById(2131296404));\n        this._viewPager = ((androidx.viewpager2.widget.ViewPager2) this.findViewById(2131296602));\n        this._fab = ((com.google.android.material.floatingactionbutton.FloatingActionButton) this.findViewById(2131296532));\n        this._fab.setOnClickListener(new net.gsantner.markor.activity.MainActivity$$ExternalSyntheticLambda1(this));\n        this._fab.setOnLongClickListener(new net.gsantner.markor.activity.MainActivity$$ExternalSyntheticLambda2(this));\n        this._viewPager.registerOnPageChangeCallback(new net.gsantner.markor.activity.MainActivity$1(this));\n        this.setSupportActionBar(((androidx.appcompat.widget.Toolbar) this.findViewById(2131296873)));\n        this.optShowRate();\n        this._sectionsAdapter = new net.gsantner.markor.activity.MainActivity$SectionsPagerAdapter(this, this.getSupportFragmentManager());\n        this._viewPager.setAdapter(this._sectionsAdapter);\n        this._viewPager.setOffscreenPageLimit(this._bottomNav.getMenu().size());\n        this._bottomNav.setOnItemSelectedListener(new net.gsantner.markor.activity.MainActivity$$ExternalSyntheticLambda3(this));\n        this.reduceViewpagerSwipeSensitivity();\n        this._cu.applySpecialLaunchersVisibility(this, ((net.gsantner.markor.model.AppSettings) this._appSettings).isSpecialFileLaunchersEnabled());\n        this._startFolder = net.gsantner.markor.util.MarkorContextUtils.getValidIntentFile(this.getIntent(), ((net.gsantner.markor.model.AppSettings) this._appSettings).getFolderToLoadByMenuId(((net.gsantner.markor.model.AppSettings) this._appSettings).getAppStartupFolderMenuId()));\n        if (!net.gsantner.opoc.util.GsFileUtils.isDirectory(this._startFolder)) {\n            this._showFile = this._startFolder;\n            this._startFolder = this._startFolder.getParentFile();\n        }\n        if (!net.gsantner.opoc.util.GsFileUtils.isDirectory(this._startFolder)) {\n            this._startFolder = ((net.gsantner.markor.model.AppSettings) this._appSettings).getNotebookDirectory();\n        }\n        return;\n    }\n"
+        }
+      ],
+      "duration": 10.18
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 10.35
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 10.4
+    }
+  }
+}

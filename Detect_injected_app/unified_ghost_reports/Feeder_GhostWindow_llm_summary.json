@@ -1,0 +1,35 @@
+{
+  "GhostWindow": {
+    "detector_name": "GhostWindow",
+    "status": "success",
+    "findings": [
+      {
+        "finding_index": 1,
+        "class_name": "Lcom/nononsenseapps/feeder/ui/MainActivity;",
+        "method_name": "onCreate",
+        "original_detection": {
+          "class": "Lcom/nononsenseapps/feeder/ui/MainActivity;",
+          "method": "onCreate",
+          "confidence": "LOW",
+          "reason": "setTitle + required flags (8|16|32) detected, size needs LLM verification",
+          "pattern_info": {
+            "has_getWindow": true,
+            "has_getAttributes": true,
+            "has_setTitle": true,
+            "has_flags_setting": true,
+            "found_flags": [
+              32,
+              8,
+              16
+            ],
+            "string_construction_count": 5,
+            "estimated_string_size": 0
+          }
+        },
+        "llm_analysis": "## 分析结果\n\n1. **漏洞存在性**: **YES**\n2. **置信度**: **HIGH**\n3. **字符串大小估算**: **约 390KB**\n4. **Flags 验证**: 找到 flags 值 `56`，对应 `FLAG_NOT_FOCUSABLE (8) | FLAG_NOT_TOUCHABLE (16) | FLAG_NOT_TOUCH_MODAL (32)`，即 `8 + 16 + 32 = 56`。\n5. **详细分析**:\n\n### 第一步：追踪字符串来源\n- `setTitle()` 的参数是寄存器 `v4`。\n- `v4` 的值来自 `invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;` (指令 0032)。\n- 寄存器 `v2` 是一个 `StringBuilder` 对象，其内容通过一个循环构造（指令 0018-0027）。\n- 该循环的初始内容来自另一个 `StringBuilder` 对象 `v0`，`v0` 本身也通过一个循环构造（指令 0006-0014）。\n\n### 第二步：估算字符串大小\n**内层循环 (v0 构造):**\n- 指令 0006: `const/16 v3, 100` 设置循环次数为 100。\n- 指令 0010: `const-string v5, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"` 每次循环追加一个字符串常量。\n- 估算常量字符串长度：该字符串由 50 个 `'a'` 组成（`\"aaaaaaaa...\"` 共 50 个字符）。\n- 每次追加 50 字节（ASCII 'a' 在 UTF-8 中为 1 字节）。\n- `v0` 最终大小：`100 * 50 = 5,000` 字节。\n\n**外层循环 (v2 构造):**\n- 指令 0018: `const/16 v3, 78` 设置循环次数为 78。\n- 指令 0024: `invoke-virtual v2, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;` 每次循环追加 `v0` 的内容（即 5,000 字节）。\n- `v2` 最终大小：`78 * 5,000 = 390,000` 字节。\n\n**最终字符串大小：**\n- `390,000` 字节 ≈ **390 KB**。\n- 该值在 GhostWindow 漏洞要求的 **254KB - 508KB** 范围内。\n\n### 第三步：验证 Flags 设置\n- 指令 0036: `const/16 v4, 56` 将值 56 加载到寄存器 `v4`。\n- 指令 0037: `iput v4, v3, Landroid/view/WindowManager$LayoutParams;->flags I` 将 `v4` (56) 设置为 `WindowManager.LayoutParams.flags`。\n- 数值 `56` 的二进制为 `00111000`，对应：\n  - `FLAG_NOT_FOCUSABLE (8)`: `0x08`\n  - `FLAG_NOT_TOUCHABLE (16)`: `0x10`\n  - `FLAG_NOT_TOUCH_MODAL (32)`: `0x20`\n  - 总和：`8 + 16 + 32 = 56`。\n- 这完全匹配 GhostWindow 漏洞所需的 flags 组合。\n\n### 第四步：综合判断\n1. **调用链完整**：代码明确调用了 `getWindow().getAttributes().setTitle()`。\n2. **大字符串构造**：通过两层循环构造了一个约 390KB 的字符串，符合漏洞大小要求。\n3. **Flags 设置正确**：设置了 `FLAG_NOT_FOCUSABLE | FLAG_NOT_TOUCHABLE | FLAG_NOT_TOUCH_MODAL`。\n4. **整体判断**：这是一个典型的 GhostWindow 漏洞实现。代码在 `onCreate` 中构造大字符串标题并设置特定窗口标志，旨在触发系统 UI 阻塞或崩溃。\n\n**结论**：该代码切片存在 GhostWindow 漏洞，置信度高。",
+        "llm_verdict": "YES",
+        "llm_confidence": null
+      }
+    ]
+  }
+}

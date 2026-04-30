@@ -1,0 +1,4053 @@
+{
+  "apk_path": "40apps/Fossify-Gallery_GhostWindow.apk",
+  "apk_name": "Fossify-Gallery_GhostWindow.apk",
+  "total_duration": 215.96,
+  "detectors": {
+    "GhostWindow": {
+      "detector_name": "GhostWindow",
+      "status": "success",
+      "findings_count": 1,
+      "findings": [
+        {
+          "class": "Lorg/fossify/gallery/activities/MainActivity;",
+          "method": "onCreate",
+          "confidence": "LOW",
+          "reason": "setTitle + required flags (8|16|32) detected, size needs LLM verification",
+          "pattern_info": {
+            "has_getWindow": true,
+            "has_getAttributes": true,
+            "has_setTitle": true,
+            "has_flags_setting": true,
+            "found_flags": [
+              32,
+              8,
+              16
+            ],
+            "string_construction_count": 6,
+            "estimated_string_size": 0
+          }
+        }
+      ],
+      "code_slices": [
+        {
+          "method_name": "Lorg/fossify/gallery/activities/MainActivity; onCreate (Landroid/os/Bundle;)V",
+          "class_name": "Lorg/fossify/gallery/activities/MainActivity;",
+          "pattern_info": {
+            "has_getWindow": true,
+            "has_getAttributes": true,
+            "has_setTitle": true,
+            "has_flags_setting": true,
+            "found_flags": [
+              8,
+              16,
+              32
+            ],
+            "setTitle_instructions": [
+              {
+                "index": 42,
+                "instruction": "invoke-virtual v5, v6, Landroid/view/WindowManager$LayoutParams;->setTitle(Ljava/lang/CharSequence;)V",
+                "type": "setTitle_call"
+              }
+            ],
+            "flags_instructions": [
+              {
+                "index": 45,
+                "instruction": "const/16 v6, 56",
+                "type": "flag_constant",
+                "value": 56
+              },
+              {
+                "index": 46,
+                "instruction": "iput v6, v5, Landroid/view/WindowManager$LayoutParams;->flags I",
+                "type": "flags_assignment"
+              }
+            ],
+            "all_related_instructions": [
+              {
+                "index": 36,
+                "instruction": "invoke-virtual v0, Lorg/fossify/gallery/activities/MainActivity;->getWindow()Landroid/view/Window;",
+                "type": "getWindow_call"
+              },
+              {
+                "index": 38,
+                "instruction": "invoke-virtual v3, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;",
+                "type": "getAttributes_call"
+              },
+              {
+                "index": 42,
+                "instruction": "invoke-virtual v5, v6, Landroid/view/WindowManager$LayoutParams;->setTitle(Ljava/lang/CharSequence;)V",
+                "type": "setTitle_call"
+              },
+              {
+                "index": 46,
+                "instruction": "iput v6, v5, Landroid/view/WindowManager$LayoutParams;->flags I",
+                "type": "flags_assignment"
+              }
+            ],
+            "string_construction": [
+              {
+                "index": 2,
+                "instruction": "new-instance v1, Ljava/lang/StringBuilder;",
+                "type": "stringbuilder_create"
+              },
+              {
+                "index": 13,
+                "instruction": "invoke-virtual v2, v8, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                "type": "append_call"
+              },
+              {
+                "index": 18,
+                "instruction": "invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+                "type": "toString_call"
+              },
+              {
+                "index": 20,
+                "instruction": "new-instance v2, Ljava/lang/StringBuilder;",
+                "type": "stringbuilder_create"
+              },
+              {
+                "index": 29,
+                "instruction": "invoke-virtual v3, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+                "type": "append_call"
+              },
+              {
+                "index": 34,
+                "instruction": "invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+                "type": "toString_call"
+              }
+            ],
+            "estimated_string_size": 0
+          },
+          "bytecode": [
+            {
+              "index": 0,
+              "instruction": "move-object/from16 v0, v16",
+              "is_key_instruction": false
+            },
+            {
+              "index": 1,
+              "instruction": "invoke-super/range v16 ... v17, Lorg/fossify/gallery/activities/SimpleActivity;->onCreate(Landroid/os/Bundle;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 2,
+              "instruction": "new-instance v1, Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 3,
+              "instruction": "invoke-direct v1, Ljava/lang/StringBuilder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 4,
+              "instruction": "move-object v2, v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 5,
+              "instruction": "const/4 v3, 0",
+              "is_key_instruction": true
+            },
+            {
+              "index": 6,
+              "instruction": "const/4 v4, 0",
+              "is_key_instruction": true
+            },
+            {
+              "index": 7,
+              "instruction": "move v5, v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 8,
+              "instruction": "const/16 v6, 100",
+              "is_key_instruction": true
+            },
+            {
+              "index": 9,
+              "instruction": "if-ge v5, v6, +00dh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 10,
+              "instruction": "move v6, v5",
+              "is_key_instruction": false
+            },
+            {
+              "index": 11,
+              "instruction": "const/4 v7, 0",
+              "is_key_instruction": true
+            },
+            {
+              "index": 12,
+              "instruction": "const-string v8, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 13,
+              "instruction": "invoke-virtual v2, v8, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 14,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 15,
+              "instruction": "add-int/lit8 v5, v5, 1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 16,
+              "instruction": "goto -eh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 17,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 18,
+              "instruction": "invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 19,
+              "instruction": "move-result-object v1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 20,
+              "instruction": "new-instance v2, Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 21,
+              "instruction": "invoke-direct v2, Ljava/lang/StringBuilder;-><init>()V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 22,
+              "instruction": "move-object v3, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 23,
+              "instruction": "const/4 v5, 0",
+              "is_key_instruction": true
+            },
+            {
+              "index": 24,
+              "instruction": "move v6, v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 25,
+              "instruction": "const/16 v7, 78",
+              "is_key_instruction": true
+            },
+            {
+              "index": 26,
+              "instruction": "if-ge v6, v7, +00bh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 27,
+              "instruction": "move v7, v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 28,
+              "instruction": "const/4 v8, 0",
+              "is_key_instruction": true
+            },
+            {
+              "index": 29,
+              "instruction": "invoke-virtual v3, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 30,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 31,
+              "instruction": "add-int/lit8 v6, v6, 1",
+              "is_key_instruction": false
+            },
+            {
+              "index": 32,
+              "instruction": "goto -ch",
+              "is_key_instruction": false
+            },
+            {
+              "index": 33,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 34,
+              "instruction": "invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 35,
+              "instruction": "move-result-object v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 36,
+              "instruction": "invoke-virtual v0, Lorg/fossify/gallery/activities/MainActivity;->getWindow()Landroid/view/Window;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 37,
+              "instruction": "move-result-object v3",
+              "is_key_instruction": false
+            },
+            {
+              "index": 38,
+              "instruction": "invoke-virtual v3, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;",
+              "is_key_instruction": true
+            },
+            {
+              "index": 39,
+              "instruction": "move-result-object v5",
+              "is_key_instruction": false
+            },
+            {
+              "index": 40,
+              "instruction": "move-object v6, v2",
+              "is_key_instruction": false
+            },
+            {
+              "index": 41,
+              "instruction": "check-cast v6, Ljava/lang/CharSequence;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 42,
+              "instruction": "invoke-virtual v5, v6, Landroid/view/WindowManager$LayoutParams;->setTitle(Ljava/lang/CharSequence;)V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 43,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 44,
+              "instruction": "nop ",
+              "is_key_instruction": false
+            },
+            {
+              "index": 45,
+              "instruction": "const/16 v6, 56",
+              "is_key_instruction": true
+            },
+            {
+              "index": 46,
+              "instruction": "iput v6, v5, Landroid/view/WindowManager$LayoutParams;->flags I",
+              "is_key_instruction": true
+            },
+            {
+              "index": 47,
+              "instruction": "invoke-virtual v3, v5, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V",
+              "is_key_instruction": true
+            },
+            {
+              "index": 48,
+              "instruction": "invoke-direct v0, Lorg/fossify/gallery/activities/MainActivity;->getBinding()Lorg/fossify/gallery/databinding/ActivityMainBinding;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 49,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 50,
+              "instruction": "invoke-virtual v6, Lorg/fossify/gallery/databinding/ActivityMainBinding;->getRoot()Landroidx/coordinatorlayout/widget/CoordinatorLayout;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 51,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 52,
+              "instruction": "check-cast v6, Landroid/view/View;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 53,
+              "instruction": "invoke-virtual v0, v6, Lorg/fossify/gallery/activities/MainActivity;->setContentView(Landroid/view/View;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 54,
+              "instruction": "move-object v6, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 55,
+              "instruction": "check-cast v6, Landroid/app/Activity;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 56,
+              "instruction": "const-string v7, \"org.fossify.gallery.debug\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 57,
+              "instruction": "invoke-static v6, v7, Lorg/fossify/commons/extensions/ActivityKt;->appLaunched(Landroid/app/Activity; Ljava/lang/String;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 58,
+              "instruction": "if-nez v17, +033h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 59,
+              "instruction": "move-object v6, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 60,
+              "instruction": "check-cast v6, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 61,
+              "instruction": "invoke-static v6, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 62,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 63,
+              "instruction": "invoke-virtual v6, v4, Lorg/fossify/gallery/helpers/Config;->setTemporarilyShowHidden(Z)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 64,
+              "instruction": "move-object v6, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 65,
+              "instruction": "check-cast v6, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 66,
+              "instruction": "invoke-static v6, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 67,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 68,
+              "instruction": "invoke-virtual v6, v4, Lorg/fossify/gallery/helpers/Config;->setTemporarilyShowExcluded(Z)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 69,
+              "instruction": "move-object v6, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 70,
+              "instruction": "check-cast v6, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 71,
+              "instruction": "invoke-static v6, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 72,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 73,
+              "instruction": "invoke-virtual v6, v4, Lorg/fossify/gallery/helpers/Config;->setTempSkipDeleteConfirmation(Z)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 74,
+              "instruction": "move-object v6, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 75,
+              "instruction": "check-cast v6, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 76,
+              "instruction": "invoke-static v6, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 77,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 78,
+              "instruction": "invoke-virtual v6, v4, Lorg/fossify/gallery/helpers/Config;->setTempSkipRecycleBin(Z)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 79,
+              "instruction": "invoke-direct v0, Lorg/fossify/gallery/activities/MainActivity;->removeTempFolder()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 80,
+              "instruction": "invoke-direct v0, Lorg/fossify/gallery/activities/MainActivity;->checkRecycleBinItems()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 81,
+              "instruction": "invoke-direct v0, Lorg/fossify/gallery/activities/MainActivity;->startNewPhotoFetcher()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 82,
+              "instruction": "invoke-virtual v0, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 83,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 84,
+              "instruction": "const-string v7, \"getIntent(...)\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 85,
+              "instruction": "invoke-static v6, v7, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 86,
+              "instruction": "invoke-direct v0, v6, Lorg/fossify/gallery/activities/MainActivity;->isPickImageIntent(Landroid/content/Intent;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 87,
+              "instruction": "move-result v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 88,
+              "instruction": "iput-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mIsPickImageIntent Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 89,
+              "instruction": "invoke-virtual v0, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 90,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 91,
+              "instruction": "invoke-static v6, v7, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 92,
+              "instruction": "invoke-direct v0, v6, Lorg/fossify/gallery/activities/MainActivity;->isPickVideoIntent(Landroid/content/Intent;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 93,
+              "instruction": "move-result v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 94,
+              "instruction": "iput-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mIsPickVideoIntent Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 95,
+              "instruction": "invoke-virtual v0, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 96,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 97,
+              "instruction": "invoke-static v6, v7, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 98,
+              "instruction": "invoke-direct v0, v6, Lorg/fossify/gallery/activities/MainActivity;->isGetImageContentIntent(Landroid/content/Intent;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 99,
+              "instruction": "move-result v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 100,
+              "instruction": "iput-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mIsGetImageContentIntent Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 101,
+              "instruction": "invoke-virtual v0, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 102,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 103,
+              "instruction": "invoke-static v6, v7, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 104,
+              "instruction": "invoke-direct v0, v6, Lorg/fossify/gallery/activities/MainActivity;->isGetVideoContentIntent(Landroid/content/Intent;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 105,
+              "instruction": "move-result v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 106,
+              "instruction": "iput-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mIsGetVideoContentIntent Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 107,
+              "instruction": "invoke-virtual v0, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 108,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 109,
+              "instruction": "invoke-static v6, v7, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 110,
+              "instruction": "invoke-direct v0, v6, Lorg/fossify/gallery/activities/MainActivity;->isGetAnyContentIntent(Landroid/content/Intent;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 111,
+              "instruction": "move-result v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 112,
+              "instruction": "iput-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mIsGetAnyContentIntent Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 113,
+              "instruction": "invoke-virtual v0, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 114,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 115,
+              "instruction": "invoke-direct v0, v6, Lorg/fossify/gallery/activities/MainActivity;->isSetWallpaperIntent(Landroid/content/Intent;)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 116,
+              "instruction": "move-result v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 117,
+              "instruction": "iput-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mIsSetWallpaperIntent Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 118,
+              "instruction": "invoke-virtual v0, Lorg/fossify/gallery/activities/MainActivity;->getIntent()Landroid/content/Intent;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 119,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 120,
+              "instruction": "const-string v7, \"android.intent.extra.ALLOW_MULTIPLE\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 121,
+              "instruction": "invoke-virtual v6, v7, v4, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String; Z)Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 122,
+              "instruction": "move-result v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 123,
+              "instruction": "iput-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mAllowPickingMultiple Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 124,
+              "instruction": "iget-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mIsPickImageIntent Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 125,
+              "instruction": "const/4 v7, 1",
+              "is_key_instruction": true
+            },
+            {
+              "index": 126,
+              "instruction": "if-nez v6, +019h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 127,
+              "instruction": "iget-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mIsPickVideoIntent Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 128,
+              "instruction": "if-nez v6, +015h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 129,
+              "instruction": "iget-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mIsGetImageContentIntent Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 130,
+              "instruction": "if-nez v6, +011h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 131,
+              "instruction": "iget-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mIsGetVideoContentIntent Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 132,
+              "instruction": "if-nez v6, +00dh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 133,
+              "instruction": "iget-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mIsGetAnyContentIntent Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 134,
+              "instruction": "if-nez v6, +009h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 135,
+              "instruction": "iget-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mIsSetWallpaperIntent Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 136,
+              "instruction": "if-eqz v6, +003h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 137,
+              "instruction": "goto +3h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 138,
+              "instruction": "move v6, v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 139,
+              "instruction": "goto +2h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 140,
+              "instruction": "move v6, v7",
+              "is_key_instruction": false
+            },
+            {
+              "index": 141,
+              "instruction": "iput-boolean v6, v0, Lorg/fossify/gallery/activities/MainActivity;->mIsThirdPartyIntent Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 142,
+              "instruction": "invoke-direct v0, Lorg/fossify/gallery/activities/MainActivity;->setupOptionsMenu()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 143,
+              "instruction": "invoke-direct v0, Lorg/fossify/gallery/activities/MainActivity;->refreshMenuItems()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 144,
+              "instruction": "move-object v8, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 145,
+              "instruction": "check-cast v8, Lorg/fossify/commons/activities/EdgeToEdgeActivity;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 146,
+              "instruction": "invoke-direct v0, Lorg/fossify/gallery/activities/MainActivity;->getBinding()Lorg/fossify/gallery/databinding/ActivityMainBinding;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 147,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 148,
+              "instruction": "iget-object v6, v6, Lorg/fossify/gallery/databinding/ActivityMainBinding;->directoriesGrid Lorg/fossify/commons/views/MyRecyclerView;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 149,
+              "instruction": "invoke-static v6, Lkotlin/collections/CollectionsKt;->listOf(Ljava/lang/Object;)Ljava/util/List;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 150,
+              "instruction": "move-result-object v11",
+              "is_key_instruction": false
+            },
+            {
+              "index": 151,
+              "instruction": "const/16 v14, 27",
+              "is_key_instruction": true
+            },
+            {
+              "index": 152,
+              "instruction": "const/4 v15, 0",
+              "is_key_instruction": true
+            },
+            {
+              "index": 153,
+              "instruction": "const/4 v9, 0",
+              "is_key_instruction": true
+            },
+            {
+              "index": 154,
+              "instruction": "const/4 v10, 0",
+              "is_key_instruction": true
+            },
+            {
+              "index": 155,
+              "instruction": "const/4 v12, 0",
+              "is_key_instruction": true
+            },
+            {
+              "index": 156,
+              "instruction": "const/4 v13, 0",
+              "is_key_instruction": true
+            },
+            {
+              "index": 157,
+              "instruction": "invoke-static/range v8 ... v15, Lorg/fossify/commons/activities/EdgeToEdgeActivity;->setupEdgeToEdge$default(Lorg/fossify/commons/activities/EdgeToEdgeActivity; Ljava/util/List; Ljava/util/List; Ljava/util/List; Ljava/util/List; Z I Ljava/lang/Object;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 158,
+              "instruction": "invoke-direct v0, Lorg/fossify/gallery/activities/MainActivity;->getBinding()Lorg/fossify/gallery/databinding/ActivityMainBinding;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 159,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 160,
+              "instruction": "iget-object v6, v6, Lorg/fossify/gallery/databinding/ActivityMainBinding;->directoriesRefreshLayout Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 161,
+              "instruction": "new-instance v8, Lorg/fossify/gallery/activities/MainActivity$$ExternalSyntheticLambda14;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 162,
+              "instruction": "invoke-direct v8, v0, Lorg/fossify/gallery/activities/MainActivity$$ExternalSyntheticLambda14;-><init>(Lorg/fossify/gallery/activities/MainActivity;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 163,
+              "instruction": "invoke-virtual v6, v8, Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;->setOnRefreshListener(Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout$OnRefreshListener;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 164,
+              "instruction": "invoke-direct v0, Lorg/fossify/gallery/activities/MainActivity;->storeStateVariables()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 165,
+              "instruction": "invoke-direct v0, Lorg/fossify/gallery/activities/MainActivity;->checkWhatsNewDialog()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 166,
+              "instruction": "invoke-direct v0, Lorg/fossify/gallery/activities/MainActivity;->setupLatestMediaId()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 167,
+              "instruction": "move-object v6, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 168,
+              "instruction": "check-cast v6, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 169,
+              "instruction": "invoke-static v6, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 170,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 171,
+              "instruction": "invoke-virtual v6, Lorg/fossify/gallery/helpers/Config;->getWereFavoritesPinned()Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 172,
+              "instruction": "move-result v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 173,
+              "instruction": "if-nez v6, +022h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 174,
+              "instruction": "move-object v6, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 175,
+              "instruction": "check-cast v6, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 176,
+              "instruction": "invoke-static v6, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 177,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 178,
+              "instruction": "new-array v8, v7, [Ljava/lang/String;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 179,
+              "instruction": "const-string v9, \"favorites\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 180,
+              "instruction": "aput-object v9, v8, v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 181,
+              "instruction": "invoke-static v8, Lkotlin/collections/SetsKt;->hashSetOf([Ljava/lang/Object;)Ljava/util/HashSet;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 182,
+              "instruction": "move-result-object v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 183,
+              "instruction": "check-cast v8, Ljava/util/Set;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 184,
+              "instruction": "invoke-virtual v6, v8, Lorg/fossify/gallery/helpers/Config;->addPinnedFolders(Ljava/util/Set;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 185,
+              "instruction": "move-object v6, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 186,
+              "instruction": "check-cast v6, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 187,
+              "instruction": "invoke-static v6, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 188,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 189,
+              "instruction": "invoke-virtual v6, v7, Lorg/fossify/gallery/helpers/Config;->setWereFavoritesPinned(Z)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 190,
+              "instruction": "move-object v6, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 191,
+              "instruction": "check-cast v6, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 192,
+              "instruction": "invoke-static v6, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 193,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 194,
+              "instruction": "invoke-virtual v6, Lorg/fossify/gallery/helpers/Config;->getWasRecycleBinPinned()Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 195,
+              "instruction": "move-result v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 196,
+              "instruction": "if-nez v6, +030h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 197,
+              "instruction": "move-object v6, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 198,
+              "instruction": "check-cast v6, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 199,
+              "instruction": "invoke-static v6, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 200,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 201,
+              "instruction": "new-array v8, v7, [Ljava/lang/String;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 202,
+              "instruction": "const-string v9, \"recycle_bin\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 203,
+              "instruction": "aput-object v9, v8, v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 204,
+              "instruction": "invoke-static v8, Lkotlin/collections/SetsKt;->hashSetOf([Ljava/lang/Object;)Ljava/util/HashSet;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 205,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 206,
+              "instruction": "check-cast v4, Ljava/util/Set;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 207,
+              "instruction": "invoke-virtual v6, v4, Lorg/fossify/gallery/helpers/Config;->addPinnedFolders(Ljava/util/Set;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 208,
+              "instruction": "move-object v4, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 209,
+              "instruction": "check-cast v4, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 210,
+              "instruction": "invoke-static v4, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 211,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 212,
+              "instruction": "invoke-virtual v4, v7, Lorg/fossify/gallery/helpers/Config;->setWasRecycleBinPinned(Z)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 213,
+              "instruction": "move-object v4, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 214,
+              "instruction": "check-cast v4, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 215,
+              "instruction": "invoke-static v4, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 216,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 217,
+              "instruction": "const-string v6, \"show_all\"",
+              "is_key_instruction": true
+            },
+            {
+              "index": 218,
+              "instruction": "const/16 v8, 1028",
+              "is_key_instruction": true
+            },
+            {
+              "index": 219,
+              "instruction": "invoke-virtual v4, v6, v8, Lorg/fossify/gallery/helpers/Config;->saveFolderGrouping(Ljava/lang/String; I)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 220,
+              "instruction": "move-object v4, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 221,
+              "instruction": "check-cast v4, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 222,
+              "instruction": "invoke-static v4, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 223,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 224,
+              "instruction": "invoke-virtual v4, Lorg/fossify/gallery/helpers/Config;->getWasSVGShowingHandled()Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 225,
+              "instruction": "move-result v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 226,
+              "instruction": "if-nez v4, +02bh",
+              "is_key_instruction": false
+            },
+            {
+              "index": 227,
+              "instruction": "move-object v4, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 228,
+              "instruction": "check-cast v4, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 229,
+              "instruction": "invoke-static v4, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 230,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 231,
+              "instruction": "invoke-virtual v4, v7, Lorg/fossify/gallery/helpers/Config;->setWasSVGShowingHandled(Z)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 232,
+              "instruction": "move-object v4, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 233,
+              "instruction": "check-cast v4, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 234,
+              "instruction": "invoke-static v4, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 235,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 236,
+              "instruction": "invoke-virtual v4, Lorg/fossify/gallery/helpers/Config;->getFilterMedia()I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 237,
+              "instruction": "move-result v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 238,
+              "instruction": "and-int/lit8 v4, v4, 16",
+              "is_key_instruction": false
+            },
+            {
+              "index": 239,
+              "instruction": "if-nez v4, +012h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 240,
+              "instruction": "move-object v4, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 241,
+              "instruction": "check-cast v4, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 242,
+              "instruction": "invoke-static v4, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 243,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 244,
+              "instruction": "invoke-virtual v4, Lorg/fossify/gallery/helpers/Config;->getFilterMedia()I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 245,
+              "instruction": "move-result v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 246,
+              "instruction": "add-int/lit8 v6, v6, 16",
+              "is_key_instruction": false
+            },
+            {
+              "index": 247,
+              "instruction": "invoke-virtual v4, v6, Lorg/fossify/gallery/helpers/Config;->setFilterMedia(I)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 248,
+              "instruction": "move-object v4, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 249,
+              "instruction": "check-cast v4, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 250,
+              "instruction": "invoke-static v4, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 251,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 252,
+              "instruction": "invoke-virtual v4, Lorg/fossify/gallery/helpers/Config;->getWasSortingByNumericValueAdded()Z",
+              "is_key_instruction": false
+            },
+            {
+              "index": 253,
+              "instruction": "move-result v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 254,
+              "instruction": "if-nez v4, +025h",
+              "is_key_instruction": false
+            },
+            {
+              "index": 255,
+              "instruction": "move-object v4, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 256,
+              "instruction": "check-cast v4, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 257,
+              "instruction": "invoke-static v4, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 258,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 259,
+              "instruction": "invoke-virtual v4, v7, Lorg/fossify/gallery/helpers/Config;->setWasSortingByNumericValueAdded(Z)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 260,
+              "instruction": "move-object v4, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 261,
+              "instruction": "check-cast v4, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 262,
+              "instruction": "invoke-static v4, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 263,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 264,
+              "instruction": "move-object v6, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 265,
+              "instruction": "check-cast v6, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 266,
+              "instruction": "invoke-static v6, Lorg/fossify/gallery/extensions/ContextKt;->getConfig(Landroid/content/Context;)Lorg/fossify/gallery/helpers/Config;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 267,
+              "instruction": "move-result-object v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 268,
+              "instruction": "invoke-virtual v6, Lorg/fossify/gallery/helpers/Config;->getSorting()I",
+              "is_key_instruction": false
+            },
+            {
+              "index": 269,
+              "instruction": "move-result v6",
+              "is_key_instruction": false
+            },
+            {
+              "index": 270,
+              "instruction": "const v8, 32768",
+              "is_key_instruction": true
+            },
+            {
+              "index": 271,
+              "instruction": "or-int/2addr v6, v8",
+              "is_key_instruction": false
+            },
+            {
+              "index": 272,
+              "instruction": "invoke-virtual v4, v6, Lorg/fossify/gallery/helpers/Config;->setSorting(I)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 273,
+              "instruction": "move-object v4, v0",
+              "is_key_instruction": false
+            },
+            {
+              "index": 274,
+              "instruction": "check-cast v4, Landroid/content/Context;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 275,
+              "instruction": "invoke-static v4, Lorg/fossify/gallery/extensions/ContextKt;->updateWidgets(Landroid/content/Context;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 276,
+              "instruction": "invoke-virtual v0, Lorg/fossify/gallery/activities/MainActivity;->registerFileUpdateListener()V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 277,
+              "instruction": "invoke-direct v0, Lorg/fossify/gallery/activities/MainActivity;->getBinding()Lorg/fossify/gallery/databinding/ActivityMainBinding;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 278,
+              "instruction": "move-result-object v4",
+              "is_key_instruction": false
+            },
+            {
+              "index": 279,
+              "instruction": "iget-object v4, v4, Lorg/fossify/gallery/databinding/ActivityMainBinding;->directoriesSwitchSearching Lorg/fossify/commons/views/MyTextView;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 280,
+              "instruction": "new-instance v6, Lorg/fossify/gallery/activities/MainActivity$$ExternalSyntheticLambda15;",
+              "is_key_instruction": false
+            },
+            {
+              "index": 281,
+              "instruction": "invoke-direct v6, v0, Lorg/fossify/gallery/activities/MainActivity$$ExternalSyntheticLambda15;-><init>(Lorg/fossify/gallery/activities/MainActivity;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 282,
+              "instruction": "invoke-virtual v4, v6, Lorg/fossify/commons/views/MyTextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 283,
+              "instruction": "const/4 v4, 0",
+              "is_key_instruction": true
+            },
+            {
+              "index": 284,
+              "instruction": "invoke-static v0, v4, v7, v4, Lorg/fossify/gallery/activities/MainActivity;->handleMediaPermissions$default(Lorg/fossify/gallery/activities/MainActivity; Lkotlin/jvm/functions/Function0; I Ljava/lang/Object;)V",
+              "is_key_instruction": false
+            },
+            {
+              "index": 285,
+              "instruction": "return-void ",
+              "is_key_instruction": false
+            }
+          ],
+          "related_methods": [
+            {
+              "depth": 1,
+              "call_site_index": 57,
+              "parent_method": "Lorg/fossify/gallery/activities/MainActivity;->onCreate",
+              "method_signature": "Lorg/fossify/commons/extensions/ActivityKt;->appLaunched(Landroid/app/Activity; Ljava/lang/String;)V",
+              "method_name": "appLaunched",
+              "class_name": "Lorg/fossify/commons/extensions/ActivityKt;",
+              "descriptor": "(Landroid/app/Activity; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 10,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "const-string v0, \"<this>\""
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v12, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "const-string v0, \"appId\""
+                },
+                {
+                  "index": 3,
+                  "instruction": "invoke-static v13, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 4,
+                  "instruction": "move-object v0, v12"
+                },
+                {
+                  "index": 5,
+                  "instruction": "check-cast v0, Landroid/content/Context;"
+                },
+                {
+                  "index": 6,
+                  "instruction": "invoke-static v0, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 7,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 8,
+                  "instruction": "move-object v1, v12"
+                },
+                {
+                  "index": 9,
+                  "instruction": "check-cast v1, Landroid/content/Context;"
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-static v1, Lorg/fossify/commons/extensions/Context_storageKt;->getInternalStoragePath(Landroid/content/Context;)Ljava/lang/String;"
+                },
+                {
+                  "index": 11,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 12,
+                  "instruction": "invoke-virtual v0, v1, Lorg/fossify/commons/helpers/BaseConfig;->setInternalStoragePath(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 13,
+                  "instruction": "move-object v0, v12"
+                },
+                {
+                  "index": 14,
+                  "instruction": "check-cast v0, Landroid/content/Context;"
+                },
+                {
+                  "index": 15,
+                  "instruction": "invoke-static v0, Lorg/fossify/commons/extensions/ContextKt;->updateSDCardPath(Landroid/content/Context;)V"
+                },
+                {
+                  "index": 16,
+                  "instruction": "move-object v0, v12"
+                },
+                {
+                  "index": 17,
+                  "instruction": "check-cast v0, Landroid/content/Context;"
+                },
+                {
+                  "index": 18,
+                  "instruction": "invoke-static v0, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 19,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 20,
+                  "instruction": "invoke-virtual v0, v13, Lorg/fossify/commons/helpers/BaseConfig;->setAppId(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 21,
+                  "instruction": "move-object v0, v12"
+                },
+                {
+                  "index": 22,
+                  "instruction": "check-cast v0, Landroid/content/Context;"
+                },
+                {
+                  "index": 23,
+                  "instruction": "invoke-static v0, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 24,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 25,
+                  "instruction": "invoke-virtual v0, Lorg/fossify/commons/helpers/BaseConfig;->getAppRunCount()I"
+                },
+                {
+                  "index": 26,
+                  "instruction": "move-result v0"
+                },
+                {
+                  "index": 27,
+                  "instruction": "const/4 v1, 1"
+                },
+                {
+                  "index": 28,
+                  "instruction": "if-nez v0, +014h"
+                },
+                {
+                  "index": 29,
+                  "instruction": "move-object v0, v12"
+                },
+                {
+                  "index": 30,
+                  "instruction": "check-cast v0, Landroid/content/Context;"
+                },
+                {
+                  "index": 31,
+                  "instruction": "invoke-static v0, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 32,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 33,
+                  "instruction": "invoke-virtual v0, v1, Lorg/fossify/commons/helpers/BaseConfig;->setWasOrangeIconChecked(Z)V"
+                },
+                {
+                  "index": 34,
+                  "instruction": "move-object v0, v12"
+                },
+                {
+                  "index": 35,
+                  "instruction": "check-cast v0, Landroid/content/Context;"
+                },
+                {
+                  "index": 36,
+                  "instruction": "invoke-static v0, Lorg/fossify/commons/extensions/Context_stylingKt;->checkAppIconColor(Landroid/content/Context;)V"
+                },
+                {
+                  "index": 37,
+                  "instruction": "goto/16 +0f4h"
+                },
+                {
+                  "index": 38,
+                  "instruction": "move-object v0, v12"
+                },
+                {
+                  "index": 39,
+                  "instruction": "check-cast v0, Landroid/content/Context;"
+                },
+                {
+                  "index": 40,
+                  "instruction": "invoke-static v0, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 41,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 42,
+                  "instruction": "invoke-virtual v0, Lorg/fossify/commons/helpers/BaseConfig;->getWasOrangeIconChecked()Z"
+                },
+                {
+                  "index": 43,
+                  "instruction": "move-result v0"
+                },
+                {
+                  "index": 44,
+                  "instruction": "if-nez v0, +0e7h"
+                },
+                {
+                  "index": 45,
+                  "instruction": "move-object v0, v12"
+                },
+                {
+                  "index": 46,
+                  "instruction": "check-cast v0, Landroid/content/Context;"
+                },
+                {
+                  "index": 47,
+                  "instruction": "invoke-static v0, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 48,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 49,
+                  "instruction": "invoke-virtual v0, v1, Lorg/fossify/commons/helpers/BaseConfig;->setWasOrangeIconChecked(Z)V"
+                },
+                {
+                  "index": 50,
+                  "instruction": "invoke-virtual v12, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;"
+                },
+                {
+                  "index": 51,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 52,
+                  "instruction": "sget v2, Lorg/fossify/commons/R$color;->color_primary I"
+                },
+                {
+                  "index": 53,
+                  "instruction": "invoke-virtual v0, v2, Landroid/content/res/Resources;->getColor(I)I"
+                },
+                {
+                  "index": 54,
+                  "instruction": "move-result v0"
+                },
+                {
+                  "index": 55,
+                  "instruction": "move-object v2, v12"
+                },
+                {
+                  "index": 56,
+                  "instruction": "check-cast v2, Landroid/content/Context;"
+                },
+                {
+                  "index": 57,
+                  "instruction": "invoke-static v2, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 58,
+                  "instruction": "move-result-object v2"
+                },
+                {
+                  "index": 59,
+                  "instruction": "invoke-virtual v2, Lorg/fossify/commons/helpers/BaseConfig;->getAppIconColor()I"
+                },
+                {
+                  "index": 60,
+                  "instruction": "move-result v2"
+                },
+                {
+                  "index": 61,
+                  "instruction": "if-eq v2, v0, +0c6h"
+                },
+                {
+                  "index": 62,
+                  "instruction": "move-object v2, v12"
+                },
+                {
+                  "index": 63,
+                  "instruction": "check-cast v2, Landroid/content/Context;"
+                },
+                {
+                  "index": 64,
+                  "instruction": "invoke-static v2, Lorg/fossify/commons/extensions/Context_stylingKt;->getAppIconColors(Landroid/content/Context;)Ljava/util/ArrayList;"
+                },
+                {
+                  "index": 65,
+                  "instruction": "move-result-object v2"
+                },
+                {
+                  "index": 66,
+                  "instruction": "check-cast v2, Ljava/lang/Iterable;"
+                },
+                {
+                  "index": 67,
+                  "instruction": "const/4 v3, 0"
+                },
+                {
+                  "index": 68,
+                  "instruction": "const/4 v4, 0"
+                },
+                {
+                  "index": 69,
+                  "instruction": "invoke-interface v2, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;"
+                },
+                {
+                  "index": 70,
+                  "instruction": "move-result-object v5"
+                },
+                {
+                  "index": 71,
+                  "instruction": "invoke-interface v5, Ljava/util/Iterator;->hasNext()Z"
+                },
+                {
+                  "index": 72,
+                  "instruction": "move-result v6"
+                },
+                {
+                  "index": 73,
+                  "instruction": "const/4 v7, 0"
+                },
+                {
+                  "index": 74,
+                  "instruction": "if-eqz v6, +01eh"
+                },
+                {
+                  "index": 75,
+                  "instruction": "invoke-interface v5, Ljava/util/Iterator;->next()Ljava/lang/Object;"
+                },
+                {
+                  "index": 76,
+                  "instruction": "move-result-object v6"
+                },
+                {
+                  "index": 77,
+                  "instruction": "add-int/lit8 v8, v4, 1"
+                },
+                {
+                  "index": 78,
+                  "instruction": "if-gez v4, +005h"
+                },
+                {
+                  "index": 79,
+                  "instruction": "invoke-static Lkotlin/collections/CollectionsKt;->throwIndexOverflow()V"
+                },
+                {
+                  "index": 80,
+                  "instruction": "move-object v9, v6"
+                },
+                {
+                  "index": 81,
+                  "instruction": "check-cast v9, Ljava/lang/Number;"
+                },
+                {
+                  "index": 82,
+                  "instruction": "invoke-virtual v9, Ljava/lang/Number;->intValue()I"
+                },
+                {
+                  "index": 83,
+                  "instruction": "move-result v9"
+                },
+                {
+                  "index": 84,
+                  "instruction": "const/4 v10, 0"
+                },
+                {
+                  "index": 85,
+                  "instruction": "move-object v11, v12"
+                },
+                {
+                  "index": 86,
+                  "instruction": "check-cast v11, Landroid/content/Context;"
+                },
+                {
+                  "index": 87,
+                  "instruction": "invoke-static v11, v13, v4, v9, v7, Lorg/fossify/commons/extensions/Context_stylingKt;->toggleAppIconColor(Landroid/content/Context; Ljava/lang/String; I I Z)V"
+                },
+                {
+                  "index": 88,
+                  "instruction": "nop "
+                },
+                {
+                  "index": 89,
+                  "instruction": "move v4, v8"
+                },
+                {
+                  "index": 90,
+                  "instruction": "goto -22h"
+                },
+                {
+                  "index": 91,
+                  "instruction": "nop "
+                },
+                {
+                  "index": 92,
+                  "instruction": "move-object v2, v12"
+                },
+                {
+                  "index": 93,
+                  "instruction": "check-cast v2, Landroid/content/Context;"
+                },
+                {
+                  "index": 94,
+                  "instruction": "invoke-static v2, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 95,
+                  "instruction": "move-result-object v2"
+                },
+                {
+                  "index": 96,
+                  "instruction": "invoke-virtual v2, Lorg/fossify/commons/helpers/BaseConfig;->getAppId()Ljava/lang/String;"
+                },
+                {
+                  "index": 97,
+                  "instruction": "move-result-object v2"
+                },
+                {
+                  "index": 98,
+                  "instruction": "const-string v3, \".debug\""
+                },
+                {
+                  "index": 99,
+                  "instruction": "move-object v4, v3"
+                },
+                {
+                  "index": 100,
+                  "instruction": "check-cast v4, Ljava/lang/CharSequence;"
+                },
+                {
+                  "index": 101,
+                  "instruction": "invoke-static v2, v4, Lkotlin/text/StringsKt;->removeSuffix(Ljava/lang/String; Ljava/lang/CharSequence;)Ljava/lang/String;"
+                },
+                {
+                  "index": 102,
+                  "instruction": "move-result-object v2"
+                },
+                {
+                  "index": 103,
+                  "instruction": "new-instance v4, Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 104,
+                  "instruction": "invoke-direct v4, Ljava/lang/StringBuilder;-><init>()V"
+                },
+                {
+                  "index": 105,
+                  "instruction": "invoke-virtual v4, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 106,
+                  "instruction": "move-result-object v2"
+                },
+                {
+                  "index": 107,
+                  "instruction": "const-string v4, \".activities.SplashActivity\""
+                },
+                {
+                  "index": 108,
+                  "instruction": "invoke-virtual v2, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 109,
+                  "instruction": "move-result-object v2"
+                },
+                {
+                  "index": 110,
+                  "instruction": "invoke-virtual v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+                },
+                {
+                  "index": 111,
+                  "instruction": "move-result-object v2"
+                },
+                {
+                  "index": 112,
+                  "instruction": "invoke-virtual v12, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;"
+                },
+                {
+                  "index": 113,
+                  "instruction": "move-result-object v4"
+                },
+                {
+                  "index": 114,
+                  "instruction": "new-instance v5, Landroid/content/ComponentName;"
+                },
+                {
+                  "index": 115,
+                  "instruction": "move-object v6, v12"
+                },
+                {
+                  "index": 116,
+                  "instruction": "check-cast v6, Landroid/content/Context;"
+                },
+                {
+                  "index": 117,
+                  "instruction": "invoke-static v6, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 118,
+                  "instruction": "move-result-object v6"
+                },
+                {
+                  "index": 119,
+                  "instruction": "invoke-virtual v6, Lorg/fossify/commons/helpers/BaseConfig;->getAppId()Ljava/lang/String;"
+                },
+                {
+                  "index": 120,
+                  "instruction": "move-result-object v6"
+                },
+                {
+                  "index": 121,
+                  "instruction": "invoke-direct v5, v6, v2, Landroid/content/ComponentName;-><init>(Ljava/lang/String; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 122,
+                  "instruction": "nop "
+                },
+                {
+                  "index": 123,
+                  "instruction": "nop "
+                },
+                {
+                  "index": 124,
+                  "instruction": "invoke-virtual v4, v5, v7, v1, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName; I I)V"
+                },
+                {
+                  "index": 125,
+                  "instruction": "move-object v4, v12"
+                },
+                {
+                  "index": 126,
+                  "instruction": "check-cast v4, Landroid/content/Context;"
+                },
+                {
+                  "index": 127,
+                  "instruction": "invoke-static v4, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 128,
+                  "instruction": "move-result-object v4"
+                },
+                {
+                  "index": 129,
+                  "instruction": "invoke-virtual v4, Lorg/fossify/commons/helpers/BaseConfig;->getAppId()Ljava/lang/String;"
+                },
+                {
+                  "index": 130,
+                  "instruction": "move-result-object v4"
+                },
+                {
+                  "index": 131,
+                  "instruction": "check-cast v3, Ljava/lang/CharSequence;"
+                },
+                {
+                  "index": 132,
+                  "instruction": "invoke-static v4, v3, Lkotlin/text/StringsKt;->removeSuffix(Ljava/lang/String; Ljava/lang/CharSequence;)Ljava/lang/String;"
+                },
+                {
+                  "index": 133,
+                  "instruction": "move-result-object v3"
+                },
+                {
+                  "index": 134,
+                  "instruction": "new-instance v4, Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 135,
+                  "instruction": "invoke-direct v4, Ljava/lang/StringBuilder;-><init>()V"
+                },
+                {
+                  "index": 136,
+                  "instruction": "invoke-virtual v4, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 137,
+                  "instruction": "move-result-object v3"
+                },
+                {
+                  "index": 138,
+                  "instruction": "const-string v4, \".activities.SplashActivity.Green\""
+                },
+                {
+                  "index": 139,
+                  "instruction": "invoke-virtual v3, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 140,
+                  "instruction": "move-result-object v3"
+                },
+                {
+                  "index": 141,
+                  "instruction": "invoke-virtual v3, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+                },
+                {
+                  "index": 142,
+                  "instruction": "move-result-object v3"
+                },
+                {
+                  "index": 143,
+                  "instruction": "invoke-virtual v12, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;"
+                },
+                {
+                  "index": 144,
+                  "instruction": "move-result-object v4"
+                },
+                {
+                  "index": 145,
+                  "instruction": "new-instance v5, Landroid/content/ComponentName;"
+                },
+                {
+                  "index": 146,
+                  "instruction": "move-object v6, v12"
+                },
+                {
+                  "index": 147,
+                  "instruction": "check-cast v6, Landroid/content/Context;"
+                },
+                {
+                  "index": 148,
+                  "instruction": "invoke-static v6, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 149,
+                  "instruction": "move-result-object v6"
+                },
+                {
+                  "index": 150,
+                  "instruction": "invoke-virtual v6, Lorg/fossify/commons/helpers/BaseConfig;->getAppId()Ljava/lang/String;"
+                },
+                {
+                  "index": 151,
+                  "instruction": "move-result-object v6"
+                },
+                {
+                  "index": 152,
+                  "instruction": "invoke-direct v5, v6, v3, Landroid/content/ComponentName;-><init>(Ljava/lang/String; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 153,
+                  "instruction": "nop "
+                },
+                {
+                  "index": 154,
+                  "instruction": "nop "
+                },
+                {
+                  "index": 155,
+                  "instruction": "invoke-virtual v4, v5, v1, v1, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName; I I)V"
+                },
+                {
+                  "index": 156,
+                  "instruction": "move-object v4, v12"
+                },
+                {
+                  "index": 157,
+                  "instruction": "check-cast v4, Landroid/content/Context;"
+                },
+                {
+                  "index": 158,
+                  "instruction": "invoke-static v4, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 159,
+                  "instruction": "move-result-object v4"
+                },
+                {
+                  "index": 160,
+                  "instruction": "invoke-virtual v4, v0, Lorg/fossify/commons/helpers/BaseConfig;->setAppIconColor(I)V"
+                },
+                {
+                  "index": 161,
+                  "instruction": "move-object v4, v12"
+                },
+                {
+                  "index": 162,
+                  "instruction": "check-cast v4, Landroid/content/Context;"
+                },
+                {
+                  "index": 163,
+                  "instruction": "invoke-static v4, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 164,
+                  "instruction": "move-result-object v4"
+                },
+                {
+                  "index": 165,
+                  "instruction": "invoke-virtual v4, v0, Lorg/fossify/commons/helpers/BaseConfig;->setLastIconColor(I)V"
+                },
+                {
+                  "index": 166,
+                  "instruction": "move-object v0, v12"
+                },
+                {
+                  "index": 167,
+                  "instruction": "check-cast v0, Landroid/content/Context;"
+                },
+                {
+                  "index": 168,
+                  "instruction": "invoke-static v0, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 169,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 170,
+                  "instruction": "invoke-virtual v0, Lorg/fossify/commons/helpers/BaseConfig;->getAppRunCount()I"
+                },
+                {
+                  "index": 171,
+                  "instruction": "move-result v2"
+                },
+                {
+                  "index": 172,
+                  "instruction": "add-int/2addr v2, v1"
+                },
+                {
+                  "index": 173,
+                  "instruction": "invoke-virtual v0, v2, Lorg/fossify/commons/helpers/BaseConfig;->setAppRunCount(I)V"
+                },
+                {
+                  "index": 174,
+                  "instruction": "move-object v0, v12"
+                },
+                {
+                  "index": 175,
+                  "instruction": "check-cast v0, Landroid/content/Context;"
+                },
+                {
+                  "index": 176,
+                  "instruction": "invoke-static v0, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 177,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 178,
+                  "instruction": "invoke-virtual v0, Lorg/fossify/commons/helpers/BaseConfig;->getAppRunCount()I"
+                },
+                {
+                  "index": 179,
+                  "instruction": "move-result v0"
+                },
+                {
+                  "index": 180,
+                  "instruction": "rem-int/lit8 v0, v0, 30"
+                },
+                {
+                  "index": 181,
+                  "instruction": "if-nez v0, +01ah"
+                },
+                {
+                  "index": 182,
+                  "instruction": "move-object v0, v12"
+                },
+                {
+                  "index": 183,
+                  "instruction": "check-cast v0, Landroid/content/Context;"
+                },
+                {
+                  "index": 184,
+                  "instruction": "invoke-static v0, Lorg/fossify/commons/extensions/ContextKt;->isAProApp(Landroid/content/Context;)Z"
+                },
+                {
+                  "index": 185,
+                  "instruction": "move-result v0"
+                },
+                {
+                  "index": 186,
+                  "instruction": "if-nez v0, +011h"
+                },
+                {
+                  "index": 187,
+                  "instruction": "invoke-virtual v12, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;"
+                },
+                {
+                  "index": 188,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 189,
+                  "instruction": "sget v1, Lorg/fossify/commons/R$bool;->hide_google_relations I"
+                },
+                {
+                  "index": 190,
+                  "instruction": "invoke-virtual v0, v1, Landroid/content/res/Resources;->getBoolean(I)Z"
+                },
+                {
+                  "index": 191,
+                  "instruction": "move-result v0"
+                },
+                {
+                  "index": 192,
+                  "instruction": "if-nez v0, +005h"
+                },
+                {
+                  "index": 193,
+                  "instruction": "invoke-static v12, Lorg/fossify/commons/extensions/ActivityKt;->showDonateOrUpgradeDialog(Landroid/app/Activity;)V"
+                },
+                {
+                  "index": 194,
+                  "instruction": "return-void "
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 1,
+              "call_site_index": 85,
+              "parent_method": "Lorg/fossify/gallery/activities/MainActivity;->onCreate",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullExpressionValue",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-eqz v3, +003h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "return-void "
+                },
+                {
+                  "index": 2,
+                  "instruction": "new-instance v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 3,
+                  "instruction": "new-instance v1, Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-direct v1, Ljava/lang/StringBuilder;-><init>()V"
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-virtual v1, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 6,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 7,
+                  "instruction": "const-string v2, \" must not be null\""
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 9,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+                },
+                {
+                  "index": 11,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 12,
+                  "instruction": "invoke-direct v0, v1, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 13,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->sanitizeStackTrace(Ljava/lang/Throwable;)Ljava/lang/Throwable;"
+                },
+                {
+                  "index": 14,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 15,
+                  "instruction": "check-cast v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 16,
+                  "instruction": "throw v0"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 1,
+              "call_site_index": 91,
+              "parent_method": "Lorg/fossify/gallery/activities/MainActivity;->onCreate",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullExpressionValue",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-eqz v3, +003h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "return-void "
+                },
+                {
+                  "index": 2,
+                  "instruction": "new-instance v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 3,
+                  "instruction": "new-instance v1, Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-direct v1, Ljava/lang/StringBuilder;-><init>()V"
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-virtual v1, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 6,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 7,
+                  "instruction": "const-string v2, \" must not be null\""
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 9,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+                },
+                {
+                  "index": 11,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 12,
+                  "instruction": "invoke-direct v0, v1, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 13,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->sanitizeStackTrace(Ljava/lang/Throwable;)Ljava/lang/Throwable;"
+                },
+                {
+                  "index": 14,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 15,
+                  "instruction": "check-cast v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 16,
+                  "instruction": "throw v0"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 1,
+              "call_site_index": 97,
+              "parent_method": "Lorg/fossify/gallery/activities/MainActivity;->onCreate",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullExpressionValue",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-eqz v3, +003h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "return-void "
+                },
+                {
+                  "index": 2,
+                  "instruction": "new-instance v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 3,
+                  "instruction": "new-instance v1, Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-direct v1, Ljava/lang/StringBuilder;-><init>()V"
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-virtual v1, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 6,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 7,
+                  "instruction": "const-string v2, \" must not be null\""
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 9,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+                },
+                {
+                  "index": 11,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 12,
+                  "instruction": "invoke-direct v0, v1, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 13,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->sanitizeStackTrace(Ljava/lang/Throwable;)Ljava/lang/Throwable;"
+                },
+                {
+                  "index": 14,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 15,
+                  "instruction": "check-cast v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 16,
+                  "instruction": "throw v0"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 1,
+              "call_site_index": 103,
+              "parent_method": "Lorg/fossify/gallery/activities/MainActivity;->onCreate",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullExpressionValue",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-eqz v3, +003h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "return-void "
+                },
+                {
+                  "index": 2,
+                  "instruction": "new-instance v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 3,
+                  "instruction": "new-instance v1, Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-direct v1, Ljava/lang/StringBuilder;-><init>()V"
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-virtual v1, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 6,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 7,
+                  "instruction": "const-string v2, \" must not be null\""
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 9,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+                },
+                {
+                  "index": 11,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 12,
+                  "instruction": "invoke-direct v0, v1, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 13,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->sanitizeStackTrace(Ljava/lang/Throwable;)Ljava/lang/Throwable;"
+                },
+                {
+                  "index": 14,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 15,
+                  "instruction": "check-cast v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 16,
+                  "instruction": "throw v0"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 1,
+              "call_site_index": 109,
+              "parent_method": "Lorg/fossify/gallery/activities/MainActivity;->onCreate",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullExpressionValue",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-eqz v3, +003h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "return-void "
+                },
+                {
+                  "index": 2,
+                  "instruction": "new-instance v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 3,
+                  "instruction": "new-instance v1, Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-direct v1, Ljava/lang/StringBuilder;-><init>()V"
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-virtual v1, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 6,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 7,
+                  "instruction": "const-string v2, \" must not be null\""
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 9,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+                },
+                {
+                  "index": 11,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 12,
+                  "instruction": "invoke-direct v0, v1, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 13,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->sanitizeStackTrace(Ljava/lang/Throwable;)Ljava/lang/Throwable;"
+                },
+                {
+                  "index": 14,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 15,
+                  "instruction": "check-cast v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 16,
+                  "instruction": "throw v0"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 1,
+              "call_site_index": 219,
+              "parent_method": "Lorg/fossify/gallery/activities/MainActivity;->onCreate",
+              "method_signature": "Lorg/fossify/gallery/helpers/Config;->saveFolderGrouping(Ljava/lang/String; I)V",
+              "method_name": "saveFolderGrouping",
+              "class_name": "Lorg/fossify/gallery/helpers/Config;",
+              "descriptor": "(Ljava/lang/String; I)V",
+              "has_loop": true,
+              "loop_count_estimate": 4,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "const-string v0, \"path\""
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v5, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "move-object v0, v5"
+                },
+                {
+                  "index": 3,
+                  "instruction": "check-cast v0, Ljava/lang/CharSequence;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-interface v0, Ljava/lang/CharSequence;->length()I"
+                },
+                {
+                  "index": 5,
+                  "instruction": "move-result v0"
+                },
+                {
+                  "index": 6,
+                  "instruction": "if-nez v0, +004h"
+                },
+                {
+                  "index": 7,
+                  "instruction": "const/4 v0, 1"
+                },
+                {
+                  "index": 8,
+                  "instruction": "goto +2h"
+                },
+                {
+                  "index": 9,
+                  "instruction": "const/4 v0, 0"
+                },
+                {
+                  "index": 10,
+                  "instruction": "if-eqz v0, +006h"
+                },
+                {
+                  "index": 11,
+                  "instruction": "invoke-virtual v4, v6, Lorg/fossify/gallery/helpers/Config;->setGroupBy(I)V"
+                },
+                {
+                  "index": 12,
+                  "instruction": "goto +35h"
+                },
+                {
+                  "index": 13,
+                  "instruction": "invoke-virtual v4, Lorg/fossify/gallery/helpers/Config;->getPrefs()Landroid/content/SharedPreferences;"
+                },
+                {
+                  "index": 14,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 15,
+                  "instruction": "invoke-interface v0, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;"
+                },
+                {
+                  "index": 16,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 17,
+                  "instruction": "invoke-static Ljava/util/Locale;->getDefault()Ljava/util/Locale;"
+                },
+                {
+                  "index": 18,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 19,
+                  "instruction": "const-string v2, \"getDefault(...)\""
+                },
+                {
+                  "index": 20,
+                  "instruction": "invoke-static v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 21,
+                  "instruction": "invoke-virtual v5, v1, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;"
+                },
+                {
+                  "index": 22,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 23,
+                  "instruction": "const-string v2, \"toLowerCase(...)\""
+                },
+                {
+                  "index": 24,
+                  "instruction": "invoke-static v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 25,
+                  "instruction": "new-instance v2, Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 26,
+                  "instruction": "invoke-direct v2, Ljava/lang/StringBuilder;-><init>()V"
+                },
+                {
+                  "index": 27,
+                  "instruction": "const-string v3, \"group_folder_\""
+                },
+                {
+                  "index": 28,
+                  "instruction": "invoke-virtual v2, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 29,
+                  "instruction": "move-result-object v2"
+                },
+                {
+                  "index": 30,
+                  "instruction": "invoke-virtual v2, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 31,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 32,
+                  "instruction": "invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+                },
+                {
+                  "index": 33,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 34,
+                  "instruction": "invoke-interface v0, v1, v6, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String; I)Landroid/content/SharedPreferences$Editor;"
+                },
+                {
+                  "index": 35,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 36,
+                  "instruction": "invoke-interface v0, Landroid/content/SharedPreferences$Editor;->apply()V"
+                },
+                {
+                  "index": 37,
+                  "instruction": "return-void "
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 2,
+              "call_site_index": 1,
+              "parent_method": "Lorg/fossify/commons/extensions/ActivityKt;->appLaunched",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullParameter",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-nez v0, +005h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v1, Lkotlin/jvm/internal/Intrinsics;->throwParameterIsNullNPE(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "return-void "
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 2,
+              "call_site_index": 1,
+              "parent_method": "Lorg/fossify/gallery/helpers/Config;->saveFolderGrouping",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullParameter",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-nez v0, +005h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v1, Lkotlin/jvm/internal/Intrinsics;->throwParameterIsNullNPE(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "return-void "
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 2,
+              "call_site_index": 3,
+              "parent_method": "Lorg/fossify/commons/extensions/ActivityKt;->appLaunched",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullParameter",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-nez v0, +005h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v1, Lkotlin/jvm/internal/Intrinsics;->throwParameterIsNullNPE(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "return-void "
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 2,
+              "call_site_index": 10,
+              "parent_method": "Lorg/fossify/commons/extensions/ActivityKt;->appLaunched",
+              "method_signature": "Lorg/fossify/commons/extensions/Context_storageKt;->getInternalStoragePath(Landroid/content/Context;)Ljava/lang/String;",
+              "method_name": "getInternalStoragePath",
+              "class_name": "Lorg/fossify/commons/extensions/Context_storageKt;",
+              "descriptor": "(Landroid/content/Context;)Ljava/lang/String;",
+              "has_loop": true,
+              "loop_count_estimate": 2,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "const-string v0, \"<this>\""
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v4, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "new-instance v0, Ljava/io/File;"
+                },
+                {
+                  "index": 3,
+                  "instruction": "const-string v1, \"/storage/emulated/0\""
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-direct v0, v1, Ljava/io/File;-><init>(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-virtual v0, Ljava/io/File;->exists()Z"
+                },
+                {
+                  "index": 6,
+                  "instruction": "move-result v0"
+                },
+                {
+                  "index": 7,
+                  "instruction": "if-eqz v0, +003h"
+                },
+                {
+                  "index": 8,
+                  "instruction": "goto +1ah"
+                },
+                {
+                  "index": 9,
+                  "instruction": "invoke-static Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;"
+                },
+                {
+                  "index": 10,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 11,
+                  "instruction": "invoke-virtual v0, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;"
+                },
+                {
+                  "index": 12,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 13,
+                  "instruction": "const-string v1, \"getAbsolutePath(...)\""
+                },
+                {
+                  "index": 14,
+                  "instruction": "invoke-static v0, v1, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 15,
+                  "instruction": "const/4 v1, 1"
+                },
+                {
+                  "index": 16,
+                  "instruction": "new-array v1, v1, [C"
+                },
+                {
+                  "index": 17,
+                  "instruction": "const/16 v2, 47"
+                },
+                {
+                  "index": 18,
+                  "instruction": "const/4 v3, 0"
+                },
+                {
+                  "index": 19,
+                  "instruction": "aput-char v2, v1, v3"
+                },
+                {
+                  "index": 20,
+                  "instruction": "invoke-static v0, v1, Lkotlin/text/StringsKt;->trimEnd(Ljava/lang/String; [C)Ljava/lang/String;"
+                },
+                {
+                  "index": 21,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 22,
+                  "instruction": "return-object v1"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 2,
+              "call_site_index": 12,
+              "parent_method": "Lorg/fossify/commons/extensions/ActivityKt;->appLaunched",
+              "method_signature": "Lorg/fossify/commons/helpers/BaseConfig;->setInternalStoragePath(Ljava/lang/String;)V",
+              "method_name": "setInternalStoragePath",
+              "class_name": "Lorg/fossify/commons/helpers/BaseConfig;",
+              "descriptor": "(Ljava/lang/String;)V",
+              "has_loop": false,
+              "loop_count_estimate": 0,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "const-string v0, \"internalStoragePath\""
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v3, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "iget-object v0, v2, Lorg/fossify/commons/helpers/BaseConfig;->prefs Landroid/content/SharedPreferences;"
+                },
+                {
+                  "index": 3,
+                  "instruction": "invoke-interface v0, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 5,
+                  "instruction": "const-string v1, \"internal_storage_path\""
+                },
+                {
+                  "index": 6,
+                  "instruction": "invoke-interface v0, v1, v3, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String; Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;"
+                },
+                {
+                  "index": 7,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-interface v0, Landroid/content/SharedPreferences$Editor;->apply()V"
+                },
+                {
+                  "index": 9,
+                  "instruction": "return-void "
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 2,
+              "call_site_index": 20,
+              "parent_method": "Lorg/fossify/commons/extensions/ActivityKt;->appLaunched",
+              "method_signature": "Lorg/fossify/commons/helpers/BaseConfig;->setAppId(Ljava/lang/String;)V",
+              "method_name": "setAppId",
+              "class_name": "Lorg/fossify/commons/helpers/BaseConfig;",
+              "descriptor": "(Ljava/lang/String;)V",
+              "has_loop": false,
+              "loop_count_estimate": 0,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "const-string v0, \"appId\""
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v3, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "iget-object v0, v2, Lorg/fossify/commons/helpers/BaseConfig;->prefs Landroid/content/SharedPreferences;"
+                },
+                {
+                  "index": 3,
+                  "instruction": "invoke-interface v0, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 5,
+                  "instruction": "const-string v1, \"app_id\""
+                },
+                {
+                  "index": 6,
+                  "instruction": "invoke-interface v0, v1, v3, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String; Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;"
+                },
+                {
+                  "index": 7,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-interface v0, Landroid/content/SharedPreferences$Editor;->apply()V"
+                },
+                {
+                  "index": 9,
+                  "instruction": "return-void "
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 2,
+              "call_site_index": 20,
+              "parent_method": "Lorg/fossify/gallery/helpers/Config;->saveFolderGrouping",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullExpressionValue",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-eqz v3, +003h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "return-void "
+                },
+                {
+                  "index": 2,
+                  "instruction": "new-instance v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 3,
+                  "instruction": "new-instance v1, Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-direct v1, Ljava/lang/StringBuilder;-><init>()V"
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-virtual v1, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 6,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 7,
+                  "instruction": "const-string v2, \" must not be null\""
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 9,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+                },
+                {
+                  "index": 11,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 12,
+                  "instruction": "invoke-direct v0, v1, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 13,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->sanitizeStackTrace(Ljava/lang/Throwable;)Ljava/lang/Throwable;"
+                },
+                {
+                  "index": 14,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 15,
+                  "instruction": "check-cast v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 16,
+                  "instruction": "throw v0"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 2,
+              "call_site_index": 24,
+              "parent_method": "Lorg/fossify/gallery/helpers/Config;->saveFolderGrouping",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullExpressionValue",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-eqz v3, +003h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "return-void "
+                },
+                {
+                  "index": 2,
+                  "instruction": "new-instance v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 3,
+                  "instruction": "new-instance v1, Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-direct v1, Ljava/lang/StringBuilder;-><init>()V"
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-virtual v1, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 6,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 7,
+                  "instruction": "const-string v2, \" must not be null\""
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 9,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+                },
+                {
+                  "index": 11,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 12,
+                  "instruction": "invoke-direct v0, v1, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 13,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->sanitizeStackTrace(Ljava/lang/Throwable;)Ljava/lang/Throwable;"
+                },
+                {
+                  "index": 14,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 15,
+                  "instruction": "check-cast v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 16,
+                  "instruction": "throw v0"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 2,
+              "call_site_index": 87,
+              "parent_method": "Lorg/fossify/commons/extensions/ActivityKt;->appLaunched",
+              "method_signature": "Lorg/fossify/commons/extensions/Context_stylingKt;->toggleAppIconColor(Landroid/content/Context; Ljava/lang/String; I I Z)V",
+              "method_name": "toggleAppIconColor",
+              "class_name": "Lorg/fossify/commons/extensions/Context_stylingKt;",
+              "descriptor": "(Landroid/content/Context; Ljava/lang/String; I I Z)V",
+              "has_loop": true,
+              "loop_count_estimate": 4,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "const-string v0, \"<this>\""
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v6, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "const-string v0, \"appId\""
+                },
+                {
+                  "index": 3,
+                  "instruction": "invoke-static v7, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 4,
+                  "instruction": "const-string v0, \".debug\""
+                },
+                {
+                  "index": 5,
+                  "instruction": "check-cast v0, Ljava/lang/CharSequence;"
+                },
+                {
+                  "index": 6,
+                  "instruction": "invoke-static v7, v0, Lkotlin/text/StringsKt;->removeSuffix(Ljava/lang/String; Ljava/lang/CharSequence;)Ljava/lang/String;"
+                },
+                {
+                  "index": 7,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-static Lorg/fossify/commons/helpers/ConstantsKt;->getAppIconColorStrings()Ljava/util/ArrayList;"
+                },
+                {
+                  "index": 9,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-virtual v1, v8, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;"
+                },
+                {
+                  "index": 11,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 12,
+                  "instruction": "new-instance v2, Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 13,
+                  "instruction": "invoke-direct v2, Ljava/lang/StringBuilder;-><init>()V"
+                },
+                {
+                  "index": 14,
+                  "instruction": "invoke-virtual v2, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 15,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 16,
+                  "instruction": "const-string v2, \".activities.SplashActivity\""
+                },
+                {
+                  "index": 17,
+                  "instruction": "invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 18,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 19,
+                  "instruction": "invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 20,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 21,
+                  "instruction": "invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+                },
+                {
+                  "index": 22,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 23,
+                  "instruction": "const/4 v1, 1"
+                },
+                {
+                  "index": 24,
+                  "instruction": "const/4 v2, 2"
+                },
+                {
+                  "index": 25,
+                  "instruction": "if-eqz v10, +004h"
+                },
+                {
+                  "index": 26,
+                  "instruction": "move v3, v1"
+                },
+                {
+                  "index": 27,
+                  "instruction": "goto +2h"
+                },
+                {
+                  "index": 28,
+                  "instruction": "move v3, v2"
+                },
+                {
+                  "index": 29,
+                  "instruction": "nop "
+                },
+                {
+                  "index": 30,
+                  "instruction": "invoke-virtual v6, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;"
+                },
+                {
+                  "index": 31,
+                  "instruction": "move-result-object v4"
+                },
+                {
+                  "index": 32,
+                  "instruction": "new-instance v5, Landroid/content/ComponentName;"
+                },
+                {
+                  "index": 33,
+                  "instruction": "invoke-direct v5, v7, v0, Landroid/content/ComponentName;-><init>(Ljava/lang/String; Ljava/lang/String;)V"
+                },
+                {
+                  "index": 34,
+                  "instruction": "invoke-virtual v4, v5, v3, v1, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName; I I)V"
+                },
+                {
+                  "index": 35,
+                  "instruction": "if-eqz v10, +010h"
+                },
+                {
+                  "index": 36,
+                  "instruction": "invoke-static v6, Lorg/fossify/commons/extensions/ContextKt;->getBaseConfig(Landroid/content/Context;)Lorg/fossify/commons/helpers/BaseConfig;"
+                },
+                {
+                  "index": 37,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 38,
+                  "instruction": "invoke-virtual v1, v9, Lorg/fossify/commons/helpers/BaseConfig;->setLastIconColor(I)V"
+                },
+                {
+                  "index": 39,
+                  "instruction": "goto +7h"
+                },
+                {
+                  "index": 40,
+                  "instruction": "move-exception v1"
+                },
+                {
+                  "index": 41,
+                  "instruction": "const/4 v4, 0"
+                },
+                {
+                  "index": 42,
+                  "instruction": "const/4 v5, 0"
+                },
+                {
+                  "index": 43,
+                  "instruction": "invoke-static v6, v1, v4, v2, v5, Lorg/fossify/commons/extensions/ContextKt;->showErrorToast$default(Landroid/content/Context; Ljava/lang/Exception; I I Ljava/lang/Object;)V"
+                },
+                {
+                  "index": 44,
+                  "instruction": "return-void "
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 2,
+              "call_site_index": 96,
+              "parent_method": "Lorg/fossify/commons/extensions/ActivityKt;->appLaunched",
+              "method_signature": "Lorg/fossify/commons/helpers/BaseConfig;->getAppId()Ljava/lang/String;",
+              "method_name": "getAppId",
+              "class_name": "Lorg/fossify/commons/helpers/BaseConfig;",
+              "descriptor": "()Ljava/lang/String;",
+              "has_loop": false,
+              "loop_count_estimate": 0,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "iget-object v0, v3, Lorg/fossify/commons/helpers/BaseConfig;->prefs Landroid/content/SharedPreferences;"
+                },
+                {
+                  "index": 1,
+                  "instruction": "const-string v1, \"app_id\""
+                },
+                {
+                  "index": 2,
+                  "instruction": "const-string v2, \"\""
+                },
+                {
+                  "index": 3,
+                  "instruction": "invoke-interface v0, v1, v2, Landroid/content/SharedPreferences;->getString(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V"
+                },
+                {
+                  "index": 6,
+                  "instruction": "return-object v0"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 2,
+              "call_site_index": 119,
+              "parent_method": "Lorg/fossify/commons/extensions/ActivityKt;->appLaunched",
+              "method_signature": "Lorg/fossify/commons/helpers/BaseConfig;->getAppId()Ljava/lang/String;",
+              "method_name": "getAppId",
+              "class_name": "Lorg/fossify/commons/helpers/BaseConfig;",
+              "descriptor": "()Ljava/lang/String;",
+              "has_loop": false,
+              "loop_count_estimate": 0,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "iget-object v0, v3, Lorg/fossify/commons/helpers/BaseConfig;->prefs Landroid/content/SharedPreferences;"
+                },
+                {
+                  "index": 1,
+                  "instruction": "const-string v1, \"app_id\""
+                },
+                {
+                  "index": 2,
+                  "instruction": "const-string v2, \"\""
+                },
+                {
+                  "index": 3,
+                  "instruction": "invoke-interface v0, v1, v2, Landroid/content/SharedPreferences;->getString(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V"
+                },
+                {
+                  "index": 6,
+                  "instruction": "return-object v0"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 2,
+              "call_site_index": 129,
+              "parent_method": "Lorg/fossify/commons/extensions/ActivityKt;->appLaunched",
+              "method_signature": "Lorg/fossify/commons/helpers/BaseConfig;->getAppId()Ljava/lang/String;",
+              "method_name": "getAppId",
+              "class_name": "Lorg/fossify/commons/helpers/BaseConfig;",
+              "descriptor": "()Ljava/lang/String;",
+              "has_loop": false,
+              "loop_count_estimate": 0,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "iget-object v0, v3, Lorg/fossify/commons/helpers/BaseConfig;->prefs Landroid/content/SharedPreferences;"
+                },
+                {
+                  "index": 1,
+                  "instruction": "const-string v1, \"app_id\""
+                },
+                {
+                  "index": 2,
+                  "instruction": "const-string v2, \"\""
+                },
+                {
+                  "index": 3,
+                  "instruction": "invoke-interface v0, v1, v2, Landroid/content/SharedPreferences;->getString(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V"
+                },
+                {
+                  "index": 6,
+                  "instruction": "return-object v0"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 2,
+              "call_site_index": 150,
+              "parent_method": "Lorg/fossify/commons/extensions/ActivityKt;->appLaunched",
+              "method_signature": "Lorg/fossify/commons/helpers/BaseConfig;->getAppId()Ljava/lang/String;",
+              "method_name": "getAppId",
+              "class_name": "Lorg/fossify/commons/helpers/BaseConfig;",
+              "descriptor": "()Ljava/lang/String;",
+              "has_loop": false,
+              "loop_count_estimate": 0,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "iget-object v0, v3, Lorg/fossify/commons/helpers/BaseConfig;->prefs Landroid/content/SharedPreferences;"
+                },
+                {
+                  "index": 1,
+                  "instruction": "const-string v1, \"app_id\""
+                },
+                {
+                  "index": 2,
+                  "instruction": "const-string v2, \"\""
+                },
+                {
+                  "index": 3,
+                  "instruction": "invoke-interface v0, v1, v2, Landroid/content/SharedPreferences;->getString(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V"
+                },
+                {
+                  "index": 6,
+                  "instruction": "return-object v0"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 3,
+              "call_site_index": 1,
+              "parent_method": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->throwParameterIsNullNPE(Ljava/lang/String;)V",
+              "method_name": "throwParameterIsNullNPE",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/String;)V",
+              "has_loop": false,
+              "loop_count_estimate": 0,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "new-instance v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v2, Lkotlin/jvm/internal/Intrinsics;->createParameterIsNullExceptionMessage(Ljava/lang/String;)Ljava/lang/String;"
+                },
+                {
+                  "index": 2,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 3,
+                  "instruction": "invoke-direct v0, v1, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->sanitizeStackTrace(Ljava/lang/Throwable;)Ljava/lang/Throwable;"
+                },
+                {
+                  "index": 5,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 6,
+                  "instruction": "check-cast v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 7,
+                  "instruction": "throw v0"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 3,
+              "call_site_index": 1,
+              "parent_method": "Lorg/fossify/commons/extensions/Context_storageKt;->getInternalStoragePath",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullParameter",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-nez v0, +005h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v1, Lkotlin/jvm/internal/Intrinsics;->throwParameterIsNullNPE(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "return-void "
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 3,
+              "call_site_index": 1,
+              "parent_method": "Lorg/fossify/commons/helpers/BaseConfig;->setInternalStoragePath",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullParameter",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-nez v0, +005h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v1, Lkotlin/jvm/internal/Intrinsics;->throwParameterIsNullNPE(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "return-void "
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 3,
+              "call_site_index": 1,
+              "parent_method": "Lorg/fossify/commons/helpers/BaseConfig;->setAppId",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullParameter",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-nez v0, +005h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v1, Lkotlin/jvm/internal/Intrinsics;->throwParameterIsNullNPE(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "return-void "
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 3,
+              "call_site_index": 1,
+              "parent_method": "Lorg/fossify/commons/extensions/Context_stylingKt;->toggleAppIconColor",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullParameter",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-nez v0, +005h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v1, Lkotlin/jvm/internal/Intrinsics;->throwParameterIsNullNPE(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "return-void "
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 3,
+              "call_site_index": 3,
+              "parent_method": "Lorg/fossify/commons/extensions/Context_stylingKt;->toggleAppIconColor",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullParameter",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-nez v0, +005h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "invoke-static v1, Lkotlin/jvm/internal/Intrinsics;->throwParameterIsNullNPE(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 2,
+                  "instruction": "return-void "
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 3,
+              "call_site_index": 8,
+              "parent_method": "Lorg/fossify/commons/extensions/Context_stylingKt;->toggleAppIconColor",
+              "method_signature": "Lorg/fossify/commons/helpers/ConstantsKt;->getAppIconColorStrings()Ljava/util/ArrayList;",
+              "method_name": "getAppIconColorStrings",
+              "class_name": "Lorg/fossify/commons/helpers/ConstantsKt;",
+              "descriptor": "()Ljava/util/ArrayList;",
+              "has_loop": false,
+              "loop_count_estimate": 0,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "sget-object v0, Lorg/fossify/commons/helpers/ConstantsKt;->appIconColorStrings Ljava/util/ArrayList;"
+                },
+                {
+                  "index": 1,
+                  "instruction": "return-object v0"
+                }
+              ],
+              "purpose": "String construction"
+            },
+            {
+              "depth": 3,
+              "call_site_index": 14,
+              "parent_method": "Lorg/fossify/commons/extensions/Context_storageKt;->getInternalStoragePath",
+              "method_signature": "Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V",
+              "method_name": "checkNotNullExpressionValue",
+              "class_name": "Lkotlin/jvm/internal/Intrinsics;",
+              "descriptor": "(Ljava/lang/Object; Ljava/lang/String;)V",
+              "has_loop": true,
+              "loop_count_estimate": 1,
+              "bytecode": [
+                {
+                  "index": 0,
+                  "instruction": "if-eqz v3, +003h"
+                },
+                {
+                  "index": 1,
+                  "instruction": "return-void "
+                },
+                {
+                  "index": 2,
+                  "instruction": "new-instance v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 3,
+                  "instruction": "new-instance v1, Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 4,
+                  "instruction": "invoke-direct v1, Ljava/lang/StringBuilder;-><init>()V"
+                },
+                {
+                  "index": 5,
+                  "instruction": "invoke-virtual v1, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 6,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 7,
+                  "instruction": "const-string v2, \" must not be null\""
+                },
+                {
+                  "index": 8,
+                  "instruction": "invoke-virtual v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                {
+                  "index": 9,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 10,
+                  "instruction": "invoke-virtual v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;"
+                },
+                {
+                  "index": 11,
+                  "instruction": "move-result-object v1"
+                },
+                {
+                  "index": 12,
+                  "instruction": "invoke-direct v0, v1, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V"
+                },
+                {
+                  "index": 13,
+                  "instruction": "invoke-static v0, Lkotlin/jvm/internal/Intrinsics;->sanitizeStackTrace(Ljava/lang/Throwable;)Ljava/lang/Throwable;"
+                },
+                {
+                  "index": 14,
+                  "instruction": "move-result-object v0"
+                },
+                {
+                  "index": 15,
+                  "instruction": "check-cast v0, Ljava/lang/NullPointerException;"
+                },
+                {
+                  "index": 16,
+                  "instruction": "throw v0"
+                }
+              ],
+              "purpose": "String construction"
+            }
+          ],
+          "summary": "Calls getWindow(); Calls getAttributes(); Calls setTitle(); Sets window flags; Found flags: 8, 16, 32; String construction detected (6 operations); Cross-method tracing: 28 related methods"
+        }
+      ],
+      "duration": 24.73
+    },
+    "GhostARIS": {
+      "detector_name": "GhostARIS",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 36.08
+    },
+    "GhostIPC": {
+      "detector_name": "GhostIPC",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 45.34
+    },
+    "GhostTrust": {
+      "detector_name": "GhostTrust",
+      "status": "success",
+      "findings_count": 0,
+      "findings": [],
+      "code_slices": [],
+      "duration": 46.28
+    }
+  }
+}
